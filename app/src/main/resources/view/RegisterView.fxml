@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.UserController"
+      stylesheets="@/style/register.css"
+      styleClass="outer-card">
+
+    <!-- Kiri: background biru + form card -->
+    <VBox alignment="CENTER" styleClass="left-bg">
+        <VBox alignment="CENTER" styleClass="form-card">
+            <Label text="Register" styleClass="label-title"/>
+            <TextField fx:id="usernameField" promptText="Username" styleClass="text-field"/>
+            <PasswordField fx:id="passwordField" promptText="Password" styleClass="password-field"/>
+            <Button text="Register" onAction="#handleRegister" styleClass="button-register"/>
+            <HBox spacing="5">
+                <Label text="Already have an account?"/>
+                <Hyperlink text="Login" onAction="#handleLogin"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Kanan: gambar penuh -->
+    <StackPane styleClass="image-container">
+        <ImageView fx:id="imageView"
+                   fitHeight="600"
+                   fitWidth="600"
+                   preserveRatio="false"/>
+    </StackPane>
+
+</HBox>

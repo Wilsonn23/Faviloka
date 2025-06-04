@@ -67,3 +67,13 @@ tasks.named('test') {
 // Jika ada blok 'testing { suites { ... } }' dari template awal,
 // Anda mungkin perlu menghapusnya atau memastikan tidak konflik dengan 'tasks.named('test')'.
 // Untuk contoh sederhana ini, konfigurasi di atas untuk 'test' sudah cukup.
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+    }
+}
