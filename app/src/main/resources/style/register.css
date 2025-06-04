@@ -17,11 +17,13 @@
     -fx-background-color: #FFFFF9;
     -fx-background-radius: 20;
     -fx-padding: 30;
-    -fx-spacing: 15;
+    -fx-spacing: 10; 
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 12, 0.3, 0, 2);
     -fx-border-color: #096B68;
     -fx-border-width: 2;  
     -fx-border-radius: 20;
+    -fx-pref-width: 300;
+    -fx-pref-height: 400;
 }
 
 .label-title {
@@ -31,32 +33,58 @@
 }
 
 .text-field, .password-field {
-    -fx-background-radius: 10;
-    -fx-border-radius: 10;
-    -fx-padding: 10;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 8;
     -fx-background-color: #FFFFFF;
     -fx-pref-width: 250;
     -fx-border-color: #096B68;  
     -fx-border-width: 2;
+    -fx-font-size: 16px;
 }
 
 .button-register {
     -fx-background-color: #FFFB8C;
     -fx-text-fill: #096B68;
-    -fx-background-radius: 12;
-    -fx-padding: 10 0;
-    -fx-font-size: 14px;
-    -fx-pref-width: 180;
+    -fx-background-radius: 20;
+    -fx-padding: 8 0;
+    -fx-font-size: 16px;
+    -fx-pref-width: 300; 
     -fx-cursor: hand;
-    -fx-border-radius: 12;
+    -fx-border-radius: 20;
     -fx-border-color: #096B68;
     -fx-border-width: 2;
+    -fx-transition: all 0.2s;
+}
 
+.button-register:pressed {
+    -fx-background-color: derive(#FFFB8C, -20%);
+    -fx-text-fill: derive(#096B68, 10%);
+    -fx-border-color: derive(#096B68, -10%);
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.2), 5, 0.1, 0, 1);
+}
+
+.button-register:hover {
+    -fx-background-color: derive(#FFFB8C, 30%);
 }
 
 .hyperlink {
     -fx-text-fill: #EFBF04;
     -fx-font-weight: bold;
+    -fx-underline: true;
+    -fx-border-color: transparent; 
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s;
+}
+
+.hyperlink:pressed {
+    -fx-text-fill: derive(#EFBF04, -30%); 
+    -fx-opacity: 0.7;
+    -fx-translate-y: 1px; 
+}
+
+.hyperlink:hover {
+    -fx-text-fill: derive(#EFBF04, 30%); 
     -fx-underline: true;
 }
 
@@ -69,4 +97,29 @@
 .image-container ImageView {
     -fx-fit-width: 600;
     -fx-preserve-ratio: true;
+}
+
+.field-icon {
+    -fx-opacity: 0.8;
+}
+
+.field-label {
+    -fx-text-fill: #096B68;
+    -fx-font-size: 16px;
+    -fx-padding: 0 0 3 0;
+}
+
+.account-label {
+    -fx-text-fill: #096B68;
+    -fx-font-size: 14px;
+}
+
+.password-spacer {
+    -fx-min-height: 10;
+    -fx-pref-height: 10;
+    -fx-max-height: 10;
+}
+
+.register-section {
+    -fx-padding: 1 0 0 0; 
 }
