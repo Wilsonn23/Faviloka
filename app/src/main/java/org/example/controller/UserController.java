@@ -8,6 +8,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import org.example.database.DBFunctions;
 
 import java.io.IOException;
 
@@ -18,9 +19,13 @@ public class UserController {
     @FXML private Button registerButton;
     @FXML private Hyperlink loginLink;
 
+    private DBFunctions db;
+
+
     @FXML
     public void initialize() {
         loadImages();
+        db = new DBFunctions();
     }
 
     private void loadImages() {
@@ -39,7 +44,9 @@ public class UserController {
     public void handleRegister() {
         String username = usernameField.getText();
         String password = passwordField.getText();
+
         
+    
         // Validasi dan logika registrasi
         if (username.isEmpty() || password.isEmpty()) {
             showAlert("Error", "Username dan password harus diisi");
@@ -47,6 +54,8 @@ public class UserController {
         }
         
         System.out.println("Register success: " + username);
+        String passwordToStore = password;
+        db.addUser(username, passwordToStore); // Simpan user ke database
         // Tambahkan logika penyimpanan ke database
     }
 
