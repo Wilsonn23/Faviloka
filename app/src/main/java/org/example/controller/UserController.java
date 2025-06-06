@@ -39,7 +39,8 @@ public class UserController {
             // Manual binding jika expression binding tidak work
             imageView.fitWidthProperty().bind(imageContainer.widthProperty());
             imageView.fitHeightProperty().bind(imageContainer.heightProperty());
-            
+            userIcon.setImage(new Image(getClass().getResourceAsStream("/images/user_icon.png")));
+            passIcon.setImage(new Image(getClass().getResourceAsStream("/images/lock_icon.png")));
         } catch (Exception e) {
             System.err.println("ERROR loading image: " + e.getMessage());
             e.printStackTrace();
