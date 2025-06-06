@@ -1,5 +1,5 @@
 .root {
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-family: "Raleway SemiBold";
 }
 
 .outer-card {
@@ -58,14 +58,28 @@
     -fx-transition: all 0.2s;
 }
 
-.button-register:pressed {
+.button-biodata {
+    -fx-background-color: #FFFB8C;
+    -fx-text-fill: #096B68;
+    -fx-background-radius: 20;
+    -fx-padding: 8 0;
+    -fx-font-size: 16px;
+    -fx-pref-width: 100; 
+    -fx-cursor: hand;
+    -fx-border-radius: 20;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2;
+    -fx-transition: all 0.2s;
+}
+
+.button-register:pressed, .button-biodata:pressed {
     -fx-background-color: derive(#FFFB8C, -20%);
     -fx-text-fill: derive(#096B68, 10%);
     -fx-border-color: derive(#096B68, -10%);
     -fx-effect: innershadow(gaussian, rgba(0,0,0,0.2), 5, 0.1, 0, 1);
 }
 
-.button-register:hover {
+.button-register:hover, .button-biodata:hover {
     -fx-background-color: derive(#FFFB8C, 30%);
 }
 
