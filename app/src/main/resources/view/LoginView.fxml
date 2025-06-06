@@ -46,11 +46,14 @@
     </VBox>
 
     <!-- Kanan: gambar penuh -->
-    <StackPane styleClass="image-container">
-        <ImageView fx:id="imageView"
-                   fitHeight="600"
-                   fitWidth="600"
-                   preserveRatio="false"/>
-    </StackPane>
+    <Pane fx:id="imageContainer" styleClass="image-container" HBox.hgrow="ALWAYS">
+        <children>
+            <ImageView fx:id="imageView"
+                    preserveRatio="false"
+                    fitWidth="${imageContainer.width}"
+                    fitHeight="${imageContainer.height}"
+                    smooth="true"/>
+        </children>
+    </Pane>
 
 </HBox>

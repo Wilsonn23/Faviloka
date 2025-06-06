@@ -10,6 +10,7 @@
 .left-bg {
     -fx-background-color: #F7FFFE;
     -fx-pref-width: 450;
+    -fx-padding: 40 30 40 30; 
     -fx-alignment: center;
 }
 
@@ -89,14 +90,16 @@
 }
 
 .image-container {
-    -fx-pref-width: 600;
-    -fx-max-width: 600;
-    -fx-alignment: center;
+    -fx-background-color: transparent;
+    -fx-min-width: 0;
+    -fx-min-height: 0;
 }
 
-.image-container ImageView {
-    -fx-fit-width: 600;
-    -fx-preserve-ratio: true;
+.image-container > .image-view {
+    -fx-min-width: 0;
+    -fx-min-height: 0;
+    -fx-max-width: Infinity;
+    -fx-max-height: Infinity;
 }
 
 .field-icon {

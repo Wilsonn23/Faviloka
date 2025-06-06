@@ -7,31 +7,42 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.io.InputStream;
 
 public class UserController {
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
     @FXML private ImageView imageView, userIcon, passIcon;
+    @FXML private Pane imageContainer;
     @FXML private Button registerButton;
     @FXML private Hyperlink loginLink;
 
     @FXML
     public void initialize() {
-        loadImages();
-    }
-
-    private void loadImages() {
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/logres.png"));
-            imageView.setImage(bgImage);
+            // Load image
+            InputStream is = getClass().getResourceAsStream("/images/logres.png");
+            if (is == null) {
+                System.err.println("ERROR: Image file not found!");
+                return;
+            }
             
-            userIcon.setImage(new Image(getClass().getResourceAsStream("/images/user_icon.png")));
-            passIcon.setImage(new Image(getClass().getResourceAsStream("/images/lock_icon.png")));
+            Image image = new Image(is);
+            imageView.setImage(image);
+            imageView.setPreserveRatio(false);
+            imageView.setSmooth(true);
+            
+            // Manual binding jika expression binding tidak work
+            imageView.fitWidthProperty().bind(imageContainer.widthProperty());
+            imageView.fitHeightProperty().bind(imageContainer.heightProperty());
+            
         } catch (Exception e) {
-            System.err.println("Error loading images: " + e.getMessage());
+            System.err.println("ERROR loading image: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
