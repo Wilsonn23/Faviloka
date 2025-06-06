@@ -31,12 +31,7 @@ public class DBFunctions {
         String schemaPath = "/sql/schema.sql"; // Diawali / karena dari root classpath (resources)
 
         try (Connection conn = connect(); // Dapatkan koneksi baru
-             Statement stmt = conn.createStatement()) {
-
-            if (conn == null) {
-                System.err.println("Tidak bisa inisialisasi database, koneksi gagal.");
-                return;
-            }
+            Statement stmt = conn.createStatement()) {
 
             InputStream inputStream = DBFunctions.class.getResourceAsStream(schemaPath);
             if (inputStream == null) {
