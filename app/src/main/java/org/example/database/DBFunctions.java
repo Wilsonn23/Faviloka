@@ -66,7 +66,7 @@ public class DBFunctions {
         }
     }
 
-    public void addUser(String username, String password) {
+    public boolean addUser(String username, String password) {
         // Implementasi untuk menambahkan user ke database
         // Pastikan untuk menggunakan prepared statements untuk menghindari SQL injection
         try (Connection conn = connect();
@@ -75,9 +75,11 @@ public class DBFunctions {
             String sql = "INSERT INTO users (username, password) VALUES ('" + username + "', '" + password + "')";
             stmt.executeUpdate(sql);
             System.out.println("User berhasil ditambahkan: " + username);
+            return true;
 
         } catch (SQLException e) {
             System.err.println("Error saat menambahkan user: " + e.getMessage());
+            return false;
         }
     }
 

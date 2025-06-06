@@ -55,8 +55,14 @@ public class UserController {
         
         System.out.println("Register success: " + username);
         String passwordToStore = password;
-        db.addUser(username, passwordToStore); // Simpan user ke database
-        // Tambahkan logika penyimpanan ke database
+        boolean isSuccess = db.addUser(username, passwordToStore); // Simpan user ke database
+        if (isSuccess) {
+            usernameField.clear();
+            passwordField.clear();
+        } else {
+            showAlert( "Registrasi Gagal", "Username '" + username + "' sudah digunakan. Silakan coba username lain.");
+            usernameField.clear();
+    }
     }
 
     @FXML
