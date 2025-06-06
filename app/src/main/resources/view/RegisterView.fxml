@@ -9,52 +9,74 @@
       stylesheets="@/style/register.css"
       styleClass="outer-card">
 
-    <!-- Kiri: background biru + form card -->
+    <!-- Kiri: background biru -->
     <VBox alignment="TOP_CENTER" styleClass="left-bg">
-        <VBox alignment="TOP_CENTER" styleClass="form-card"> <!-- Ubah alignment -->
+
+        <!-- Form Registrasi -->
+        <VBox fx:id="registerForm" alignment="TOP_CENTER" spacing="8" styleClass="form-card">
             <Label text="Register" styleClass="label-title"/>
-            
-            <!-- Username Field dengan ikon -->
+
+            <!-- Username -->
             <HBox alignment="CENTER_LEFT" spacing="8">
-                <ImageView fx:id="userIcon" fitWidth="20" fitHeight="20" styleClass="field-icon"/>
+                <ImageView fx:id="userbioIcon" fitWidth="20" fitHeight="20" styleClass="field-icon"/>
                 <Label text="Username" styleClass="field-label"/>
             </HBox>
             <TextField fx:id="usernameField" promptText="Enter username" styleClass="text-field"/>
-            <VBox spacing="8"/> <!-- Spacer lebih kecil -->
-            
-            <!-- Password Field dengan ikon -->
+
+            <!-- Password -->
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <ImageView fx:id="passIcon" fitWidth="15" fitHeight="15" styleClass="field-icon"/>
                 <Label text="Password" styleClass="field-label"/>
             </HBox>
             <PasswordField fx:id="passwordField" promptText="Enter password" styleClass="password-field"/>
-            <Region styleClass="password-spacer"/>
-            
-            <!-- Button Register -->
+
             <VBox spacing="16" alignment="CENTER" styleClass="register-section">
-                <Rectangle arcWidth="7" arcHeight="7" 
-                        fill="#129990" 
-                        width="270" 
-                        height="4"/>
-                <Button text="Register" onAction="#handleRegister" styleClass="button-register"/>
-                <Rectangle arcWidth="7" arcHeight="7" 
-                        fill="#129990" 
-                        width="320" 
-                        height="4"/>
+                <Rectangle arcWidth="7" arcHeight="7" fill="#129990" width="270" height="4"/>
+                <Button fx:id="registerButton" text="Register" onAction="#handleRegister" styleClass="button-register"/>
+                <Rectangle arcWidth="7" arcHeight="7" fill="#129990" width="320" height="4"/>
             </VBox>
-            
+
             <HBox spacing="5" alignment="CENTER">
                 <Label text="Already have an account?" styleClass="account-label"/>
-                <Hyperlink fx:id="loginLink" text="Login" onAction="#handleLogin"/>
+                <Hyperlink fx:id="loginLink" text="Login" onAction="#handleToLogin"/>
             </HBox>
         </VBox>
+
+        <!-- Form Biodata -->
+        <VBox fx:id="biodataForm" visible="false" managed="false" alignment="TOP_CENTER" spacing="8" styleClass="form-card">
+            <Label text="Biodata Diri" styleClass="label-title"/>
+            <Rectangle arcWidth="7" arcHeight="7" fill="#129990" width="270" height="4"/>
+
+            <!-- Nama -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <ImageView fx:id="userIcon" fitWidth="20" fitHeight="20" styleClass="field-icon"/>
+                <Label text="Nama" styleClass="field-label"/>
+            </HBox>
+            <TextField fx:id="namaField" promptText="Masukkan nama lengkap" styleClass="text-field"/>
+
+            <!-- Nomor Telepon -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <ImageView fx:id="phoneIcon" fitWidth="20" fitHeight="20" styleClass="field-icon"/>
+                <Label text="Nomor Telepon" styleClass="field-label"/>
+            </HBox>
+            <TextField fx:id="teleponField" promptText="Masukkan nomor telepon" styleClass="text-field"/>
+
+            <!-- Email -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <ImageView fx:id="emailIcon" fitWidth="20" fitHeight="20" styleClass="field-icon"/>
+                <Label text="E-mail" styleClass="field-label"/>
+            </HBox>
+            <TextField fx:id="emailField" promptText="Masukkan email" styleClass="text-field"/>
+
+            <VBox spacing="16" alignment="CENTER_RIGHT" styleClass="register-section">
+                <Button fx:id="biodataButton" text="Simpan" onAction="#handleSubmitBiodata" styleClass="button-biodata"/>
+            </VBox>
+        </VBox>
+
     </VBox>
 
     <!-- Kanan: gambar penuh -->
     <StackPane fx:id="imageContainer" styleClass="image-container" HBox.hgrow="ALWAYS">
-        <ImageView fx:id="imageView"
-                preserveRatio="true"
-                smooth="true"/>
+        <ImageView fx:id="imageView" preserveRatio="true" smooth="true"/>
     </StackPane>
-
 </HBox>
