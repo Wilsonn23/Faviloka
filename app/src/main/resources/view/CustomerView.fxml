@@ -37,7 +37,7 @@
     </HBox>
 
     <!-- VBox awal bisa disamain ajah unless emang ga nyaman -->
-    <VBox VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+    <VBox fx:id="mainPage" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
         <padding>
             <Insets top="40" right="40" bottom="40" left="40"/>
         </padding>
@@ -62,32 +62,143 @@
             <Region HBox.hgrow="ALWAYS"/>
             <!-- KOTAK TRAVEL -->
             <VBox spacing="10" alignment="CENTER" styleClass="booking-card" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
-                <ImageView fx:id="hotelImg" fitWidth="200" fitHeight="200">
-                    <image>
-                        <Image url="@/images/travel_icon.png" />
-                    </image>
-                </ImageView>
-
-                <Rectangle fx:id="hotelLine" width="200" height="3" styleClass="booking-divider" />
-                <Region prefHeight="10" />
-
-                <Button fx:id="hotelButton" text="Travel" styleClass="booking-button" />
-            </VBox>
-
-            <!-- KOTAK HOTEL -->
-            <VBox spacing="10" alignment="CENTER" styleClass="booking-card" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
                 <ImageView fx:id="travelImg" fitWidth="200" fitHeight="200">
                     <image>
-                        <Image url="@/images/hotel_icon.png" />
+                        <Image url="@/images/travel_icon.png" />
                     </image>
                 </ImageView>
 
                 <Rectangle fx:id="travelLine" width="200" height="3" styleClass="booking-divider" />
                 <Region prefHeight="10" />
 
-                <Button fx:id="travelButton" text="Hotel" styleClass="booking-button" />
+                <Button fx:id="travelButton" text="Travel" onAction="#handleTravelPage" styleClass="booking-button" />
+            </VBox>
+
+            <!-- KOTAK HOTEL -->
+            <VBox spacing="10" alignment="CENTER" styleClass="booking-card" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                <ImageView fx:id="hotelImg" fitWidth="200" fitHeight="200">
+                    <image>
+                        <Image url="@/images/hotel_icon.png" />
+                    </image>
+                </ImageView>
+
+                <Rectangle fx:id="hotelLine" width="200" height="3" styleClass="booking-divider" />
+                <Region prefHeight="10" />
+
+                <Button fx:id="hotelButton" text="Hotel" onAction="#handleHotelPage" styleClass="booking-button" />
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </VBox>
+
+    <!-- Hotel Page -->
+    <VBox fx:id="hotelPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="40" right="40" bottom="0" left="40"/>
+            </padding>
+            
+            <Button styleClass="back-button" onAction="#handleMainPage">
+                <graphic>
+                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/back_icon.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Label text="Searching Hotel" styleClass="hoteltravel-title" />
+        </HBox>
+
+        <!-- Divider garis tepat di bawah tulisan -->
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets left="90" top="0" bottom="10"/>
+            </padding>
+            <Rectangle width="330" height="3" styleClass="booking-divider" />
+        </HBox>
+
+        <!-- Search bar -->
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets right="64" bottom="20"/>
+            </padding>
+
+            <!-- Tombol Search -->
+            <Button text="Search" onAction="#handleHotelSearch" styleClass="search-control-button" />
+
+            <!-- Tombol Filter -->
+            <Button styleClass="slim-button">
+                <graphic>
+                    <ImageView fitWidth="24" fitHeight="24" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/filter_icon.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- TextField panjang -->
+            <TextField fx:id="hotelSearch" promptText="Cari Hotel..." styleClass="expand-textfield" />
+        </HBox>
+        <ScrollPane fitToWidth="true" prefHeight="400" styleClass="hotel-scrollpane">
+            <content>
+                <VBox fx:id="hotelList" spacing="20" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </VBox>
+    <!-- Travel Page -->
+    <VBox fx:id="travelPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="40" right="40" bottom="0" left="40"/>
+            </padding>
+            
+            <Button styleClass="back-button" onAction="#handleMainPage">
+                <graphic>
+                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/back_icon.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Label text="Searching Travel" styleClass="hoteltravel-title" />
+        </HBox>
+
+        <!-- Divider garis tepat di bawah tulisan -->
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets left="90" top="0" bottom="10"/>
+            </padding>
+            <Rectangle width="330" height="3" styleClass="booking-divider" />
+        </HBox>
+
+        <!-- Search bar -->
+        <HBox spacing="12" alignment="CENTER">
+            <padding>
+                <Insets right="64" bottom="20"/>
+            </padding>
+
+            <!-- Tombol Search -->
+            <Button text="Search" styleClass="search-control-button" />
+
+            <!-- Tombol Filter -->
+            <Button styleClass="slim-button">
+                <graphic>
+                    <ImageView fitWidth="24" fitHeight="24" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/filter_icon.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
         </HBox>
     </VBox>
 </VBox>
