@@ -23,11 +23,11 @@
         <Region fx:id="spacer" HBox.hgrow="ALWAYS"/>
 
         <HBox fx:id="menuBox" spacing="15" alignment="CENTER_RIGHT">
-            <Label text="Home" styleClass="menu-label"/>
+            <Hyperlink text="Home" onAction="#handleMainPage" styleClass="hyperlink"/>
             <Label text="|" styleClass="sym-label"/>
-            <Label text="History" styleClass="menu-label"/>
+            <Hyperlink text="History" styleClass="hyperlink"/>
             <Label text="|" styleClass="sym-label"/>
-            <Label text="Customer Service" styleClass="menu-label"/>
+            <Hyperlink text="Customer Service" styleClass="hyperlink"/>
             <ImageView fitWidth="28" fitHeight="28">
                 <image>
                     <Image url="@/images/cust_icon.png"/>
@@ -144,10 +144,33 @@
         </HBox>
         <ScrollPane fitToWidth="true" prefHeight="700" styleClass="hotel-scrollpane">
             <content>
-                <GridPane fx:id="hotelList" hgap="20" vgap="20">
-                </GridPane>
+                <GridPane fx:id="hotelList" hgap="20" vgap="20"> </GridPane>
             </content>
         </ScrollPane>
+    </VBox>
+    <VBox fx:id="hotelDetailPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="40" right="40" bottom="0" left="40"/>
+            </padding>
+            
+            <Button styleClass="back-button" onAction="#handleHotelPage">
+                <graphic>
+                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/back_icon.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Label text="Detail Hotel" styleClass="hoteltravel-title"/>
+        </HBox>
+
+        <!-- Konten detail hotel -->
+        <Label fx:id="hotelNameLabel" text="Nama Hotel" style="-fx-font-size: 20px;"/>
+        <!-- Tombol booking -->
+        <Button text="Pesan Sekarang" styleClass="booking-button"/>
     </VBox>
     <!-- Travel Page -->
     <VBox fx:id="travelPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">

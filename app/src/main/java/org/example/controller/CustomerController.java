@@ -12,17 +12,15 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.Cursor;
 import javafx.scene.control.*;
 
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage; 
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage; 
 
     @FXML
     private HBox menuBox, cardBox;
@@ -42,6 +40,9 @@ public class CustomerController {
 
     @FXML 
     private GridPane hotelList;
+
+    @FXML 
+    private Label hotelNameLabel;
 
 
     public void initialize() {
@@ -151,6 +152,7 @@ public class CustomerController {
             // Tombol Telusuri
             Button telusuriBtn = new Button("Telusuri");
             telusuriBtn.getStyleClass().add("telusuri-button");
+            telusuriBtn.setOnAction(e -> showHotelDetail(kamar));
 
             card.getChildren().addAll(image, name, infoRow, telusuriBtn);
 
@@ -185,6 +187,8 @@ public class CustomerController {
         hotelPage.setVisible(false);
         travelPage.setManaged(false);
         travelPage.setVisible(false);
+        hotelDetailPage.setVisible(false); 
+        hotelDetailPage.setManaged(false);
     }
 
     public void handleHotelPage() {
@@ -192,7 +196,8 @@ public class CustomerController {
         mainPage.setVisible(false);
         hotelPage.setManaged(true);
         hotelPage.setVisible(true);
-
+        hotelDetailPage.setVisible(false); 
+        hotelDetailPage.setManaged(false);
         loadHotelData();
     }
 
@@ -209,5 +214,12 @@ public class CustomerController {
         if (!searched.isEmpty() && !searched.isBlank()) {
             System.out.println("Searched hotel with criteria: " + searched);
         }
+    }
+    private void showHotelDetail(KamarHotel hotel) {
+        hotelNameLabel.setText(hotel.getName());
+
+        // Tampilkan halaman detail
+        hotelPage.setVisible(false); hotelPage.setManaged(false);
+        hotelDetailPage.setVisible(true); hotelDetailPage.setManaged(true);
     }
 }
