@@ -21,7 +21,7 @@ public class CustomerController {
 
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage;
-    
+
     @FXML
     private HBox menuBox, cardBox;
     
@@ -189,6 +189,8 @@ public class CustomerController {
         travelPage.setVisible(false);
         hotelDetailPage.setVisible(false); 
         hotelDetailPage.setManaged(false);
+        customerServicePage.setManaged(false);
+        customerServicePage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -222,17 +224,18 @@ public class CustomerController {
         hotelPage.setVisible(false); hotelPage.setManaged(false);
         hotelDetailPage.setVisible(true); hotelDetailPage.setManaged(true);
     }
-public void handleCustomerServicePage() {
-        mainPage.setManaged(false);
-        mainPage.setVisible(false);
 
-        hotelPage.setManaged(false);
-        hotelPage.setVisible(false);
+    public void handleCustomerServicePage() {
+            mainPage.setManaged(false);
+            mainPage.setVisible(false);
 
-        travelPage.setManaged(false);
-        travelPage.setVisible(false);
+            hotelPage.setManaged(false);
+            hotelPage.setVisible(false);
 
-        customerServicePage.setManaged(true);
-        customerServicePage.setVisible(true);
+            travelPage.setManaged(false);
+            travelPage.setVisible(false);
+
+            customerServicePage.setManaged(true);
+            customerServicePage.setVisible(true);
+        }
     }
-}
