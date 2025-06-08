@@ -36,7 +36,7 @@
                         fill="#129990" 
                         width="270" 
                         height="4"/>
-                <Button text="Login" onAction="#handleRegister" styleClass="button-register"/>
+                <Button fx:id="loginButton" text="Login" onAction="#handleLogin" styleClass="button-register"/>
                 <Rectangle arcWidth="7" arcHeight="7" 
                         fill="#129990" 
                         width="320" 
@@ -46,11 +46,8 @@
     </VBox>
 
     <!-- Kanan: gambar penuh -->
-    <StackPane styleClass="image-container">
-        <ImageView fx:id="imageView"
-                   fitHeight="600"
-                   fitWidth="600"
-                   preserveRatio="false"/>
+    <StackPane fx:id="imageContainer" styleClass="image-container" HBox.hgrow="ALWAYS">
+        <ImageView fx:id="imageView" preserveRatio="true" smooth="true"/>
     </StackPane>
 
 </HBox>

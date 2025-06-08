@@ -13,6 +13,10 @@ public class Main extends Application {
         Scene scene = new Scene(root, 1000, 600);
         stage.setTitle("Register Page");
         stage.setScene(scene);
+        stage.setMinWidth(800);
+        stage.setMinHeight(600);
+        stage.setTitle("Register Page");
+        stage.setResizable(true);
         stage.show();
     }
 
