@@ -1,0 +1,188 @@
+.header-root {
+    -fx-background-color: #129990;
+    -fx-padding: 15 30 15 30;
+    -fx-alignment: center;
+}
+
+.logo-label {
+    -fx-font-size: 28px;
+    -fx-font-family: "Raleway SemiBold";
+    -fx-text-fill: FFFFF9;
+}
+
+.hyperlink {
+    -fx-font-size: 16px;
+    -fx-text-fill: #FFFFF9;
+    -fx-font-family: "Raleway";
+    -fx-font-weight: normal;
+    -fx-underline: false; 
+    -fx-cursor: hand;
+}
+
+.hyperlink:hover {
+    -fx-underline: true;
+}
+
+.hyperlink:visited {
+    -fx-underline: false;
+}
+
+.sym-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: FFFFF9;
+    -fx-font-family: "Raleway";
+    -fx-font-weight: normal;
+}
+
+.image-view {
+    -fx-cursor: hand;
+}
+
+.section-title {
+    -fx-font-size: 32px;
+    -fx-text-fill: #005555;
+    -fx-font-family: "Raleway Medium"; 
+}
+
+.hoteltravel-title {
+    -fx-font-size: 32px;
+    -fx-text-fill: #005555;
+    -fx-font-family: "Raleway Semibold"; 
+}
+
+.booking-card {
+    -fx-background-color: #FFFFF9;
+    -fx-padding: 40;
+    -fx-border-color: #096B68;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, #00000033, 4, 0, 0, 2);
+    -fx-pref-width: 300;
+    -fx-pref-height: 200;
+}
+
+.booking-divider {
+    -fx-fill: #129990;
+    -fx-arc-height: 5;
+    -fx-arc-width: 5;
+}
+
+.booking-button {
+    -fx-background-color: #FFFB8C;
+    -fx-background-radius: 30;
+    -fx-padding: 8 20;
+    -fx-font-size: 24px;
+    -fx-font-family: "Raleway Medium"; 
+    -fx-text-fill: black;
+    -fx-cursor: hand;
+    -fx-border-radius: 30;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
+}
+
+.telusuri-button {
+    -fx-background-color: #FFFB8C;
+    -fx-background-radius: 30;
+    -fx-padding: 8 0;
+    -fx-font-size: 20px;
+    -fx-cursor: hand;
+    -fx-font-family: "Raleway Medium"; 
+    -fx-text-fill: #005555;
+    -fx-border-radius: 30;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2;
+    -fx-pref-width: 150;
+    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
+}
+
+.booking-button:pressed, .telusuri-button:pressed, .back-button:pressed, .search-control-button:pressed, .slim-button:pressed {
+    -fx-background-color: derive(#FFFB8C, -20%);
+    -fx-text-fill: derive(#096B68, 10%);
+    -fx-border-color: derive(#096B68, -10%);
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.2), 5, 0.1, 0, 1);
+}
+
+.booking-button:hover, .telusuri-button:hover, .back-button:hover, .search-control-button:hover, .slim-button:hover{
+    -fx-background-color: derive(#FFFB8C, 30%);
+}
+
+.search-control-button {
+    -fx-background-color: #FFFB8C;
+    -fx-background-radius: 15;
+    -fx-padding: 6 16;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-font-family: "Raleway Medium"; 
+    -fx-text-fill: #005555;
+    -fx-border-radius: 15;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2;
+    -fx-pref-width: 100;
+    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
+}
+
+
+.slim-button {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15;
+    -fx-padding: 6 16;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-font-family: "Raleway Medium";
+    -fx-text-fill: #005555;
+    -fx-border-radius: 15;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
+    -fx-min-width: 20;
+    -fx-pref-width: 45;
+}
+
+.back-button {
+    -fx-background-color: #FFFB8C;
+    -fx-background-radius: 9999;
+    -fx-padding: 6 16;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-font-family: "Raleway Medium";
+    -fx-text-fill: #005555;
+    -fx-border-radius: 9999;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
+    -fx-min-width: 20;
+    -fx-pref-width: 45;
+}
+
+.expand-textfield {
+    -fx-border-color: #00897B;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 5 10;
+    -fx-font-size: 16px;
+    -fx-font-family: "Raleway";
+    -fx-text-fill: #57C9BD;
+    -fx-pref-width: 200;
+}
+
+.hotel-scrollpane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+}
+.hotel-scrollpane .scroll-bar:vertical {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.hotel-card {
+    -fx-background-color: #FFFFF9;
+    -fx-padding: 16;
+    -fx-spacing: 10;
+    -fx-background-radius: 10;
+    -fx-border-color: #129990;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5,0,0,2);
+}
