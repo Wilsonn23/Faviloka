@@ -1,24 +1,30 @@
-/* HEADER ROOT */
 .header-root {
-    -fx-background-color: #129990; /* hijau toska */
+    -fx-background-color: #129990;
     -fx-padding: 15 30 15 30;
     -fx-alignment: center;
 }
 
-/* LOGO */
 .logo-label {
     -fx-font-size: 28px;
     -fx-font-family: "Raleway SemiBold";
     -fx-text-fill: FFFFF9;
 }
 
-/* MENU */
-.menu-label {
+.hyperlink {
     -fx-font-size: 16px;
-    -fx-text-fill: FFFFF9;
+    -fx-text-fill: #FFFFF9;
     -fx-font-family: "Raleway";
     -fx-font-weight: normal;
+    -fx-underline: false; 
     -fx-cursor: hand;
+}
+
+.hyperlink:hover {
+    -fx-underline: true;
+}
+
+.hyperlink:visited {
+    -fx-underline: false;
 }
 
 .sym-label {
@@ -28,11 +34,6 @@
     -fx-font-weight: normal;
 }
 
-.menu-label:hover {
-    -fx-underline: true;
-}
-
-/* OPTIONAL ICON STYLE */
 .image-view {
     -fx-cursor: hand;
 }
