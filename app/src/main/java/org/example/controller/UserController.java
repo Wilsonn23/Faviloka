@@ -11,6 +11,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+import org.example.database.DBFunctions;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -28,8 +29,16 @@ public class UserController {
     @FXML private TextField teleponField;
     @FXML private TextField emailField;
 
+    private DBFunctions db;
+
+
     @FXML
     public void initialize() {
+        loadImages();
+        db = new DBFunctions();
+    }
+
+    private void loadImages() {
         try {
             // Load image
             InputStream is = getClass().getResourceAsStream("/images/logres.png");
@@ -71,13 +80,21 @@ public class UserController {
     public void handleRegister() {
         String username = usernameField.getText();
         String password = passwordField.getText();
-
         if (username.isEmpty() || password.isEmpty()) {
             showAlert("Error", "Username dan password harus diisi");
             return;
         }
-
-        System.out.println("Register berhasil untuk user: " + username);
+        
+        System.out.println("Register success: " + username);
+        String passwordToStore = password;
+        boolean isSuccess = db.addUser(username, passwordToStore); // Simpan user ke database
+        if (isSuccess) {
+            usernameField.clear();
+            passwordField.clear();
+        } else {
+            showAlert( "Registrasi Gagal", "Username '" + username + "' sudah digunakan. Silakan coba username lain.");
+            usernameField.clear();
+        }
 
         // Sembunyikan form register, tampilkan form biodata
         registerForm.setVisible(false);
