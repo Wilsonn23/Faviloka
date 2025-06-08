@@ -83,4 +83,35 @@ public class DBFunctions {
         }
     }
 
+    public boolean validateUser(String username, String password) {
+        // Implementasi untuk memvalidasi user
+        try (Connection conn = connect();
+             Statement stmt = conn.createStatement()) {
+
+            String sql = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'";
+            var rs = stmt.executeQuery(sql);
+            boolean isValid = rs.next(); // Jika ada hasil, berarti user valid
+            rs.close();
+            return isValid;
+
+        } catch (SQLException e) {
+            System.err.println("Error saat memvalidasi user: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public void updateUserBio(String username, String nama, String telepon, String email) {
+        // Implementasi untuk memperbarui biodata user
+        try (Connection conn = connect();
+             Statement stmt = conn.createStatement()) {
+
+            String sql = "UPDATE users SET name = '" + nama + "', nomor_hp = '" + telepon + "', email = '" + email + "' WHERE username = '" + username + "'";
+            stmt.executeUpdate(sql);
+            System.out.println("Biodata user berhasil diperbarui: " + username);
+
+        } catch (SQLException e) {
+            System.err.println("Error saat memperbarui biodata user: " + e.getMessage());
+        }
+    }
+
 }
