@@ -89,19 +89,15 @@ public class UserController {
         String passwordToStore = password;
         boolean isSuccess = db.addUser(username, passwordToStore); // Simpan user ke database
         if (isSuccess) {
-            usernameField.clear();
-            passwordField.clear();
+            registerForm.setVisible(false);
+            registerForm.setManaged(false);
+
+            biodataForm.setVisible(true);
+            biodataForm.setManaged(true);
         } else {
             showAlert( "Registrasi Gagal", "Username '" + username + "' sudah digunakan. Silakan coba username lain.");
             usernameField.clear();
         }
-
-        // Sembunyikan form register, tampilkan form biodata
-        registerForm.setVisible(false);
-        registerForm.setManaged(false);
-
-        biodataForm.setVisible(true);
-        biodataForm.setManaged(true);
     }
 
     @FXML
