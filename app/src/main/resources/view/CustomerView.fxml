@@ -142,13 +142,10 @@
             <!-- TextField panjang -->
             <TextField fx:id="hotelSearch" promptText="Cari Hotel..." styleClass="expand-textfield" />
         </HBox>
-        <ScrollPane fitToWidth="true" prefHeight="400" styleClass="hotel-scrollpane">
+        <ScrollPane fitToWidth="true" prefHeight="700" styleClass="hotel-scrollpane">
             <content>
-                <VBox fx:id="hotelList" spacing="20" alignment="TOP_CENTER">
-                    <padding>
-                        <Insets top="20" right="20" bottom="20" left="20"/>
-                    </padding>
-                </VBox>
+                <GridPane fx:id="hotelList" hgap="20" vgap="20">
+                </GridPane>
             </content>
         </ScrollPane>
     </VBox>

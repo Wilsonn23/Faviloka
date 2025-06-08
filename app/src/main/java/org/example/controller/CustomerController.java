@@ -6,17 +6,23 @@ import org.example.model.KamarHotel;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.Cursor;
 import javafx.scene.control.*;
 
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelList; 
+    private VBox rootVBox, mainPage, hotelPage, travelPage; 
 
     @FXML
     private HBox menuBox, cardBox;
@@ -33,6 +39,9 @@ public class CustomerController {
 
     @FXML 
     private TextField hotelSearch;
+
+    @FXML 
+    private GridPane hotelList;
 
 
     public void initialize() {
@@ -73,41 +82,99 @@ public class CustomerController {
             }
         });
     }
-    public void loadHotelData() {
-        hotelList.getChildren().clear(); // Reset list
 
-        List<KamarHotel> daftarKamar = getDummyKamarHotels(); // bisa diganti ke data dari database/API
+    public void loadHotelData() {
+        hotelList.getChildren().clear(); // Reset
+        hotelList.getColumnConstraints().clear();
+        hotelList.setHgap(20);
+        hotelList.setVgap(20);
+
+        List<KamarHotel> daftarKamar = getDummyKamarHotels();
+
+        int col = 0;
+        int row = 0;
 
         for (KamarHotel kamar : daftarKamar) {
-            VBox card = new VBox(8); // spacing antar elemen
+            VBox card = new VBox(10);
+            card.setAlignment(Pos.TOP_CENTER);
+            card.setPadding(new Insets(15));
+            card.setPrefWidth(350);
             card.getStyleClass().add("hotel-card");
-            card.setPadding(new Insets(10));
-            card.setStyle("-fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-border-radius: 8px; -fx-background-radius: 8px;");
 
+            // Gambar hotel
             ImageView image = new ImageView(new Image(kamar.getImageUrl()));
-            image.setFitHeight(120);
-            image.setFitWidth(180);
-            image.setPreserveRatio(true);
+            image.setFitWidth(250);
+            image.setFitHeight(250);
+            image.setPreserveRatio(false);
+            image.setSmooth(true);
+            image.setStyle("-fx-border-radius: 10; -fx-background-radius: 10;");
+            Rectangle clip = new Rectangle(250, 250);
+            clip.setArcWidth(50);
+            clip.setArcHeight(50);
+            image.setClip(clip);
+            Rectangle border = new Rectangle(250, 250);
+            border.setArcWidth(50);
+            border.setArcHeight(50);
+            border.setFill(Color.TRANSPARENT);
+            border.setStroke(Color.CHARTREUSE);
+            border.setStrokeWidth(4);
+            StackPane stack = new StackPane(border, image);
+            stack.setPadding(new Insets(5));
 
+            // Nama hotel
             Label name = new Label(kamar.getName());
-            name.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+            name.setStyle("-fx-font-size: 24px; -fx-font-family: Raleway Medium ; -fx-text-fill: #005555;");  
 
-            Label rating = new Label("⭐ " + kamar.getRating());
-            rating.setStyle("-fx-text-fill: #f39c12; -fx-font-size: 14px;");
 
-            Label location = new Label(kamar.getLocation());
-            location.setStyle("-fx-text-fill: #555555; -fx-font-size: 14px;");
+            // Baris lokasi dan rating
+            HBox infoRow = new HBox(10);
+            infoRow.setAlignment(Pos.CENTER);
 
-            card.getChildren().addAll(image, name, rating, location);
-            hotelList.getChildren().add(card);
-            VBox.setMargin(card, new Insets(10));
+            // Ikon lokasi
+            ImageView locationIcon = new ImageView(new Image(getClass().getResource("/images/location.png").toExternalForm()));
+            locationIcon.setFitHeight(32);
+            locationIcon.setFitWidth(28);
+
+            Label locationLabel = new Label(kamar.getLocation());
+            locationLabel.setStyle("-fx-font-size: 20px; -fx-font-family: Raleway Medium; -fx-text-fill: #005555;");
+
+            // Ikon bintang
+            ImageView starIcon = new ImageView(new Image(getClass().getResource("/images/rating.png").toExternalForm()));
+            starIcon.setFitHeight(36);
+            starIcon.setFitWidth(36);
+
+            Label ratingLabel = new Label(String.format("%.1f / 5", kamar.getRating()));
+            ratingLabel.setStyle("-fx-font-size: 20px; -fx-font-family: Raleway Medium; -fx-text-fill: #005555;");
+
+            infoRow.getChildren().addAll(locationIcon, locationLabel, starIcon, ratingLabel);
+
+            // Tombol Telusuri
+            Button telusuriBtn = new Button("Telusuri");
+            telusuriBtn.getStyleClass().add("telusuri-button");
+
+            card.getChildren().addAll(image, name, infoRow, telusuriBtn);
+
+            hotelList.add(card, col, row);
+
+            col++;
+            if (col == 3) {
+                col = 0;
+                row++;
+            }
         }
+        hotelList.setAlignment(Pos.TOP_CENTER);
+        hotelList.setHgap(30);
+        hotelList.setVgap(30);
+        hotelList.setPadding(new Insets(20));
     }
 
     private List<KamarHotel> getDummyKamarHotels() {
         return List.of(
             new KamarHotel("Hotel Santika", 4.5, "Yogyakarta", getClass().getResource("/images/logres.png").toExternalForm()),
-            new KamarHotel("Hotel Mewah", 4.8, "Jakarta", getClass().getResource("/images/logres.png").toExternalForm())
+            new KamarHotel("Hotel Mewah", 4.8, "Jakarta", getClass().getResource("/images/logres.png").toExternalForm()),
+            new KamarHotel("Hotel A", 4.5, "Yogyakarta", getClass().getResource("/images/logres.png").toExternalForm()),
+            new KamarHotel("Hotel B", 4.8, "Bandung", getClass().getResource("/images/logres.png").toExternalForm()),
+            new KamarHotel("Hotel C", 4.8, "Jakarta", getClass().getResource("/images/logres.png").toExternalForm())
         );
     }
 
