@@ -25,7 +25,7 @@
         <HBox fx:id="menuBox" spacing="15" alignment="CENTER_RIGHT">
             <Hyperlink text="Home" onAction="#handleMainPage" styleClass="hyperlink"/>
             <Label text="|" styleClass="sym-label"/>
-            <Hyperlink text="History" styleClass="hyperlink"/>
+            <Hyperlink text="History" onAction="#handleHistoryPage" styleClass="hyperlink"/>
             <Label text="|" styleClass="sym-label"/>
             <Hyperlink text="Customer Service" styleClass="hyperlink"/>
             <ImageView fitWidth="28" fitHeight="28">
@@ -221,4 +221,341 @@
             </Button>
         </HBox>
     </VBox>
+
+<VBox fx:id="historyPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+        <!-- Header -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="40" right="40" bottom="0" left="40"/>
+            </padding>
+
+            <Button styleClass="back-button" onAction="#handleMainPage">
+                <graphic>
+                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/back_icon.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Label text="History Transaksi" styleClass="hoteltravel-title" />
+        </HBox>
+
+        <!-- Divider -->
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets left="90" top="0" bottom="10"/>
+            </padding>
+            <Rectangle width="330" height="3" styleClass="booking-divider" />
+        </HBox>
+
+        <!-- Search Bar -->
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets left="40" right="40" bottom="20"/>
+            </padding>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Search" styleClass="search-control-button" />
+            <TextField promptText="Cari ID History Transaksi..." prefWidth="300" styleClass="expand-textfield" />
+        </HBox>
+
+        <!-- History Items Container with ScrollPane -->
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="history-scrollpane">
+            <VBox spacing="15" alignment="CENTER">
+                <padding>
+                    <Insets left="40" right="40" bottom="20"/>
+                </padding>
+
+            <!-- History Item #1 -->
+            <HBox styleClass="history-card" spacing="0" alignment="CENTER" prefWidth="1000">
+                <padding>
+                    <Insets top="25" bottom="25" left="40" right="40"/>
+                </padding>
+                
+                <!-- Left Section with Icon and Details -->
+                <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitWidth="50" fitHeight="50">
+                        <image>
+                            <Image url="@/images/travel_icon.png" />
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label text="History ID #04" styleClass="history-id" />
+                        <Label text="13 Mei 2025" styleClass="history-date" />
+                    </VBox>
+                </HBox>
+
+                <!-- Dotted Divider -->
+                <Region styleClass="dotted-divider" prefWidth="1" HBox.hgrow="NEVER">
+                    <HBox.margin>
+                        <Insets left="30" right="30"/>
+                    </HBox.margin>
+                </Region>
+
+                <!-- Center Section with Price and Status -->
+                <VBox spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Harga: Rp110.000,00" styleClass="history-price" />
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="Paid Status:" styleClass="status-label" />
+                        <Button text="Paid" styleClass="paid-status" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Section with Refund Button -->
+                <VBox spacing="12" alignment="CENTER_RIGHT" HBox.hgrow="NEVER">
+                    <Button text="Refund" styleClass="refund-button" />
+                </VBox>
+            </HBox>
+
+            <!-- History Item #2 -->
+            <HBox styleClass="history-card" spacing="0" alignment="CENTER" prefWidth="1000">
+                <padding>
+                    <Insets top="25" bottom="25" left="40" right="40"/>
+                </padding>
+                
+                <!-- Left Section with Icon and Details -->
+                <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitWidth="50" fitHeight="50">
+                        <image>
+                            <Image url="@/images/hotel_icon.png" />
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label text="History ID #03" styleClass="history-id" />
+                        <Label text="13 Mei 2025" styleClass="history-date" />
+                    </VBox>
+                </HBox>
+
+                <!-- Dotted Divider -->
+                <Region styleClass="dotted-divider" prefWidth="1" HBox.hgrow="NEVER">
+                    <HBox.margin>
+                        <Insets left="30" right="30"/>
+                    </HBox.margin>
+                </Region>
+
+                <!-- Center Section with Price and Status -->
+                <VBox spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Harga: Rp1.000.000,00" styleClass="history-price" />
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="Paid Status:" styleClass="status-label" />
+                        <Button text="Unpaid" styleClass="unpaid-status" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Section with Refund Button -->
+                <VBox spacing="12" alignment="CENTER_RIGHT" HBox.hgrow="NEVER">
+                    <Button text="Refund" styleClass="refund-button" />
+                </VBox>
+            </HBox>
+
+            <!-- History Item #3 -->
+            <HBox styleClass="history-card" spacing="0" alignment="CENTER" prefWidth="1000">
+                <padding>
+                    <Insets top="25" bottom="25" left="40" right="40"/>
+                </padding>
+                
+                <!-- Left Section with Icon and Details -->
+                <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitWidth="50" fitHeight="50">
+                        <image>
+                            <Image url="@/images/travel_icon.png" />
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label text="History ID #02" styleClass="history-id" />
+                        <Label text="12 Mei 2025" styleClass="history-date" />
+                    </VBox>
+                </HBox>
+
+                <!-- Dotted Divider -->
+                <Region styleClass="dotted-divider" prefWidth="1" HBox.hgrow="NEVER">
+                    <HBox.margin>
+                        <Insets left="30" right="30"/>
+                    </HBox.margin>
+                </Region>
+
+                <!-- Center Section with Price and Status -->
+                <VBox spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Harga: Rp135.000,00" styleClass="history-price" />
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="Paid Status:" styleClass="status-label" />
+                        <Button text="Paid" styleClass="paid-status" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Section with Refund Button -->
+                <VBox spacing="12" alignment="CENTER_RIGHT" HBox.hgrow="NEVER">
+                    <Button text="Refund" styleClass="refund-button" />
+                </VBox>
+            </HBox>
+
+            <!-- History Item #4 -->
+            <HBox styleClass="history-card" spacing="0" alignment="CENTER" prefWidth="1000">
+                <padding>
+                    <Insets top="25" bottom="25" left="40" right="40"/>
+                </padding>
+                
+                <!-- Left Section with Icon and Details -->
+                <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitWidth="50" fitHeight="50">
+                        <image>
+                            <Image url="@/images/hotel_icon.png" />
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label text="History ID #01" styleClass="history-id" />
+                        <Label text="10 Mei 2025" styleClass="history-date" />
+                    </VBox>
+                </HBox>
+
+                <!-- Dotted Divider -->
+                <Region styleClass="dotted-divider" prefWidth="1" HBox.hgrow="NEVER">
+                    <HBox.margin>
+                        <Insets left="30" right="30"/>
+                    </HBox.margin>
+                </Region>
+
+                <!-- Center Section with Price and Status -->
+                <VBox spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Harga: Rp750.000,00" styleClass="history-price" />
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="Paid Status:" styleClass="status-label" />
+                        <Button text="Unpaid" styleClass="unpaid-status" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Section with Refund Button -->
+                <VBox spacing="12" alignment="CENTER_RIGHT" HBox.hgrow="NEVER">
+                    <Button text="Refund" styleClass="refund-button" />
+                </VBox>
+            </HBox>
+
+            <!-- History Item #5 -->
+            <HBox styleClass="history-card" spacing="0" alignment="CENTER" prefWidth="1000">
+                <padding>
+                    <Insets top="25" bottom="25" left="40" right="40"/>
+                </padding>
+                
+                <!-- Left Section with Icon and Details -->
+                <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitWidth="50" fitHeight="50">
+                        <image>
+                            <Image url="@/images/travel_icon.png" />
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label text="History ID #00" styleClass="history-id" />
+                        <Label text="08 Mei 2025" styleClass="history-date" />
+                    </VBox>
+                </HBox>
+
+                <!-- Dotted Divider -->
+                <Region styleClass="dotted-divider" prefWidth="1" HBox.hgrow="NEVER">
+                    <HBox.margin>
+                        <Insets left="30" right="30"/>
+                    </HBox.margin>
+                </Region>
+
+                <!-- Center Section with Price and Status -->
+                <VBox spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Harga: Rp89.000,00" styleClass="history-price" />
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="Paid Status:" styleClass="status-label" />
+                        <Button text="Paid" styleClass="paid-status" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Section with Refund Button -->
+                <VBox spacing="12" alignment="CENTER_RIGHT" HBox.hgrow="NEVER">
+                    <Button text="Refund" styleClass="refund-button" />
+                </VBox>
+            </HBox>
+
+            <!-- History Item #6 -->
+            <HBox styleClass="history-card" spacing="0" alignment="CENTER" prefWidth="1000">
+                <padding>
+                    <Insets top="25" bottom="25" left="40" right="40"/>
+                </padding>
+                
+                <!-- Left Section with Icon and Details -->
+                <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitWidth="50" fitHeight="50">
+                        <image>
+                            <Image url="@/images/hotel_icon.png" />
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label text="History ID #99" styleClass="history-id" />
+                        <Label text="05 Mei 2025" styleClass="history-date" />
+                    </VBox>
+                </HBox>
+
+                <!-- Dotted Divider -->
+                <Region styleClass="dotted-divider" prefWidth="1" HBox.hgrow="NEVER">
+                    <HBox.margin>
+                        <Insets left="30" right="30"/>
+                    </HBox.margin>
+                </Region>
+
+                <!-- Center Section with Price and Status -->
+                <VBox spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Harga: Rp2.500.000,00" styleClass="history-price" />
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="Paid Status:" styleClass="status-label" />
+                        <Button text="Paid" styleClass="paid-status" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Section with Refund Button -->
+                <VBox spacing="12" alignment="CENTER_RIGHT" HBox.hgrow="NEVER">
+                    <Button text="Refund" styleClass="refund-button" />
+                </VBox>
+            </HBox>
+
+            <!-- History Item #7 -->
+            <HBox styleClass="history-card" spacing="0" alignment="CENTER" prefWidth="1000">
+                <padding>
+                    <Insets top="25" bottom="25" left="40" right="40"/>
+                </padding>
+                
+                <!-- Left Section with Icon and Details -->
+                <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <ImageView fitWidth="50" fitHeight="50">
+                        <image>
+                            <Image url="@/images/travel_icon.png" />
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2" alignment="CENTER_LEFT">
+                        <Label text="History ID #98" styleClass="history-id" />
+                        <Label text="03 Mei 2025" styleClass="history-date" />
+                    </VBox>
+                </HBox>
+
+                <!-- Dotted Divider -->
+                <Region styleClass="dotted-divider" prefWidth="1" HBox.hgrow="NEVER">
+                    <HBox.margin>
+                        <Insets left="30" right="30"/>
+                    </HBox.margin>
+                </Region>
+
+                <!-- Center Section with Price and Status -->
+                <VBox spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Harga: Rp325.000,00" styleClass="history-price" />
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="Paid Status:" styleClass="status-label" />
+                        <Button text="Unpaid" styleClass="unpaid-status" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Section with Refund Button -->
+                <VBox spacing="12" alignment="CENTER_RIGHT" HBox.hgrow="NEVER">
+                    <Button text="Refund" styleClass="refund-button" />
+                </VBox>
+            </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
 </VBox>

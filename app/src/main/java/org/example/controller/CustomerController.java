@@ -7,20 +7,22 @@ import org.example.model.KamarHotel;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.control.*;
 
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage; 
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, historyPage; 
 
     @FXML
     private HBox menuBox, cardBox;
@@ -187,8 +189,10 @@ public class CustomerController {
         hotelPage.setVisible(false);
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-        hotelDetailPage.setVisible(false); 
+        hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
+        historyPage.setManaged(false);
+        historyPage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -206,6 +210,21 @@ public class CustomerController {
         mainPage.setVisible(false);
         travelPage.setManaged(true);
         travelPage.setVisible(true);
+    }
+
+    public void handleHistoryPage(){
+        hotelPage.setManaged(false);
+        hotelPage.setVisible(false);
+        travelPage.setManaged(false);
+        travelPage.setVisible(false);
+        hotelDetailPage.setVisible(false);
+        hotelDetailPage.setManaged(false);
+
+        mainPage.setManaged(false);
+        mainPage.setVisible(false);
+
+        historyPage.setManaged(true);
+        historyPage.setVisible(true);
     }
 
     public void handleHotelSearch() {
