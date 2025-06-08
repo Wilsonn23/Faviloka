@@ -80,28 +80,29 @@
     -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
 }
 
-.search-button {
+.telusuri-button {
     -fx-background-color: #FFFB8C;
-    -fx-background-radius: 15;
-    -fx-padding: 8 20;
-    -fx-font-size: 16px;
+    -fx-background-radius: 30;
+    -fx-padding: 8 0;
+    -fx-font-size: 20px;
     -fx-cursor: hand;
     -fx-font-family: "Raleway Medium"; 
     -fx-text-fill: #005555;
-    -fx-border-radius: 15;
+    -fx-border-radius: 30;
     -fx-border-color: #096B68;
     -fx-border-width: 2;
+    -fx-pref-width: 150;
     -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
 }
 
-.booking-button:pressed, .booking-button:pressed, .back-button:pressed, .search-control-button:pressed, .slim-button:pressed {
+.booking-button:pressed, .telusuri-button:pressed, .back-button:pressed, .search-control-button:pressed, .slim-button:pressed {
     -fx-background-color: derive(#FFFB8C, -20%);
     -fx-text-fill: derive(#096B68, 10%);
     -fx-border-color: derive(#096B68, -10%);
     -fx-effect: innershadow(gaussian, rgba(0,0,0,0.2), 5, 0.1, 0, 1);
 }
 
-.booking-button:hover, .booking-button:hover, .back-button:hover, .search-control-button:hover, .slim-button:hover{
+.booking-button:hover, .telusuri-button:hover, .back-button:hover, .search-control-button:hover, .slim-button:hover{
     -fx-background-color: derive(#FFFB8C, 30%);
 }
 
@@ -119,6 +120,7 @@
     -fx-pref-width: 100;
     -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
 }
+
 
 .slim-button {
     -fx-background-color: #FFFFFF;
@@ -167,13 +169,19 @@
     -fx-background: transparent;
     -fx-background-color: transparent;
 }
+.hotel-scrollpane .scroll-bar:vertical {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
 
 .hotel-card {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #FFFFF9;
     -fx-padding: 16;
     -fx-spacing: 10;
     -fx-background-radius: 10;
-    -fx-border-color: #cccccc;
+    -fx-border-color: #129990;
     -fx-border-radius: 10;
+    -fx-border-width: 2;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5,0,0,2);
 }
