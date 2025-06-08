@@ -20,8 +20,8 @@ import javafx.scene.control.*;
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage; 
-
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage;
+    
     @FXML
     private HBox menuBox, cardBox;
     
@@ -221,5 +221,18 @@ public class CustomerController {
         // Tampilkan halaman detail
         hotelPage.setVisible(false); hotelPage.setManaged(false);
         hotelDetailPage.setVisible(true); hotelDetailPage.setManaged(true);
+    }
+public void handleCustomerServicePage() {
+        mainPage.setManaged(false);
+        mainPage.setVisible(false);
+
+        hotelPage.setManaged(false);
+        hotelPage.setVisible(false);
+
+        travelPage.setManaged(false);
+        travelPage.setVisible(false);
+
+        customerServicePage.setManaged(true);
+        customerServicePage.setVisible(true);
     }
 }
