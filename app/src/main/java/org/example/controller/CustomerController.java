@@ -2,7 +2,9 @@ package org.example.controller;
 
 import java.util.List;
 
+import org.example.database.DBFunctions;
 import org.example.model.KamarHotel;
+import org.example.dao.KamarHotelDAO;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -43,8 +45,11 @@ public class CustomerController {
     @FXML 
     private GridPane hotelList;
 
+    private KamarHotelDAO kamarHotelDb;
 
     public void initialize() {
+        kamarHotelDb = new KamarHotelDAO(); 
+        loadHotelData(); 
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -81,6 +86,14 @@ public class CustomerController {
                 menuBox.setSpacing(10);
             }
         });
+        System.out.println("Mencoba memuat gambar tes...");
+        try {
+            Image testImage = new Image(getClass().getResource("/images/hotel_santika.png").toExternalForm());
+            System.out.println("TES BERHASIL: hotel_santika.png ditemukan!");
+        } catch (Exception e) {
+            System.err.println("TES GAGAL: hotel_santika.png TIDAK ditemukan di path tersebut.");
+            e.printStackTrace();
+        }
     }
 
     public void loadHotelData() {
@@ -89,7 +102,7 @@ public class CustomerController {
         hotelList.setHgap(20);
         hotelList.setVgap(20);
 
-        List<KamarHotel> daftarKamar = getDummyKamarHotels();
+        List<KamarHotel> daftarKamar = kamarHotelDb.getAllKamarHotels(); // Ambil data dari database
 
         int col = 0;
         int row = 0;
@@ -102,9 +115,19 @@ public class CustomerController {
             card.getStyleClass().add("hotel-card");
 
             // Gambar hotel
-            ImageView image = new ImageView(new Image(kamar.getImageUrl()));
+            ImageView image = new ImageView();
             image.setFitWidth(250);
             image.setFitHeight(250);
+            String imagePath = kamar.getImageUrl(); 
+            if (imagePath != null && !imagePath.trim().isEmpty()) {
+                try {
+                    image.setImage(new Image(getClass().getResource(imagePath).toExternalForm()));
+                } catch (Exception e) {
+                    System.err.println("Gagal memuat resource gambar: " + imagePath);
+                }
+            } else {
+                System.out.println("Hotel '" + kamar.getName() + "' tidak memiliki path gambar.");
+            }
             image.setPreserveRatio(false);
             image.setSmooth(true);
             image.setStyle("-fx-border-radius: 10; -fx-background-radius: 10;");
@@ -168,15 +191,6 @@ public class CustomerController {
         hotelList.setPadding(new Insets(20));
     }
 
-    private List<KamarHotel> getDummyKamarHotels() {
-        return List.of(
-            new KamarHotel("Hotel Santika", 4.5, "Yogyakarta", getClass().getResource("/images/logres.png").toExternalForm()),
-            new KamarHotel("Hotel Mewah", 4.8, "Jakarta", getClass().getResource("/images/logres.png").toExternalForm()),
-            new KamarHotel("Hotel A", 4.5, "Yogyakarta", getClass().getResource("/images/logres.png").toExternalForm()),
-            new KamarHotel("Hotel B", 4.8, "Bandung", getClass().getResource("/images/logres.png").toExternalForm()),
-            new KamarHotel("Hotel C", 4.8, "Jakarta", getClass().getResource("/images/logres.png").toExternalForm())
-        );
-    }
 
     public void handleMainPage() {
         mainPage.setManaged(true);

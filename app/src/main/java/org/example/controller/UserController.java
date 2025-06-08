@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import org.example.database.DBFunctions;
+import org.example.dao.UserDAO;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,14 +30,14 @@ public class UserController {
     @FXML private TextField teleponField;
     @FXML private TextField emailField;
 
-    private DBFunctions db;
+    private UserDAO userDb;
     private String currentUsername;
 
 
     @FXML
     public void initialize() {
         loadImages();
-        db = new DBFunctions();
+        userDb = new UserDAO();
     }
 
     private void loadImages() {
@@ -88,7 +89,7 @@ public class UserController {
         
         System.out.println("Register success: " + username);
         String passwordToStore = password;
-        boolean isSuccess = db.addUser(username, passwordToStore); // Simpan user ke database
+        boolean isSuccess = userDb.addUser(username, passwordToStore); // Simpan user ke database
         if (isSuccess) {
             this.currentUsername = username;
             registerForm.setVisible(false);
@@ -113,7 +114,7 @@ public class UserController {
             return;
         }
 
-        db.updateUserBio(this.currentUsername, nama, telepon, email);
+        userDb.updateUserBio(this.currentUsername, nama, telepon, email);
         this.currentUsername = null; // Update username jika diperlukan
 
         System.out.println("Biodata disimpan:");
@@ -153,7 +154,7 @@ public class UserController {
             return;
         }
 
-        Boolean isValid = db.validateUser(username, password);
+        Boolean isValid = userDb.validateUser(username, password);
         if (!isValid) {
             showAlert("Login Gagal", "Username atau password salah");
             return;

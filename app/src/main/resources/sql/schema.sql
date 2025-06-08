@@ -7,3 +7,11 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT UNIQUE,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS kamar_hotel (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nama_hotel TEXT NOT NULL,
+    rating REAL NOT NULL,
+    lokasi TEXT,
+    image_path TEXT
+);

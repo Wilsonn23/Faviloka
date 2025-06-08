@@ -1,5 +1,6 @@
 package org.example; // Pastikan package ini sesuai dengan lokasi file Anda
 
+import org.example.dao.KamarHotelDAO;
 import org.example.database.DBFunctions; // Import kelas DBFunctions yang telah dibuat
 
 import javafx.application.Application;
@@ -13,14 +14,14 @@ public class Main extends Application {
 
     public void init() throws Exception {
         System.out.println("Menginisialisasi database...");
-        DBFunctions dbFunctions = new DBFunctions();
-        dbFunctions.initializeDatabase();
+        DBFunctions.initializeDatabase();
+        KamarHotelDAO kamarHotelDAO = new KamarHotelDAO();
+        kamarHotelDAO.seedKamarHotelData();
         System.out.println("Inisialisasi database selesai.");
     }
 
     public void start(Stage stage) throws Exception {
-        DBFunctions dbFunctions = new DBFunctions();
-        dbFunctions.connect(); // Memanggil fungsi connect untuk menghubungkan ke database
+        DBFunctions.connect(); // Memanggil fungsi connect untuk menghubungkan ke database
         Parent root = FXMLLoader.load(getClass().getResource("/view/RegisterView.fxml"));
         Scene scene = new Scene(root, 1000, 600);
         stage.setTitle("Register Page");
