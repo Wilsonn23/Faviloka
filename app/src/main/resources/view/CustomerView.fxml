@@ -315,7 +315,7 @@
         </HBox>
 
         <!-- History Items Container with ScrollPane -->
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="hotel-scrollpane">
             <VBox spacing="15" alignment="CENTER">
                 <padding>
                     <Insets left="40" right="40" bottom="20"/>
