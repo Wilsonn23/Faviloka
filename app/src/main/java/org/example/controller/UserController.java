@@ -30,6 +30,7 @@ public class UserController {
     @FXML private TextField emailField;
 
     private DBFunctions db;
+    private String currentUsername;
 
 
     @FXML
@@ -89,6 +90,7 @@ public class UserController {
         String passwordToStore = password;
         boolean isSuccess = db.addUser(username, passwordToStore); // Simpan user ke database
         if (isSuccess) {
+            this.currentUsername = username;
             registerForm.setVisible(false);
             registerForm.setManaged(false);
 
@@ -110,6 +112,9 @@ public class UserController {
             showAlert("Error", "Semua field biodata harus diisi");
             return;
         }
+
+        db.updateUserBio(this.currentUsername, nama, telepon, email);
+        this.currentUsername = null; // Update username jika diperlukan
 
         System.out.println("Biodata disimpan:");
         System.out.println("Nama: " + nama);
@@ -148,7 +153,14 @@ public class UserController {
             return;
         }
 
+        Boolean isValid = db.validateUser(username, password);
+        if (!isValid) {
+            showAlert("Login Gagal", "Username atau password salah");
+            return;
+        }
+
         System.out.println("Login berhasil untuk user: " + username);
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/CustomerView.fxml"));
             Parent mainpageRoot = loader.load();
