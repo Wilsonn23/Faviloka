@@ -2,9 +2,8 @@ package org.example.controller;
 
 import java.util.List;
 
-import org.example.database.DBFunctions;
-import org.example.model.KamarHotel;
 import org.example.dao.KamarHotelDAO;
+import org.example.model.KamarHotel;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -209,6 +208,8 @@ public class CustomerController {
         hotelDetailPage.setManaged(false);
         historyPage.setManaged(false);
         historyPage.setVisible(false);
+        customerServicePage.setManaged(false);
+        customerServicePage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -238,6 +239,9 @@ public class CustomerController {
 
         mainPage.setManaged(false);
         mainPage.setVisible(false);
+
+        customerServicePage.setManaged(false);
+        customerServicePage.setVisible(false);
 
         historyPage.setManaged(true);
         historyPage.setVisible(true);
