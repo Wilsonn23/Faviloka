@@ -512,34 +512,7 @@
 .route-dot-end   { -fx-background-color: transparent;
                    -fx-border-color: #129990; -fx-border-width: 2; }
 
-/* garis titik-titik horizontal antara dua titik */
-.route-dotted-line {
-    -fx-border-color: #129990;
-    -fx-border-width: 1 0 0 0;          /* garis atas saja */
-    -fx-border-style: dotted;
-}
 
-/* kotak info provider & harga */
-.price-box {
-    -fx-border-color: #129990;
-    -fx-border-radius: 12;
-    -fx-background-radius: 12;
-    -fx-padding: 8 14;
-    -fx-pref-width: 240;          /* ← lebar konstan */
-}
-
-/* angka harga */
-.price-value {
-    -fx-text-fill: #cc9900;
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-}
-
-/* sisa kursi di kanan */
-.seat-left {
-    -fx-font-size: 16px;
-    -fx-text-fill: #005555;
-}
 
 /* Divider vertikal di tengah kartu */
 .dotted2-divider {
@@ -562,27 +535,6 @@
 .flex-space {                      /* class kosong – dipakai di HBox */
 }
 
-.booking2-button {
-    -fx-background-color: #FFFB8C;
-    -fx-background-radius: 20px;
-    -fx-padding: 6 16;
-    -fx-font-size: 14px;
-    -fx-cursor: hand;
-    -fx-font-family: "Raleway Medium"; 
-    -fx-text-fill: #005555;
-    -fx-border-radius: 20px;
-    -fx-border-color: #096B68;
-    -fx-border-width: 2;
-    -fx-min-width: 100px;
-    -fx-min-height: 35px;
-    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
-}
-
-.date-label {
-    -fx-font-size: 18px;
-    -fx-font-family: "Raleway Semibold";
-    -fx-text-fill: #005555;
-}
 /* === PAYMENT PAGE STYLES === */
 
 .payment-title {
@@ -814,4 +766,60 @@
     -fx-background-color: #BDBDBD; /* Warna abu-abu */
     -fx-text-fill: #757575;
     -fx-opacity: 0.8; /* Sedikit transparan untuk menunjukkan status non-aktif */
+}
+
+/* Garis putus-putus horizontal antara dua titik */
+.route-dotted-line {
+    -fx-border-color: #129990;
+    -fx-border-width: 2 0 0 0; /* Garis atas saja */
+    -fx-border-style: dotted;
+    -fx-min-height: 2;
+    -fx-pref-height: 2;
+    -fx-opacity: 0.7;
+}
+
+/* Kotak info provider & harga */
+.price-box {
+    -fx-border-color: #129990;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 8 14;
+    -fx-pref-width: 200px; /* Lebar yang lebih kecil */
+}
+
+/* Angka harga (pastikan sudah ada) */
+.price-value {
+    -fx-text-fill: #cc9900;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Sisa kursi di kanan (pastikan sudah ada) */
+.seat-left {
+    -fx-font-size: 16px;
+    -fx-font-family: "Raleway Semibold"; /* Sedikit lebih tebal */
+    -fx-text-fill: #005555;
+}
+
+/* Tombol booking (pastikan sudah ada) */
+.booking2-button {
+    -fx-background-color: #FFFB8C;
+    -fx-background-radius: 20px;
+    -fx-padding: 6 16;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-font-family: "Raleway Medium"; 
+    -fx-text-fill: #005555;
+    -fx-border-radius: 20px;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2;
+    -fx-min-width: 100px;
+    -fx-min-height: 35px;
+    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
+}
+
+.date-label { /* Ubah style ini agar tidak terlalu besar */
+    -fx-font-size: 16px;
+    -fx-font-family: "Raleway"; /* Ganti dari Semibold ke normal */
+    -fx-text-fill: #7F8C8D;
 }

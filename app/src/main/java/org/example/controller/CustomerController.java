@@ -884,73 +884,75 @@ public class CustomerController {
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(16));
         card.setMaxWidth(880);
+        card.setPrefSize(880, 120); // (width, height) - Anda bisa sesuaikan nilainya
 
-        /* ———————————————————— KIRI ———————————————————— */
-        VBox routeBox = new VBox(8);
-        routeBox.setAlignment(Pos.TOP_LEFT);
+        /* --- KIRI: Rute, Waktu, dan Tanggal --- */
+        VBox leftSection = new VBox(8);
+        leftSection.setAlignment(Pos.CENTER_LEFT);
+        
+        HBox routeLine = new HBox(10); // HBox untuk kota asal -> kota tujuan
+        routeLine.setAlignment(Pos.CENTER_LEFT);
 
-        /* baris kota + garis horizontal */
-        HBox cityRow = new HBox(10);
-        cityRow.setAlignment(Pos.CENTER_LEFT);
-
-        // titik asal
         Label dotStart = new Label();
         dotStart.getStyleClass().add("route-dot-start");
-        VBox origin = new VBox(
-                createLabel(t.getOrigin(), "route-label"),
-                createLabel(t.getDepartTime().toString(), "datetime-label"));
+        Label originLabel = createLabel(t.getOrigin(), "route-label");
 
-        // garis horizontal fleksibel
-        Region fullLine = new Region();
-        fullLine.getStyleClass().add("route-line-full");
-        HBox.setHgrow(fullLine, Priority.ALWAYS);
+        // Garis putus-putus di tengah
+        Region dottedLine = new Region();
+        dottedLine.getStyleClass().add("route-dotted-line");
+        HBox.setHgrow(dottedLine, Priority.ALWAYS);
 
-        // titik tujuan
         Label dotEnd = new Label();
         dotEnd.getStyleClass().add("route-dot-end");
-        VBox dest = new VBox(
-                createLabel(t.getDestination(), "route-label"),
-                createLabel(t.getArriveTime().toString(), "datetime-label"));
+        Label destinationLabel = createLabel(t.getDestination(), "route-label");
 
-        cityRow.getChildren().addAll(dotStart, origin, fullLine, dotEnd, dest);
+        routeLine.getChildren().addAll(dotStart, originLabel, dottedLine, dotEnd, destinationLabel);
 
-        /* tanggal – ditempatkan CENTER di bawah garis */
-        HBox dateRow = new HBox();
-        Region dateSpacer = new Region();
-        HBox.setHgrow(dateSpacer, Priority.ALWAYS);
-        Label dateLbl = createLabel(
-                t.getDate().format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)),
-                "date-label");
-        dateRow.getChildren().addAll(dateSpacer, dateLbl); // spacer kiri, tanggal kanan → kira-kira tengah
+        // HBox untuk Waktu dan Tanggal di bawah rute
+        HBox timeAndDateLine = new HBox(10);
+        timeAndDateLine.setAlignment(Pos.CENTER_LEFT);
 
-        routeBox.getChildren().addAll(cityRow, dateRow);
+        Label departTimeLabel = createLabel(t.getDepartTime().toString(), "datetime-label");
+        Label dateLabel = createLabel(
+            t.getDate().format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)), 
+            "datetime-label"); // Format tanggal
+        Label arriveTimeLabel = createLabel(t.getArriveTime().toString(), "datetime-label");
+        
+        // Spacer untuk mendorong tanggal & waktu tiba ke kanan
+        Region timeSpacer = new Region();
+        HBox.setHgrow(timeSpacer, Priority.ALWAYS);
 
-        /* —————————— PEMISAH VERTIKAL —————————— */
+        timeAndDateLine.getChildren().addAll(departTimeLabel, timeSpacer, dateLabel, arriveTimeLabel);
+        
+        leftSection.getChildren().addAll(routeLine, timeAndDateLine);
+        leftSection.setPrefWidth(350); // Beri lebar tetap agar rapi
+
+        /* --- PEMISAH VERTIKAL --- */
         Region divider = new Region();
         divider.getStyleClass().add("dotted2-divider");
-        divider.setPrefWidth(2);
-        divider.setPrefHeight(70);
 
-        /* ———————————————————— KANAN ———————————————————— */
-        HBox rightArea = new HBox(20);
-        HBox.setHgrow(rightArea, Priority.ALWAYS); // → memanjang hingga ujung kartu
-        rightArea.setAlignment(Pos.CENTER_LEFT);
+        /* --- KANAN: Info Travel, Harga, dan Tombol Booking --- */
+        HBox rightSection = new HBox(20);
+        rightSection.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(rightSection, Priority.ALWAYS);
 
-        /* kotak info travel + harga */
-        VBox priceBox = new VBox(
-                createLabel("Travel: " + t.getProvider(), "route-label"),
-                createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value"));
+        // Kotak untuk Info Travel dan Harga
+        VBox priceBox = new VBox(4);
         priceBox.getStyleClass().add("price-box");
+        priceBox.getChildren().addAll(
+            createLabel("Travel: " + t.getProvider(), "route-label"),
+            createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value")
+        );
+        
+        // Spacer antara kotak harga dan sisa kursi
+        Region flexSpacer = new Region();
+        HBox.setHgrow(flexSpacer, Priority.ALWAYS);
 
-        /* spacer fleksibel supaya kursi & Book nempel kanan */
-        Region flex = new Region();
-        HBox.setHgrow(flex, Priority.ALWAYS);
-
-        /* kursi + tombol */
+        // Kotak untuk Sisa Kursi dan Tombol Book
         VBox bookingBox = new VBox(6);
         bookingBox.setAlignment(Pos.CENTER_RIGHT);
         Label seatInfo = createLabel(t.getRemainingSeat() + " kursi", "seat-left");
-
+        
         Button bookBtn = new Button("Book");
         bookBtn.getStyleClass().add("booking2-button");
         bookBtn.setOnAction(e -> {
@@ -960,10 +962,10 @@ public class CustomerController {
 
         bookingBox.getChildren().addAll(seatInfo, bookBtn);
 
-        rightArea.getChildren().addAll(priceBox, flex, bookingBox);
+        rightSection.getChildren().addAll(priceBox, flexSpacer, bookingBox);
 
-        /* ———————————— GABUNGKAN ———————————— */
-        card.getChildren().addAll(routeBox, divider, rightArea);
+        /* --- GABUNGKAN SEMUA --- */
+        card.getChildren().addAll(leftSection, divider, rightSection);
         return card;
     }
 
