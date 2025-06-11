@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.UserController"
+      stylesheets="@/style/register.css"
+      styleClass="outer-card">
+
+    <!-- Kiri: background biru + form card -->
+    <VBox alignment="TOP_CENTER" styleClass="left-bg">
+        <VBox alignment="TOP_CENTER" styleClass="form-card"> <!-- Ubah alignment -->
+            <Label text="Login" styleClass="label-title"/>
+            
+            <!-- Username Field dengan ikon -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <ImageView fx:id="userIcon" fitWidth="20" fitHeight="20" styleClass="field-icon"/>
+                <Label text="Username" styleClass="field-label"/>
+            </HBox>
+            <TextField fx:id="usernameField" promptText="Enter username" styleClass="text-field"/>
+            <VBox spacing="8"/> <!-- Spacer lebih kecil -->
+            
+            <!-- Password Field dengan ikon -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <ImageView fx:id="passIcon" fitWidth="15" fitHeight="15" styleClass="field-icon"/>
+                <Label text="Password" styleClass="field-label"/>
+            </HBox>
+            <PasswordField fx:id="passwordField" promptText="Enter password" styleClass="password-field"/>
+            <Region styleClass="password-spacer"/>
+            
+            <!-- Button Register -->
+            <VBox spacing="16" alignment="CENTER" styleClass="register-section">
+                <Rectangle arcWidth="7" arcHeight="7" 
+                        fill="#129990" 
+                        width="270" 
+                        height="4"/>
+                <Button fx:id="loginButton" text="Login" onAction="#handleLogin" styleClass="button-register"/>
+                <Rectangle arcWidth="7" arcHeight="7" 
+                        fill="#129990" 
+                        width="320" 
+                        height="4"/>
+            </VBox>
+        </VBox>
+    </VBox>
+
+    <!-- Kanan: gambar penuh -->
+    <StackPane fx:id="imageContainer" styleClass="image-container" HBox.hgrow="ALWAYS">
+        <ImageView fx:id="imageView" preserveRatio="true" smooth="true"/>
+    </StackPane>
+
+</HBox>
