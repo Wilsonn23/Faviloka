@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.example.dao.KamarHotelDAO;
+// import org.example.dao.KamarHotelDAO;
 import org.example.model.KamarHotel;
 
 import javafx.fxml.FXML;
@@ -20,6 +20,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -64,7 +65,7 @@ public class CustomerController {
     private List<String> imageUrls;
     private int currentImageIndex = 0;
 
-    private KamarHotelDAO kamarHotelDb;
+    // private KamarHotelDAO kamarHotelDb;
 
     private Set<Integer> selectedSeats = new HashSet<>();
 
@@ -79,8 +80,8 @@ public class CustomerController {
     }
 
     public void initialize() {
-        kamarHotelDb = new KamarHotelDAO();
-        loadHotelData(kamarHotelDb.getAllKamarHotels());
+       // kamarHotelDb = new KamarHotelDAO();
+        loadHotelData();
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -136,13 +137,13 @@ public class CustomerController {
         }
     }
 
-    public void loadHotelData(List<KamarHotel> daftarKamar) {
+    public void loadHotelData() {
         hotelList.getChildren().clear(); // Reset
         hotelList.getColumnConstraints().clear();
         hotelList.setHgap(20);
         hotelList.setVgap(20);
 
-        // daftarKamar = kamarHotelDb.getAllKamarHotels(); // Ambil data dari database
+        List<KamarHotel> daftarKamar = getDummyKamarHotels();
 
         int col = 0;
         int row = 0;
@@ -491,8 +492,8 @@ private void handlePrevImage() {
 
     public void handleHotelSearch() {
         String searched = hotelSearch.getText();
-        List<KamarHotel> filteredHotels = kamarHotelDb.searchHotelbyName(searched);
-        loadHotelData(filteredHotels);
+        // List<KamarHotel> filteredHotels = kamarHotelDb.searchHotelbyName(searched);
+        loadHotelData();
 
         if (!searched.isEmpty() && !searched.isBlank()) {
             System.out.println("Searched hotel with criteria: " + searched);
