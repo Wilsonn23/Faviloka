@@ -428,3 +428,49 @@
     -fx-pref-width: 0;
     -fx-pref-height: 0;
 }
+
+/* === PAYMENT PAGE STYLES === */
+
+.payment-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.payment-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #34495E;
+}
+
+.payment-summary-box {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 16;
+    -fx-spacing: 10;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0.3, 0, 2);
+    -fx-max-width: 400;
+}
+
+.payment-combobox {
+    -fx-pref-width: 250;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #BDC3C7;
+}
+
+.payment-button {
+    -fx-background-color: #2ECC71;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.payment-button:hover {
+    -fx-background-color: #27AE60;
+}

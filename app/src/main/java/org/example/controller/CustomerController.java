@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -25,7 +26,8 @@ import javafx.scene.shape.Rectangle;
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage, historyPage;
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
+            historyPage, paymentPage;
 
     @FXML
     private HBox menuBox, cardBox;
@@ -56,6 +58,13 @@ public class CustomerController {
     private Label hotelNameLabel;
 
     @FXML
+    private Label orderSummaryLabel, orderDetailLabel, orderDateLabel, orderHourLabel, orderSeatLabel, orderNameLabel,
+            orderPhoneLabel;
+
+    @FXML
+    private ComboBox<String> metodePembayaranComboBox;
+
+    @FXML
     private void toggleAnswer1() {
         boolean currentlyVisible = answerBox1.isVisible();
         answerBox1.setVisible(!currentlyVisible);
@@ -63,8 +72,8 @@ public class CustomerController {
     }
 
     public void initialize() {
-        kamarHotelDb = new KamarHotelDAO(); 
-        loadHotelData(kamarHotelDb.getAllKamarHotels()); 
+        kamarHotelDb = new KamarHotelDAO();
+        loadHotelData(kamarHotelDb.getAllKamarHotels());
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -240,7 +249,7 @@ public class CustomerController {
         travelPage.setVisible(true);
     }
 
-    public void handleHistoryPage(){
+    public void handleHistoryPage() {
         hotelPage.setManaged(false);
         hotelPage.setVisible(false);
         travelPage.setManaged(false);
@@ -288,7 +297,7 @@ public class CustomerController {
 
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-  
+
         historyPage.setManaged(false);
         historyPage.setVisible(false);
 
@@ -363,10 +372,32 @@ public class CustomerController {
             return;
         }
 
+        // Print ke konsol (opsional)
         System.out.println("Nama: " + nama);
         System.out.println("Telepon: " + telepon);
         System.out.println("Kursi dipilih: " + selectedSeats);
 
-        // Simpan data booking di database atau file
+        // Sembunyikan halaman seat selection, tampilkan halaman pembayaran
+        seatSelectionPage.setVisible(false);
+        seatSelectionPage.setManaged(false);
+        paymentPage.setVisible(true);
+        paymentPage.setManaged(true);
+
+        // Isi data ke halaman pembayaran
+        orderSummaryLabel.setText("Order Billing Travel");
+        orderDetailLabel.setText("Rute: Cibubur → Dipati Ukur");
+        orderDateLabel.setText("Tanggal keberangkatan: 23 Mei 2025");
+        orderHourLabel.setText("Jam Keberangkatan: 07.30");
+        orderSeatLabel.setText("Kursi Dipilih: " + selectedSeats.toString());
+        orderNameLabel.setText("Nama: " + nama);
+        orderPhoneLabel.setText("Telepon: " + telepon);
+
+        // Inisialisasi metode pembayaran (jika belum)
+        if (metodePembayaranComboBox.getItems().isEmpty()) {
+            metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
+        }
+
+        // Simpan ke database atau file bisa ditambahkan di sini
     }
+
 }

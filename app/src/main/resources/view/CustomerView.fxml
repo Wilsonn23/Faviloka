@@ -71,7 +71,7 @@
                 <Rectangle fx:id="travelLine" width="200" height="3" styleClass="booking-divider" />
                 <Region prefHeight="10" />
 
-                <Button fx:id="travelButton" text="Travel" onAction="#handleTravelPage" styleClass="booking-button" />
+                <Button fx:id="travelButton" text="Travel" onAction="#handleSeatSelectionPage" styleClass="booking-button" />
             </VBox>
 
             <!-- KOTAK HOTEL -->
@@ -667,4 +667,29 @@
             </VBox>
         </HBox>
   </VBox>
+
+  <!-- Payment Page -->
+    <VBox fx:id="paymentPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="20" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+
+        <Label fx:id="orderSummaryLabel" text="Ringkasan Pemesanan" styleClass="payment-title"/>
+        <VBox spacing="12" styleClass="payment-summary-box">
+            <Label fx:id="orderDetailLabel" styleClass="payment-label"/>
+            <Label fx:id="orderDateLabel" styleClass="payment-label"/>
+            <Label fx:id="orderHourLabel" styleClass="payment-label"/>
+            <Label fx:id="orderSeatLabel" styleClass="payment-label"/>
+            <Label fx:id="orderNameLabel" styleClass="payment-label"/>
+            <Label fx:id="orderPhoneLabel" styleClass="payment-label"/>
+        </VBox>
+
+        <ComboBox fx:id="metodePembayaranComboBox" styleClass="payment-combobox"/>
+        <Button text="Cek Status Pembayaran" styleClass="payment-button"/>
+        <Button text="Batalkan Booking" styleClass="payment-button"/>
+
+            </HBox>
+        </VBox>
+    </VBox>
+
 </VBox>
