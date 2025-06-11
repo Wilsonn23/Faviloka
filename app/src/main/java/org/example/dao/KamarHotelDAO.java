@@ -93,4 +93,28 @@ public class KamarHotelDAO {
         }
         return daftarHotel;
     }
+
+    public List<KamarHotel> searchHotelbyName(String search){
+        String sql = "SELECT nama_hotel, rating, lokasi, image_path FROM kamar_hotel LIKE %" + search + "%";
+        List<KamarHotel> daftarHotel = new ArrayList<>();
+
+        try (Connection conn = DBFunctions.connect();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            
+            while (rs.next()) {
+                String nama = rs.getString("nama_hotel");
+                double rating = rs.getDouble("rating");
+                String lokasi = rs.getString("lokasi");
+                String imagePath = rs.getString("image_path");
+                
+                // Pastikan nama getter di KamarHotel.java sesuai
+                KamarHotel hotel = new KamarHotel(nama, rating, lokasi, imagePath);
+                daftarHotel.add(hotel);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error saat mengambil data kamar hotel: " + e.getMessage());
+        }
+        return daftarHotel;
+    }
 }
