@@ -772,6 +772,8 @@
             <Label fx:id="orderSeatLabel" styleClass="payment-label"/>
             <Label fx:id="orderNameLabel" styleClass="payment-label"/>
             <Label fx:id="orderPhoneLabel" styleClass="payment-label"/>
+            <Label fx:id="orderPriceLabel" styleClass="payment-label" style="-fx-font-weight: bold;"/> 
+
             <Label fx:id="paymentDeadlineLabel" text="Tenggat Pembayaran:1 jam" alignment="CENTER" textAlignment="CENTER" styleClass="payment-deadline"/>
         </VBox>
 
@@ -779,6 +781,7 @@
         <Button fx:id="cekStatusBtn" text="Cek Status Pembayaran" onAction="#handleCekStatusPembayaran" styleClass="payment-button"/>
         <Button text="Batalkan Booking" styleClass="payment-button" onAction="#handleCancelBooking"/>
     </VBox>
+
     <VBox fx:id="paymentHotelPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="20" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
         <padding>
             <Insets top="40" right="40" bottom="40" left="40"/>

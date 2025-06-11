@@ -1,38 +1,34 @@
 package org.example.controller;
 
-import java.util.Random;
-import java.time.temporal.ChronoUnit;
-import java.util.Date;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
+import java.util.Random;
 
-// import org.example.dao.KamarHotelDAO;
 import org.example.model.KamarHotel;
 import org.example.model.Travel;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -44,6 +40,9 @@ public class CustomerController {
     private VBox travelList;
     @FXML
     private Label travelInfoLabel;
+
+    @FXML 
+    private Label orderPriceLabel; // <-- Tambahkan orderPriceLabel
 
     @FXML
     private Label labelTravelName;
@@ -728,6 +727,8 @@ public class CustomerController {
         updateTotalPrice();
     }
 
+// CustomerController.java
+
     @FXML
     private void handleSubmitBooking() {
         String nama = inputNama.getText();
@@ -753,24 +754,41 @@ public class CustomerController {
         paymentPage.setVisible(true);
         paymentPage.setManaged(true);
 
-        // Isi data ke halaman pembayaran
-        orderSummaryLabel.setText("Order Billing Travel");
-        orderDetailLabel.setText("Rute: Cibubur → Dipati Ukur");
-        orderDateLabel.setText("Tanggal keberangkatan: 23 Mei 2025");
-        orderHourLabel.setText("Jam Keberangkatan: 07.30");
-        orderSeatLabel.setText("Kursi Dipilih: " + selectedTravel.getSelectedSeats().toString());
-        orderNameLabel.setText("Nama: " + nama);
-        orderPhoneLabel.setText("Telepon: " + telepon);
+        // --- MULAI PERUBAHAN DI SINI ---
+        
+        // Siapkan formatter untuk tanggal agar lebih mudah dibaca (misal: "Jumat, 20 Juni 2025")
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id"));
+
+        // Hitung total harga
+        int jumlahKursi = selectedTravel.getSelectedSeats().size();
+        int hargaSatuan = selectedTravel.getPrice();
+        int totalHarga = jumlahKursi * hargaSatuan;
+
+        // Isi data ke halaman pembayaran secara dinamis dari objek 'selectedTravel'
+        orderSummaryLabel.setText("Rincian Pemesanan Travel");
+        orderDetailLabel.setText("Rute: " + selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
+        orderDateLabel.setText("Tanggal: " + selectedTravel.getDate().format(dateFormatter));
+        orderHourLabel.setText("Jam Berangkat: " + selectedTravel.getDepartTime().toString());
+        orderSeatLabel.setText("Kursi Dipilih: " + selectedTravel.getSelectedSeats().toString().replaceAll("[\\[\\]]", ""));
+        orderNameLabel.setText("Nama Pemesan: " + nama);
+        orderPhoneLabel.setText("No. Telepon: " + telepon);
+        orderPriceLabel.setText("Total Harga: " + String.format("Rp%,d", totalHarga));
+
+        // Opsional: Tambahkan label total harga di VBox ringkasan Anda untuk menampilkan ini
+        // Misalnya, jika Anda menambahkan <Label fx:id="orderPriceLabel"/> di FXML Anda:
+        // orderPriceLabel.setText("Total Harga: " + String.format("Rp%,d", totalHarga));
+
+        // --- AKHIR PERUBAHAN ---
 
         // Inisialisasi metode pembayaran (jika belum)
         if (metodePembayaranComboBox.getItems().isEmpty()) {
             metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
         }
-        inputNama.clear();
-        inputTelepon.clear();
-        selectedTravel.getSelectedSeats().clear();
-        // Simpan ke database atau file bisa ditambahkan di sini
 
+        // Sebaiknya jangan clear data sampai pembayaran berhasil atau dibatalkan
+        // inputNama.clear();
+        // inputTelepon.clear();
+        // selectedTravel.getSelectedSeats().clear();
     }
 
     @FXML
