@@ -209,7 +209,7 @@
             </HBox>
         </VBox>
 
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="hotel-scrollpane">
             <content>
                 <VBox fx:id="travelList" spacing="20">
                     <padding>
@@ -614,7 +614,7 @@
             <padding>
                 <Insets top="40" right="40" bottom="0" left="40"/>
             </padding>
-            <Button styleClass="back-button" onAction="#handleMainPage">
+            <Button styleClass="back-button" onAction="#handleTravelPage">
                 <graphic>
                     <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
                         <image>

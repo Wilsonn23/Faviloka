@@ -232,6 +232,8 @@ public class CustomerController {
         historyPage.setVisible(false);
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setManaged(false);
     }
 
     public void handleHotelPage() {
@@ -249,6 +251,8 @@ public class CustomerController {
         mainPage.setVisible(false);
         travelPage.setManaged(true);
         travelPage.setVisible(true);
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
     }
 
     public void handleHistoryPage(){
@@ -400,6 +404,11 @@ public class CustomerController {
         allTravels.add(new Travel("TR004", "Bandung", "Bogor",
                 LocalDate.of(2025, 6, 22),
                 LocalTime.of(10, 30), LocalTime.of(13, 30),
+                "XTrans", 110000, 10));
+
+        allTravels.add(new Travel("TR005", "Zimbabwa", "Japan",
+                LocalDate.of(2200, 6, 18),
+                LocalTime.of(00, 00), LocalTime.of(23, 59),
                 "XTrans", 110000, 10));
 
         loadTravelData(allTravels);
