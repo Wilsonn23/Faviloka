@@ -27,7 +27,10 @@ public class CustomerController {
 
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
-            historyPage, paymentPage;
+            historyPage, paymentPage, paymentSuccessPage;
+
+    @FXML
+    private Button cekStatusBtn; // Tombol trigger
 
     @FXML
     private StackPane rootStackPane;
@@ -247,8 +250,12 @@ public class CustomerController {
         historyPage.setVisible(false);
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -285,8 +292,12 @@ public class CustomerController {
         historyPage.setManaged(true);
         historyPage.setVisible(true);
 
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
     }
 
     public void handleHotelSearch() {
@@ -326,8 +337,12 @@ public class CustomerController {
         customerServicePage.setManaged(true);
         customerServicePage.setVisible(true);
 
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
     }
 
     public void handleSeatSelectionPage() {
@@ -344,6 +359,8 @@ public class CustomerController {
         customerServicePage.setVisible(false);
         seatSelectionPage.setVisible(true);
         seatSelectionPage.setManaged(true);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
         loadSeats();
     }
 
@@ -421,13 +438,47 @@ public class CustomerController {
         if (metodePembayaranComboBox.getItems().isEmpty()) {
             metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
         }
-
+        inputNama.clear();
+        inputTelepon.clear();
+        selectedSeats.clear();
         // Simpan ke database atau file bisa ditambahkan di sini
+
     }
 
     @FXML
     private void handleCancelBooking() {
         cancelPopup.setVisible(true);
+    }
+
+    @FXML
+    private void handleCekStatusPembayaran() {
+        // 1. Validasi: Pastikan pengguna sudah memilih metode pembayaran
+        if (metodePembayaranComboBox.getValue() == null || metodePembayaranComboBox.getValue().isEmpty()) {
+            // Tampilkan peringatan jika belum memilih
+            // Untuk sekarang kita print ke konsol, nanti bisa diganti alert
+            System.out.println("Peringatan: Harap pilih metode pembayaran terlebih dahulu!");
+
+            // Opsional: Tampilkan Alert
+            // Alert alert = new Alert(Alert.AlertType.WARNING);
+            // alert.setTitle("Peringatan");
+            // alert.setHeaderText(null);
+            // alert.setContentText("Harap pilih metode pembayaran terlebih dahulu!");
+            // alert.showAndWait();
+
+            return; // Hentikan eksekusi jika validasi gagal
+        }
+
+        // 2. Jika validasi berhasil, lakukan transisi halaman
+        System.out.println(
+                "Metode pembayaran '" + metodePembayaranComboBox.getValue() + "' dipilih. Menampilkan halaman sukses.");
+
+        // Sembunyikan halaman pembayaran
+        paymentPage.setVisible(false);
+        paymentPage.setManaged(false);
+
+        // Tampilkan halaman sukses
+        paymentSuccessPage.setVisible(true);
+        paymentSuccessPage.setManaged(true);
     }
 
 }
