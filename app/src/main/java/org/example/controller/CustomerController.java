@@ -79,7 +79,7 @@ public class CustomerController {
     private Rectangle hotelLine, travelLine;
 
     @FXML
-    private Button hotelButton, travelButton, prevImageBtn, nextImageBtn, cekStatusBtn, btnCancelYes, btnCancelNo, btnBookYes, btnBookNo;
+    private Button hotelButton, travelButton, prevImageBtn, nextImageBtn, cekStatusBtn, cekStatusHotelBtn, btnCancelYes, btnCancelNo, btnBookYes, btnBookNo;
 
     @FXML
     private TextField hotelSearch, inputNama, inputTelepon;
@@ -119,7 +119,7 @@ public class CustomerController {
     private Travel selectedTravel; // <--- ini untuk menyimpan travel yang sedang dipilih
 
     @FXML
-    private ComboBox<String> metodePembayaranComboBox;
+    private ComboBox<String> metodePembayaranComboBox, metodePembayaranHotelComboBox;
 
     @FXML
     private void toggleAnswer1() {
@@ -785,8 +785,8 @@ public class CustomerController {
         paymentHotelPage.setManaged(true);
 
         // Inisialisasi metode pembayaran (jika belum)
-        if (metodePembayaranComboBox.getItems().isEmpty()) {
-            metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
+        if (metodePembayaranHotelComboBox.getItems().isEmpty()) {
+            metodePembayaranHotelComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
         }
         // Simpan ke database atau file bisa ditambahkan di sini
     }
@@ -950,37 +950,31 @@ public class CustomerController {
 
     @FXML
     private void handleCekStatusPembayaran() {
-        // 1. Validasi: Pastikan pengguna sudah memilih metode pembayaran
         if (metodePembayaranComboBox.getValue() == null || metodePembayaranComboBox.getValue().isEmpty()) {
-            // Tampilkan peringatan jika belum memilih
-            // Untuk sekarang kita print ke konsol, nanti bisa diganti alert
             System.out.println("Peringatan: Harap pilih metode pembayaran terlebih dahulu!");
-
-            // Opsional: Tampilkan Alert
-            // Alert alert = new Alert(Alert.AlertType.WARNING);
-            // alert.setTitle("Peringatan");
-            // alert.setHeaderText(null);
-            // alert.setContentText("Harap pilih metode pembayaran terlebih dahulu!");
-            // alert.showAndWait();
-
-            return; // Hentikan eksekusi jika validasi gagal
+            return; 
         }
-
-        // 2. Jika validasi berhasil, lakukan transisi halaman
         System.out.println(
                 "Metode pembayaran '" + metodePembayaranComboBox.getValue() + "' dipilih. Menampilkan halaman sukses.");
-
-        // Sembunyikan halaman pembayaran
         paymentPage.setVisible(false);
         paymentPage.setManaged(false);
-        paymentHotelPage.setVisible(false);
-        paymentHotelPage.setManaged(false);
-
-        // Tampilkan halaman sukses
         paymentSuccessPage.setVisible(true);
         paymentSuccessPage.setManaged(true);
     }
 
+    @FXML
+    private void handleCekStatusPembayaranHotel() {
+        if (metodePembayaranHotelComboBox.getValue() == null || metodePembayaranHotelComboBox.getValue().isEmpty()) {
+            System.out.println("Peringatan: Harap pilih metode pembayaran terlebih dahulu!");
+            return; 
+        }
+        System.out.println(
+                "Metode pembayaran '" + metodePembayaranHotelComboBox.getValue() + "' dipilih. Menampilkan halaman sukses.");
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
+        paymentSuccessPage.setVisible(true);
+        paymentSuccessPage.setManaged(true);
+    }
     @FXML
     private void handleShowFilterPopup() {
         filterPopup.setVisible(true);

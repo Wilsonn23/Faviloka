@@ -794,8 +794,8 @@
             <Label fx:id="paymentDeadlineLabel" text="Tenggat Pembayaran:1 jam" alignment="CENTER" textAlignment="CENTER" styleClass="payment-deadline"/>
         </VBox>
 
-        <ComboBox fx:id="metodePembayaranComboBox" styleClass="payment-combobox"/>
-        <Button fx:id="cekStatusBtn" text="Cek Status Pembayaran" onAction="#handleCekStatusPembayaran" styleClass="payment-button"/>
+        <ComboBox fx:id="metodePembayaranHotelComboBox" styleClass="payment-combobox"/>
+        <Button fx:id="cekStatusHotelBtn" text="Cek Status Pembayaran" onAction="#handleCekStatusPembayaranHotel" styleClass="payment-button"/>
         <Button text="Batalkan Booking" styleClass="payment-button" onAction="#handleCancelBooking"/>
     </VBox>
     <VBox fx:id="paymentSuccessPage" visible="false" managed="false" alignment="CENTER" spacing="25" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
