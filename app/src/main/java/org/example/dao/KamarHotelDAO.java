@@ -11,7 +11,7 @@ import java.util.List;
 import org.example.database.DBFunctions;
 import org.example.model.KamarHotel;
 
-public class KamarHotelDAO {
+/* public class KamarHotelDAO {
     private boolean isKamarHotelSeeded() {
         String sql = "SELECT COUNT(*) FROM kamar_hotel";
         try (Connection conn = DBFunctions.connect();
@@ -27,10 +27,7 @@ public class KamarHotelDAO {
         return false;
     }
 
-    /**
-     * Mengisi tabel kamar_hotel dengan data awal jika tabel masih kosong.
-     * Metode ini akan dipanggil sekali saat aplikasi pertama kali dijalankan.
-     */
+
     public void seedKamarHotelData() {
         if (isKamarHotelSeeded()) {
             System.out.println("Data kamar hotel sudah ada, proses seeding dilewati.");
@@ -66,10 +63,7 @@ public class KamarHotelDAO {
         }
     }
 
-    /**
-     * Mengambil semua data kamar hotel dari database.
-     * @return sebuah List dari objek KamarHotel.
-     */
+\
     public List<KamarHotel> getAllKamarHotels() {
         String sql = "SELECT nama_hotel, rating, lokasi, image_path FROM kamar_hotel";
         List<KamarHotel> daftarHotel = new ArrayList<>();
@@ -117,4 +111,6 @@ public class KamarHotelDAO {
         }
         return daftarHotel;
     }
-}
+} 
+
+ */
