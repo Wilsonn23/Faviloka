@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -25,7 +26,14 @@ import javafx.scene.shape.Rectangle;
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage, historyPage;
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
+            historyPage, paymentPage, paymentSuccessPage;
+
+    @FXML
+    private Button cekStatusBtn; // Tombol trigger
+
+    @FXML
+    private StackPane rootStackPane;
 
     @FXML
     private HBox menuBox, cardBox;
@@ -56,6 +64,18 @@ public class CustomerController {
     private Label hotelNameLabel;
 
     @FXML
+    private Label orderSummaryLabel, orderDetailLabel, orderDateLabel, orderHourLabel, orderSeatLabel, orderNameLabel,
+            orderPhoneLabel;
+
+    @FXML
+    private ComboBox<String> metodePembayaranComboBox;
+
+    @FXML
+    private StackPane cancelPopup;
+    @FXML
+    private Button btnCancelYes, btnCancelNo;
+
+    @FXML
     private void toggleAnswer1() {
         boolean currentlyVisible = answerBox1.isVisible();
         answerBox1.setVisible(!currentlyVisible);
@@ -63,8 +83,8 @@ public class CustomerController {
     }
 
     public void initialize() {
-        kamarHotelDb = new KamarHotelDAO(); 
-        loadHotelData(kamarHotelDb.getAllKamarHotels()); 
+        kamarHotelDb = new KamarHotelDAO();
+        loadHotelData(kamarHotelDb.getAllKamarHotels());
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -101,6 +121,15 @@ public class CustomerController {
                 menuBox.setSpacing(10);
             }
         });
+        btnCancelYes.setOnAction(e -> {
+            cancelPopup.setVisible(false);
+            handleMainPage(); // navigasi ke halaman utama
+        });
+
+        btnCancelNo.setOnAction(e -> {
+            cancelPopup.setVisible(false); // tutup pop-up
+        });
+
         System.out.println("Mencoba memuat gambar tes...");
         try {
             Image testImage = new Image(getClass().getResource("/images/hotel_santika.png").toExternalForm());
@@ -221,6 +250,12 @@ public class CustomerController {
         historyPage.setVisible(false);
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
+        paymentPage.setManaged(false);
+        paymentPage.setVisible(false);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -240,7 +275,7 @@ public class CustomerController {
         travelPage.setVisible(true);
     }
 
-    public void handleHistoryPage(){
+    public void handleHistoryPage() {
         hotelPage.setManaged(false);
         hotelPage.setVisible(false);
         travelPage.setManaged(false);
@@ -256,6 +291,13 @@ public class CustomerController {
 
         historyPage.setManaged(true);
         historyPage.setVisible(true);
+
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
+        paymentPage.setManaged(false);
+        paymentPage.setVisible(false);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
     }
 
     public void handleHotelSearch() {
@@ -288,12 +330,19 @@ public class CustomerController {
 
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-  
+
         historyPage.setManaged(false);
         historyPage.setVisible(false);
 
         customerServicePage.setManaged(true);
         customerServicePage.setVisible(true);
+
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
+        paymentPage.setManaged(false);
+        paymentPage.setVisible(false);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
     }
 
     public void handleSeatSelectionPage() {
@@ -310,6 +359,8 @@ public class CustomerController {
         customerServicePage.setVisible(false);
         seatSelectionPage.setVisible(true);
         seatSelectionPage.setManaged(true);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
         loadSeats();
     }
 
@@ -363,10 +414,71 @@ public class CustomerController {
             return;
         }
 
+        // Print ke konsol (opsional)
         System.out.println("Nama: " + nama);
         System.out.println("Telepon: " + telepon);
         System.out.println("Kursi dipilih: " + selectedSeats);
 
-        // Simpan data booking di database atau file
+        // Sembunyikan halaman seat selection, tampilkan halaman pembayaran
+        seatSelectionPage.setVisible(false);
+        seatSelectionPage.setManaged(false);
+        paymentPage.setVisible(true);
+        paymentPage.setManaged(true);
+
+        // Isi data ke halaman pembayaran
+        orderSummaryLabel.setText("Order Billing Travel");
+        orderDetailLabel.setText("Rute: Cibubur → Dipati Ukur");
+        orderDateLabel.setText("Tanggal keberangkatan: 23 Mei 2025");
+        orderHourLabel.setText("Jam Keberangkatan: 07.30");
+        orderSeatLabel.setText("Kursi Dipilih: " + selectedSeats.toString());
+        orderNameLabel.setText("Nama: " + nama);
+        orderPhoneLabel.setText("Telepon: " + telepon);
+
+        // Inisialisasi metode pembayaran (jika belum)
+        if (metodePembayaranComboBox.getItems().isEmpty()) {
+            metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
+        }
+        inputNama.clear();
+        inputTelepon.clear();
+        selectedSeats.clear();
+        // Simpan ke database atau file bisa ditambahkan di sini
+
     }
+
+    @FXML
+    private void handleCancelBooking() {
+        cancelPopup.setVisible(true);
+    }
+
+    @FXML
+    private void handleCekStatusPembayaran() {
+        // 1. Validasi: Pastikan pengguna sudah memilih metode pembayaran
+        if (metodePembayaranComboBox.getValue() == null || metodePembayaranComboBox.getValue().isEmpty()) {
+            // Tampilkan peringatan jika belum memilih
+            // Untuk sekarang kita print ke konsol, nanti bisa diganti alert
+            System.out.println("Peringatan: Harap pilih metode pembayaran terlebih dahulu!");
+
+            // Opsional: Tampilkan Alert
+            // Alert alert = new Alert(Alert.AlertType.WARNING);
+            // alert.setTitle("Peringatan");
+            // alert.setHeaderText(null);
+            // alert.setContentText("Harap pilih metode pembayaran terlebih dahulu!");
+            // alert.showAndWait();
+
+            return; // Hentikan eksekusi jika validasi gagal
+        }
+
+        // 2. Jika validasi berhasil, lakukan transisi halaman
+        System.out.println(
+                "Metode pembayaran '" + metodePembayaranComboBox.getValue() + "' dipilih. Menampilkan halaman sukses.");
+
+        // Sembunyikan halaman pembayaran
+        paymentPage.setVisible(false);
+        paymentPage.setManaged(false);
+
+        // Tampilkan halaman sukses
+        paymentSuccessPage.setVisible(true);
+        paymentSuccessPage.setManaged(true);
+    }
+
 }
