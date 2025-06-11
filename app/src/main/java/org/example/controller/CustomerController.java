@@ -63,8 +63,8 @@ public class CustomerController {
     }
 
     public void initialize() {
-        kamarHotelDb = new KamarHotelDAO();
-        loadHotelData();
+        kamarHotelDb = new KamarHotelDAO(); 
+        loadHotelData(kamarHotelDb.getAllKamarHotels()); 
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -111,13 +111,13 @@ public class CustomerController {
         }
     }
 
-    public void loadHotelData() {
+    public void loadHotelData(List<KamarHotel> daftarKamar) {
         hotelList.getChildren().clear(); // Reset
         hotelList.getColumnConstraints().clear();
         hotelList.setHgap(20);
         hotelList.setVgap(20);
 
-        List<KamarHotel> daftarKamar = kamarHotelDb.getAllKamarHotels(); // Ambil data dari database
+        // daftarKamar = kamarHotelDb.getAllKamarHotels(); // Ambil data dari database
 
         int col = 0;
         int row = 0;
@@ -230,7 +230,7 @@ public class CustomerController {
         hotelPage.setVisible(true);
         hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
-        loadHotelData();
+        loadHotelData(kamarHotelDb.getAllKamarHotels());
     }
 
     public void handleTravelPage() {
@@ -260,6 +260,9 @@ public class CustomerController {
 
     public void handleHotelSearch() {
         String searched = hotelSearch.getText();
+
+        List<KamarHotel> filteredHotels = kamarHotelDb.searchHotelbyName(searched);
+        loadHotelData(filteredHotels);
 
         if (!searched.isEmpty() && !searched.isBlank()) {
             System.out.println("Searched hotel with criteria: " + searched);
