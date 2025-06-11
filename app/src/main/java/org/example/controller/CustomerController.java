@@ -888,7 +888,7 @@ public class CustomerController {
         /* --- KIRI: Rute, Waktu, dan Tanggal --- */
         VBox leftSection = new VBox(5);
         leftSection.setAlignment(Pos.CENTER_LEFT);
-        
+
         HBox routeLine = new HBox(10);
         routeLine.setAlignment(Pos.CENTER_LEFT);
         Label dotStart = new Label();
@@ -905,8 +905,8 @@ public class CustomerController {
         HBox dateRow = new HBox();
         dateRow.setAlignment(Pos.CENTER);
         Label dateLabel = createLabel(
-            t.getDate().format(DateTimeFormatter.ofPattern("dd MMMM yyyy", new Locale("id"))),
-            "date-label-prominent" // Menggunakan style baru dari CSS
+                t.getDate().format(DateTimeFormatter.ofPattern("dd MMMM uuuu", new Locale("id"))),
+                "date-label-prominent" // Menggunakan style baru dari CSS
         );
         dateRow.getChildren().add(dateLabel);
 
@@ -917,7 +917,7 @@ public class CustomerController {
         HBox.setHgrow(timeSpacer, Priority.ALWAYS);
         Label arriveTimeLabel = createLabel(t.getArriveTime().toString(), "datetime-label");
         timeLine.getChildren().addAll(departTimeLabel, timeSpacer, arriveTimeLabel);
-        
+
         leftSection.getChildren().addAll(routeLine, dateRow, timeLine);
         leftSection.setPrefWidth(350);
 
@@ -933,28 +933,35 @@ public class CustomerController {
         VBox priceBox = new VBox(4);
         priceBox.getStyleClass().add("price-box");
         priceBox.getChildren().addAll(
-            createLabel("Travel: " + t.getProvider(), "route-label"),
-            createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value")
+                createLabel("Travel: " + t.getProvider(), "route-label"),
+                createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value")
         );
-        
+
         Region flexSpacer = new Region();
         HBox.setHgrow(flexSpacer, Priority.ALWAYS);
 
+        // --- KUNCI PERBAIKAN ALIGNMENT ADA DI SINI ---
         VBox bookingBox = new VBox(4);
-        bookingBox.setAlignment(Pos.BOTTOM_RIGHT); 
-        
+        bookingBox.setAlignment(Pos.CENTER_RIGHT); 
+
+        // Tentukan lebar yang sama untuk tombol dan label
+        final double bookingWidth = 110.0;
+
         Label seatInfo = createLabel(t.getRemainingSeat() + " kursi", "seat-left");
-        seatInfo.setMaxWidth(Double.MAX_VALUE); // Memaksa label melebar
-        seatInfo.setAlignment(Pos.CENTER_RIGHT); // Meratakan teks di dalam label ke kanan
-        
+        seatInfo.setAlignment(Pos.CENTER_RIGHT); // Ratakan teks di dalam label ke kanan
+        seatInfo.setPrefWidth(bookingWidth); // Atur lebar tetap untuk label
+
         Button bookBtn = new Button("Book");
         bookBtn.getStyleClass().add("booking2-button");
+        bookBtn.setPrefWidth(bookingWidth); // Atur lebar tetap untuk tombol
         bookBtn.setOnAction(e -> {
             selectedTravel = t;
             handleSeatSelectionPage();
         });
 
         bookingBox.getChildren().addAll(seatInfo, bookBtn);
+        // --- AKHIR DARI PERBAIKAN ---
+
         rightSection.getChildren().addAll(priceBox, flexSpacer, bookingBox);
 
         /* --- GABUNGKAN SEMUA --- */
@@ -999,7 +1006,7 @@ public class CustomerController {
             // Pindahkan kursi dari 'selected' ke 'booked'
             selectedTravel.bookSelectedSeats(); //
             System.out.println("Booking berhasil untuk kursi: " + selectedTravel.getBookedSeats());
-
+            loadTravelData(allTravels);
             // Kosongkan inputan setelah berhasil
             inputNama.clear();
             inputTelepon.clear();

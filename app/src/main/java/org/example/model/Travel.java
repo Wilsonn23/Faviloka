@@ -65,10 +65,6 @@ public class Travel {
         return price;
     }
 
-    public int getRemainingSeat() {
-        return remainingSeat;
-    }
-
     public Set<Integer> getSelectedSeats() {
         return selectedSeats;
     }
@@ -95,5 +91,10 @@ public class Travel {
         this.bookedSeats.addAll(this.selectedSeats);
         // Kosongkan daftar kursi yang dipilih untuk transaksi berikutnya
         this.selectedSeats.clear();
+    }
+
+    public int getRemainingSeat() {
+        // Sisa kursi adalah 14 (total kursi) dikurangi jumlah kursi yang sudah di-booking.
+        return 14 - this.bookedSeats.size();
     }
 }
