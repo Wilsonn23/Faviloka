@@ -15,3 +15,11 @@ CREATE TABLE IF NOT EXISTS kamar_hotel (
     lokasi TEXT,
     image_path TEXT
 );
+
+CREATE TABLE IF NOT EXIST travel(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nama_travel TEXT NOT NULL,
+    rating REAL NOT NULL,
+    lokasi TEXT,
+    image_path TEXT
+);

@@ -1,6 +1,8 @@
 package org.example.controller;
 
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.example.dao.KamarHotelDAO;
 import org.example.model.KamarHotel;
@@ -23,11 +25,10 @@ import javafx.scene.shape.Rectangle;
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, historyPage; 
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage, historyPage;
 
     @FXML
     private HBox menuBox, cardBox;
-    
 
     @FXML
     private ImageView hotelImg, travelImg;
@@ -38,18 +39,28 @@ public class CustomerController {
     @FXML
     private Button hotelButton, travelButton;
 
-    @FXML 
-    private TextField hotelSearch;
+    @FXML
+    private TextField hotelSearch, inputNama, inputTelepon;
 
-    @FXML 
-    private GridPane hotelList;
+    @FXML
+    private GridPane hotelList, seatGrid;
+
+    @FXML
+    private HBox answerBox1;
 
     private KamarHotelDAO kamarHotelDb;
 
-    @FXML 
+    private Set<Integer> selectedSeats = new HashSet<>();
+
+    @FXML
     private Label hotelNameLabel;
 
-
+    @FXML
+    private void toggleAnswer1() {
+        boolean currentlyVisible = answerBox1.isVisible();
+        answerBox1.setVisible(!currentlyVisible);
+        answerBox1.setManaged(!currentlyVisible); // supaya layout otomatis ikut berubah
+    }
 
     public void initialize() {
         kamarHotelDb = new KamarHotelDAO(); 
@@ -122,7 +133,7 @@ public class CustomerController {
             ImageView image = new ImageView();
             image.setFitWidth(250);
             image.setFitHeight(250);
-            String imagePath = kamar.getImageUrl(); 
+            String imagePath = kamar.getImageUrl();
             if (imagePath != null && !imagePath.trim().isEmpty()) {
                 try {
                     image.setImage(new Image(getClass().getResource(imagePath).toExternalForm()));
@@ -150,15 +161,15 @@ public class CustomerController {
 
             // Nama hotel
             Label name = new Label(kamar.getName());
-            name.setStyle("-fx-font-size: 24px; -fx-font-family: Raleway Medium ; -fx-text-fill: #005555;");  
-
+            name.setStyle("-fx-font-size: 24px; -fx-font-family: Raleway Medium ; -fx-text-fill: #005555;");
 
             // Baris lokasi dan rating
             HBox infoRow = new HBox(10);
             infoRow.setAlignment(Pos.CENTER);
 
             // Ikon lokasi
-            ImageView locationIcon = new ImageView(new Image(getClass().getResource("/images/location.png").toExternalForm()));
+            ImageView locationIcon = new ImageView(
+                    new Image(getClass().getResource("/images/location.png").toExternalForm()));
             locationIcon.setFitHeight(32);
             locationIcon.setFitWidth(28);
 
@@ -166,7 +177,8 @@ public class CustomerController {
             locationLabel.setStyle("-fx-font-size: 20px; -fx-font-family: Raleway Medium; -fx-text-fill: #005555;");
 
             // Ikon bintang
-            ImageView starIcon = new ImageView(new Image(getClass().getResource("/images/rating.png").toExternalForm()));
+            ImageView starIcon = new ImageView(
+                    new Image(getClass().getResource("/images/rating.png").toExternalForm()));
             starIcon.setFitHeight(36);
             starIcon.setFitWidth(36);
 
@@ -196,7 +208,6 @@ public class CustomerController {
         hotelList.setPadding(new Insets(20));
     }
 
-
     public void handleMainPage() {
         mainPage.setManaged(true);
         mainPage.setVisible(true);
@@ -217,7 +228,7 @@ public class CustomerController {
         mainPage.setVisible(false);
         hotelPage.setManaged(true);
         hotelPage.setVisible(true);
-        hotelDetailPage.setVisible(false); 
+        hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
         loadHotelData(kamarHotelDb.getAllKamarHotels());
     }
@@ -262,8 +273,10 @@ public class CustomerController {
         hotelNameLabel.setText(hotel.getName());
 
         // Tampilkan halaman detail
-        hotelPage.setVisible(false); hotelPage.setManaged(false);
-        hotelDetailPage.setVisible(true); hotelDetailPage.setManaged(true);
+        hotelPage.setVisible(false);
+        hotelPage.setManaged(false);
+        hotelDetailPage.setVisible(true);
+        hotelDetailPage.setManaged(true);
     }
 
     public void handleCustomerServicePage() {
@@ -281,5 +294,79 @@ public class CustomerController {
 
         customerServicePage.setManaged(true);
         customerServicePage.setVisible(true);
+    }
+
+    public void handleSeatSelectionPage() {
+        mainPage.setManaged(false);
+        mainPage.setVisible(false);
+
+        hotelPage.setManaged(false);
+        hotelPage.setVisible(false);
+
+        travelPage.setManaged(false);
+        travelPage.setVisible(false);
+
+        customerServicePage.setManaged(false);
+        customerServicePage.setVisible(false);
+        seatSelectionPage.setVisible(true);
+        seatSelectionPage.setManaged(true);
+        loadSeats();
+    }
+
+    private void loadSeats() {
+        seatGrid.getChildren().clear();
+
+        int seatNumber = 1;
+        for (int row = 0; row < 5; row++) {
+            for (int col = 0; col < 4; col++) {
+                if (row == 0 && col == 3) {
+                    Label driver = new Label("Sopir");
+                    driver.getStyleClass().add("driver-seat");
+                    seatGrid.add(driver, col, row);
+                    continue;
+                }
+                if ((row == 0 && (col == 1 || col == 2)) || (row == 1 && col == 0)
+                        || (col == 1 && (row == 2 || row == 3))) {
+                    continue;
+                }
+
+                Button seatButton = new Button(String.format("%02d", seatNumber));
+                seatButton.setMinSize(40, 40);
+                seatButton.getStyleClass().add("seat-button");
+
+                final int currentSeat = seatNumber;
+                seatButton.setOnAction(e -> toggleSeat(seatButton, currentSeat));
+
+                seatGrid.add(seatButton, col, row);
+                seatNumber++;
+            }
+        }
+    }
+
+    private void toggleSeat(Button seatButton, int seatNumber) {
+        if (selectedSeats.contains(seatNumber)) {
+            selectedSeats.remove(seatNumber);
+            seatButton.getStyleClass().remove("seat-selected");
+        } else {
+            selectedSeats.add(seatNumber);
+            seatButton.getStyleClass().add("seat-selected");
+        }
+    }
+
+    @FXML
+    private void handleSubmitBooking() {
+        String nama = inputNama.getText();
+        String telepon = inputTelepon.getText();
+
+        if (nama.isEmpty() || telepon.isEmpty() || selectedSeats.isEmpty()) {
+            System.out.println("Lengkapi data dan pilih kursi!");
+            return;
+        }
+
+        System.out.println("Nama: " + nama);
+        System.out.println("Telepon: " + telepon);
+        System.out.println("Kursi dipilih: " + selectedSeats);
+
+        // Simpan data booking di database atau file
     }
 }

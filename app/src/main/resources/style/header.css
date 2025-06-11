@@ -188,6 +188,110 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5,0,0,2);
 }
 
+/* =========== FAQ STYLE ========== */
+
+/* TitledPane umum */
+.titled-pane {
+    -fx-background-color: white;
+    -fx-border-color: #08918d;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);
+}
+
+/* Header dari TitledPane (pertanyaan) */
+.titled-pane > .title {
+    -fx-background-color: transparent;
+    -fx-text-fill: #044a47;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-padding: 12;
+}
+
+/* Ikon panah buka/tutup */
+.titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: #044a47;
+    -fx-shape: "M 0 0 L 8 8 L 16 0 Z"; /* segitiga bawah */
+}
+
+/* Saat expanded (ubah ikon panah ke atas) */
+.titled-pane:expanded > .title > .arrow-button > .arrow {
+    -fx-rotate: 180;
+}
+
+/* Isi jawaban */
+.titled-pane > .content {
+    -fx-padding: 12;
+}
+
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #044a47;
+    -fx-wrap-text: true;
+}
+
+.page-title {
+    -fx-font-size: 26px;
+    -fx-text-fill: #007777;
+    -fx-font-weight: bold;
+}
+
+.route-label, .datetime-label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #333;
+}
+
+.seat-box, .summary-box {
+    -fx-padding: 20;
+    -fx-background-color: #FFFFF9;
+    -fx-border-color: #009999;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.seat-button {
+    -fx-background-color: white;
+    -fx-border-color: #007777;
+    -fx-border-radius: 6;
+    -fx-font-weight: bold;
+}
+
+.seat-button:hover {
+    -fx-background-color: #ccf;
+}
+
+.seat-selected {
+    -fx-background-color: #ffee66;
+    -fx-border-color: #997700;
+}
+
+.driver-seat {
+    -fx-background-color: #004444;
+    -fx-text-fill: white;
+    -fx-padding: 8;
+    -fx-alignment: center;
+    -fx-background-radius: 6;
+}
+
+.price-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cc9900;
+}
+
+.confirm-button {
+    -fx-background-color: #009999;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 24;
+    -fx-background-radius: 12;
+}
+
+.confirm-button:hover {
+    -fx-background-color:#cc9900;
+}
 /* History Card Styles */
 .history-card {
     -fx-background-color: #FFFFF9;
