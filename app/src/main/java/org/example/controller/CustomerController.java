@@ -45,6 +45,9 @@ public class CustomerController {
     private Label orderPriceLabel; // <-- Tambahkan orderPriceLabel
 
     @FXML
+    private Label labelPricePerSeat;
+
+    @FXML
     private Label labelTravelName;
     @FXML
     private Label labelOrigin;
@@ -650,6 +653,10 @@ public class CustomerController {
     }
 
     public void handleSeatSelectionPage() {
+        if (selectedTravel != null) {
+            selectedTravel.getSelectedSeats().clear();
+        }
+
         mainPage.setManaged(false);
         mainPage.setVisible(false);
         hotelPage.setManaged(false);
@@ -668,10 +675,12 @@ public class CustomerController {
             labelDepartTime.setText(selectedTravel.getDepartTime().toString());
             labelDestination.setText("⬇ " + selectedTravel.getDestination());
             labelArriveTime.setText(selectedTravel.getArriveTime().toString());
+            int hargaSatuan = selectedTravel.getPrice();
 
             // Total harga = harga per kursi x jumlah kursi yang dipilih (0 di awal)
             labelPrice.setText(String.format("Total Harga: Rp. %,d", selectedTravel.getPrice()));
-
+            labelPricePerSeat.setText(String.format("Harga per Kursi: Rp %,d", hargaSatuan));
+            updateTotalPrice();
             // Judul bagian atas
             labelRouteTitle.setText(selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
             labelDatetimeTitle.setText(

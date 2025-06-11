@@ -747,6 +747,7 @@
                 </HBox>
 
                 <!-- Harga -->
+                <Label fx:id="labelPricePerSeat" styleClass="price-label"/>
                 <Label fx:id="labelPrice" styleClass="price-label"/>
 
                 <!-- Form Pemesan -->
@@ -759,7 +760,7 @@
   </VBox>
 
   <!-- Payment Page -->
-    <VBox fx:id="paymentPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="20" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+    <VBox fx:id="paymentPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="20" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS">
         <padding>
             <Insets top="40" right="40" bottom="40" left="40"/>
         </padding>
