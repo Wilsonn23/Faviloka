@@ -527,6 +527,10 @@ public class CustomerController {
     }
 
     public void handleTravelPage() {
+        loadTravelData(allTravels);
+        originField.clear();
+        destField.clear();
+
         mainPage.setManaged(false);
         mainPage.setVisible(false);
         travelPage.setManaged(true);
@@ -978,13 +982,22 @@ public class CustomerController {
 
     @FXML
     private void handleSearchTravel() {
+        // Mengambil input dari TextField, ubah ke huruf kecil, dan hapus spasi
         String ori = originField.getText().toLowerCase().trim();
         String dest = destField.getText().toLowerCase().trim();
 
+        // Lakukan streaming dan filter dari 'allTravels'
         List<Travel> filtered = allTravels.stream()
-                .filter(t -> (ori.isBlank() || t.getOrigin().toLowerCase().contains(ori)) &&
-                        (dest.isBlank() || t.getDestination().toLowerCase().contains(dest)))
-                .toList();
+                .filter(t -> 
+                    // Jika kolom 'ori' kosong ATAU origin travel mengandung teks 'ori'
+                    (ori.isBlank() || t.getOrigin().toLowerCase().contains(ori)) &&
+                    // DAN
+                    // Jika kolom 'dest' kosong ATAU destination travel mengandung teks 'dest'
+                    (dest.isBlank() || t.getDestination().toLowerCase().contains(dest))
+                )
+                .toList(); // Kumpulkan hasil filter ke dalam list baru
+        
+        // Muat ulang tampilan katalog hanya dengan data yang sudah difilter
         loadTravelData(filtered);
     }
 

@@ -277,7 +277,7 @@
             </HBox>
 
             <HBox spacing="12" alignment="CENTER">
-                <Button fx:id="searchTravelBtn" text="Search" styleClass="search-control-button"/>
+                <Button fx:id="searchTravelBtn" text="Search" styleClass="search-control-button" onAction="#handleSearchTravel"/>
                 <Button text="🧰" styleClass="slim-button"/>
             </HBox>
         </VBox>
