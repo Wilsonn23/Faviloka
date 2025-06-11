@@ -1,11 +1,17 @@
 package org.example.controller;
 
-import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 // import org.example.dao.KamarHotelDAO;
 import org.example.model.KamarHotel;
+import org.example.model.Travel;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -19,6 +25,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
@@ -26,10 +34,22 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class CustomerController {
+    @FXML private TextField originField, destField;
+    @FXML private VBox travelList;
+    @FXML private Label travelInfoLabel;
+
+    @FXML private Label labelTravelName;
+    @FXML private Label labelOrigin;
+    @FXML private Label labelDepartTime;
+    @FXML private Label labelDestination;
+    @FXML private Label labelArriveTime;
+    @FXML private Label labelPrice;
+    @FXML private Label labelRouteTitle;
+    @FXML private Label labelDatetimeTitle;
   
     @FXML
     private HBox menuBox, cardBox, thumbnailContainer, answerBox1;
-    
+   
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
             historyPage, paymentPage, paymentSuccessPage;
@@ -69,6 +89,11 @@ public class CustomerController {
 
     private Set<Integer> selectedSeats = new HashSet<>();
 
+    private List<Travel> allTravels = new ArrayList<>();
+
+    private Travel selectedTravel; // <--- ini untuk menyimpan travel yang sedang dipilih
+
+
     @FXML
     private ComboBox<String> metodePembayaranComboBox;
 
@@ -80,8 +105,12 @@ public class CustomerController {
     }
 
     public void initialize() {
-       // kamarHotelDb = new KamarHotelDAO();
+
+        kamarHotelDb = new KamarHotelDAO(); 
+//         loadHotelData(kamarHotelDb.getAllKamarHotels());
+      
         loadHotelData();
+        seedTravelData();
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -440,6 +469,7 @@ private void handlePrevImage() {
         customerServicePage.setVisible(false);
         seatSelectionPage.setManaged(false);
         seatSelectionPage.setVisible(false);
+
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
         paymentSuccessPage.setManaged(false);
@@ -463,6 +493,8 @@ private void handlePrevImage() {
         mainPage.setVisible(false);
         travelPage.setManaged(true);
         travelPage.setVisible(true);
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
     }
 
 
@@ -479,6 +511,9 @@ private void handlePrevImage() {
 
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
+
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
 
         historyPage.setManaged(true);
         historyPage.setVisible(true);
@@ -525,6 +560,7 @@ private void handlePrevImage() {
 
         seatSelectionPage.setManaged(false);
         seatSelectionPage.setVisible(false);
+      
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
         paymentSuccessPage.setManaged(false);
@@ -534,17 +570,32 @@ private void handlePrevImage() {
     public void handleSeatSelectionPage() {
         mainPage.setManaged(false);
         mainPage.setVisible(false);
-
         hotelPage.setManaged(false);
         hotelPage.setVisible(false);
-
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
         seatSelectionPage.setVisible(true);
         seatSelectionPage.setManaged(true);
+
+        // Update informasi berdasarkan travel yang dipilih
+        if (selectedTravel != null) {
+            labelTravelName.setText(selectedTravel.getProvider());
+            labelOrigin.setText("⬆ " + selectedTravel.getOrigin());
+            labelDepartTime.setText(selectedTravel.getDepartTime().toString());
+            labelDestination.setText("⬇ " + selectedTravel.getDestination());
+            labelArriveTime.setText(selectedTravel.getArriveTime().toString());
+
+            // Total harga = harga per kursi x jumlah kursi yang dipilih (0 di awal)
+            labelPrice.setText(String.format("Total Harga: Rp. %,d", selectedTravel.getPrice()));
+
+            // Judul bagian atas
+            labelRouteTitle.setText(selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
+            labelDatetimeTitle.setText(
+                selectedTravel.getDate().format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id")))
+            );
+        }
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
         loadSeats();
@@ -581,12 +632,14 @@ private void handlePrevImage() {
     }
 
     private void toggleSeat(Button seatButton, int seatNumber) {
-        if (selectedSeats.contains(seatNumber)) {
-            selectedSeats.remove(seatNumber);
-            seatButton.getStyleClass().remove("seat-selected");
-        } else {
-            selectedSeats.add(seatNumber);
+        if (selectedTravel == null) return;
+
+        selectedTravel.toggleSeat(seatNumber); // dari Travel.java
+
+        if (selectedTravel.getSelectedSeats().contains(seatNumber)) {
             seatButton.getStyleClass().add("seat-selected");
+        } else {
+            seatButton.getStyleClass().remove("seat-selected");
         }
     }
 
@@ -635,6 +688,155 @@ private void handlePrevImage() {
     private void handleCancelBooking() {
         cancelPopup.setVisible(true);
     }
+
+    private void seedTravelData() {
+        allTravels.add(new Travel("TR001", "Bandung", "Jakarta",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(7, 30), LocalTime.of(10, 0),
+                "Lintas Shuttle", 120000));
+
+        allTravels.add(new Travel("TR002", "Bandung", "Depok",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(9, 0), LocalTime.of(11, 30),
+                "DayTrans", 130000));
+
+        allTravels.add(new Travel("TR003", "Jakarta", "Bandung",
+                LocalDate.of(2025, 6, 21),
+                LocalTime.of(14, 0), LocalTime.of(17, 0),
+                "Jackal Holidays", 150000));
+
+        allTravels.add(new Travel("TR004", "Bandung", "Bogor",
+                LocalDate.of(2025, 6, 22),
+                LocalTime.of(10, 30), LocalTime.of(13, 30),
+                "XTrans", 110000));
+
+        allTravels.add(new Travel("TR005", "Zimbabwa", "Japan",
+                LocalDate.of(2200, 6, 18),
+                LocalTime.of(00, 00), LocalTime.of(23, 59),
+                "XTrans", 110000));
+
+        loadTravelData(allTravels);
+    }
+
+    private void loadTravelData(List<Travel> data) {
+        travelList.getChildren().clear();
+
+        for (Travel t : data) {
+            HBox card = buildTravelCard(t);
+            travelList.getChildren().add(card);
+        }
+    }
+
+    private HBox buildTravelCard(Travel t) {
+        /* === ROOT KARTU === */
+        HBox card = new HBox(25);
+        card.getStyleClass().add("travel-card");
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.setPadding(new Insets(16));
+        card.setMaxWidth(880);
+
+        /* ————————————————————  KIRI  ———————————————————— */
+        VBox routeBox = new VBox(8);
+        routeBox.setAlignment(Pos.TOP_LEFT);
+
+        /* baris kota + garis horizontal */
+        HBox cityRow = new HBox(10);
+        cityRow.setAlignment(Pos.CENTER_LEFT);
+
+        // titik asal
+        Label dotStart = new Label();  dotStart.getStyleClass().add("route-dot-start");
+        VBox origin = new VBox(
+            createLabel(t.getOrigin(), "route-label"),
+            createLabel(t.getDepartTime().toString(), "datetime-label")
+        );
+
+        // garis horizontal fleksibel
+        Region fullLine = new Region();
+        fullLine.getStyleClass().add("route-line-full");
+        HBox.setHgrow(fullLine, Priority.ALWAYS);
+
+        // titik tujuan
+        Label dotEnd = new Label();    dotEnd.getStyleClass().add("route-dot-end");
+        VBox dest = new VBox(
+            createLabel(t.getDestination(), "route-label"),
+            createLabel(t.getArriveTime().toString(), "datetime-label")
+        );
+
+        cityRow.getChildren().addAll(dotStart, origin, fullLine, dotEnd, dest);
+
+        /* tanggal – ditempatkan CENTER di bawah garis */
+        HBox dateRow = new HBox();
+        Region dateSpacer = new Region();
+        HBox.setHgrow(dateSpacer, Priority.ALWAYS);
+        Label dateLbl = createLabel(
+            t.getDate().format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)),
+            "date-label"
+        );
+        dateRow.getChildren().addAll(dateSpacer, dateLbl);   // spacer kiri, tanggal kanan → kira-kira tengah
+
+        routeBox.getChildren().addAll(cityRow, dateRow);
+
+        /* ——————————  PEMISAH VERTIKAL  —————————— */
+        Region divider = new Region();
+        divider.getStyleClass().add("dotted2-divider");
+        divider.setPrefWidth(2);
+        divider.setPrefHeight(70);
+
+        /* ————————————————————  KANAN  ———————————————————— */
+        HBox rightArea = new HBox(20);
+        HBox.setHgrow(rightArea, Priority.ALWAYS);           // → memanjang hingga ujung kartu
+        rightArea.setAlignment(Pos.CENTER_LEFT);
+
+        /* kotak info travel + harga */
+        VBox priceBox = new VBox(
+            createLabel("Travel: " + t.getProvider(), "route-label"),
+            createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value")
+        );
+        priceBox.getStyleClass().add("price-box");
+
+        /* spacer fleksibel supaya kursi & Book nempel kanan */
+        Region flex = new Region();
+        HBox.setHgrow(flex, Priority.ALWAYS);
+
+        /* kursi + tombol */
+        VBox bookingBox = new VBox(6);
+        bookingBox.setAlignment(Pos.CENTER_RIGHT);
+        Label seatInfo = createLabel(t.getRemainingSeat() + " kursi", "seat-left");
+
+        Button bookBtn = new Button("Book");
+        bookBtn.getStyleClass().add("booking2-button");
+        bookBtn.setOnAction(e -> { selectedTravel = t; handleSeatSelectionPage(); });
+
+        bookingBox.getChildren().addAll(seatInfo, bookBtn);
+
+        rightArea.getChildren().addAll(priceBox, flex, bookingBox);
+
+        /* ————————————  GABUNGKAN  ———————————— */
+        card.getChildren().addAll(routeBox, divider, rightArea);
+        return card;
+    }
+
+    /* helper */
+    private Label createLabel(String txt, String style) {
+        Label l = new Label(txt);
+        l.getStyleClass().add(style);
+        return l;
+    }
+
+
+    @FXML
+    private void handleSearchTravel() {
+        String ori  = originField.getText().toLowerCase().trim();
+        String dest = destField.getText().toLowerCase().trim();
+
+        List<Travel> filtered = allTravels.stream()
+            .filter(t -> (ori.isBlank()  || t.getOrigin().toLowerCase().contains(ori)) &&
+                        (dest.isBlank() || t.getDestination().toLowerCase().contains(dest)))
+            .toList();
+        loadTravelData(filtered);
+    }
+
+}
 
     @FXML
     private void handleCekStatusPembayaran() {
