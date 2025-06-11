@@ -8,7 +8,8 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<VBox fx:id="rootVBox" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.CustomerController" spacing="0" stylesheets="@/style/header.css" VBox.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity">
+<StackPane fx:id="rootStackPane" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.controller.CustomerController" maxWidth="Infinity" maxHeight="Infinity">
+<VBox fx:id="rootVBox" spacing="0" stylesheets="@/style/header.css" VBox.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity">
     
     <!-- HEADER, ini bisa jadi template yah -->
     <HBox fx:id="headerBar" spacing="20" alignment="TOP_CENTER"
@@ -682,14 +683,26 @@
             <Label fx:id="orderSeatLabel" styleClass="payment-label"/>
             <Label fx:id="orderNameLabel" styleClass="payment-label"/>
             <Label fx:id="orderPhoneLabel" styleClass="payment-label"/>
+            <Label fx:id="paymentDeadlineLabel" text="Tenggat Pembayaran:1 jam" alignment="CENTER" textAlignment="CENTER" styleClass="payment-deadline"/>
         </VBox>
 
         <ComboBox fx:id="metodePembayaranComboBox" styleClass="payment-combobox"/>
         <Button text="Cek Status Pembayaran" styleClass="payment-button"/>
-        <Button text="Batalkan Booking" styleClass="payment-button"/>
+        <Button text="Batalkan Booking" styleClass="payment-button" onAction="#handleCancelBooking"/>
+    </VBox>
+    
+</VBox>
+    <StackPane fx:id="cancelPopup" visible="false" styleClass="popup-overlay">
+        
+        <VBox styleClass="popup-box" alignment="CENTER" spacing="15">
+            
+            <Label text="Cancel" styleClass="popup-title" />
+            <Label text="Apakah Anda yakin ingin&#10;membatalkan pesanan?" styleClass="popup-body" />
 
+            <HBox spacing="20" alignment="CENTER">
+                <Button text="Tidak" fx:id="btnCancelNo" styleClass="popup-btn" />
+                <Button text="Ya!" fx:id="btnCancelYes" styleClass="popup-btn" />
             </HBox>
         </VBox>
-    </VBox>
-
-</VBox>
+    </StackPane>
+</StackPane>

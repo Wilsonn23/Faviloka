@@ -30,6 +30,9 @@ public class CustomerController {
             historyPage, paymentPage;
 
     @FXML
+    private StackPane rootStackPane;
+
+    @FXML
     private HBox menuBox, cardBox;
 
     @FXML
@@ -63,6 +66,11 @@ public class CustomerController {
 
     @FXML
     private ComboBox<String> metodePembayaranComboBox;
+
+    @FXML
+    private StackPane cancelPopup;
+    @FXML
+    private Button btnCancelYes, btnCancelNo;
 
     @FXML
     private void toggleAnswer1() {
@@ -110,6 +118,15 @@ public class CustomerController {
                 menuBox.setSpacing(10);
             }
         });
+        btnCancelYes.setOnAction(e -> {
+            cancelPopup.setVisible(false);
+            handleMainPage(); // navigasi ke halaman utama
+        });
+
+        btnCancelNo.setOnAction(e -> {
+            cancelPopup.setVisible(false); // tutup pop-up
+        });
+
         System.out.println("Mencoba memuat gambar tes...");
         try {
             Image testImage = new Image(getClass().getResource("/images/hotel_santika.png").toExternalForm());
@@ -230,6 +247,8 @@ public class CustomerController {
         historyPage.setVisible(false);
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
+        paymentPage.setManaged(false);
+        paymentPage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -265,6 +284,9 @@ public class CustomerController {
 
         historyPage.setManaged(true);
         historyPage.setVisible(true);
+
+        paymentPage.setManaged(false);
+        paymentPage.setVisible(false);
     }
 
     public void handleHotelSearch() {
@@ -303,6 +325,9 @@ public class CustomerController {
 
         customerServicePage.setManaged(true);
         customerServicePage.setVisible(true);
+
+        paymentPage.setManaged(false);
+        paymentPage.setVisible(false);
     }
 
     public void handleSeatSelectionPage() {
@@ -398,6 +423,11 @@ public class CustomerController {
         }
 
         // Simpan ke database atau file bisa ditambahkan di sini
+    }
+
+    @FXML
+    private void handleCancelBooking() {
+        cancelPopup.setVisible(true);
     }
 
 }
