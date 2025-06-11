@@ -72,7 +72,7 @@
                 <Rectangle fx:id="travelLine" width="200" height="3" styleClass="booking-divider" />
                 <Region prefHeight="10" />
 
-                <Button fx:id="travelButton" text="Travel" onAction="#handleSeatSelectionPage" styleClass="booking-button" />
+                <Button fx:id="travelButton" text="Travel" onAction="#handleTravelPage" styleClass="booking-button" />
             </VBox>
 
             <!-- KOTAK HOTEL -->
