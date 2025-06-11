@@ -1,11 +1,15 @@
 package org.example.controller;
 
-import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.example.dao.KamarHotelDAO;
 import org.example.model.KamarHotel;
+import org.example.model.Travel;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -17,12 +21,16 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class CustomerController {
+
+    @FXML private TextField originField, destField;          // *** NEW ***
+    @FXML private VBox travelList;                           // *** NEW ***
 
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage, historyPage;
@@ -52,6 +60,8 @@ public class CustomerController {
 
     private Set<Integer> selectedSeats = new HashSet<>();
 
+    private List<Travel> allTravels = new ArrayList<>();
+
     @FXML
     private Label hotelNameLabel;
 
@@ -64,7 +74,8 @@ public class CustomerController {
 
     public void initialize() {
         kamarHotelDb = new KamarHotelDAO(); 
-        loadHotelData(kamarHotelDb.getAllKamarHotels()); 
+        loadHotelData(kamarHotelDb.getAllKamarHotels());
+        seedTravelData();
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -369,4 +380,95 @@ public class CustomerController {
 
         // Simpan data booking di database atau file
     }
+
+    private void seedTravelData() {
+        allTravels.add(new Travel("TR001", "Bandung", "Jakarta",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(7, 30), LocalTime.of(10, 0),
+                "Lintas Shuttle", 120000, 5));
+
+        allTravels.add(new Travel("TR002", "Bandung", "Depok",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(9, 0), LocalTime.of(11, 30),
+                "DayTrans", 130000, 8));
+
+        allTravels.add(new Travel("TR003", "Jakarta", "Bandung",
+                LocalDate.of(2025, 6, 21),
+                LocalTime.of(14, 0), LocalTime.of(17, 0),
+                "Jackal Holidays", 150000, 3));
+
+        allTravels.add(new Travel("TR004", "Bandung", "Bogor",
+                LocalDate.of(2025, 6, 22),
+                LocalTime.of(10, 30), LocalTime.of(13, 30),
+                "XTrans", 110000, 10));
+
+        loadTravelData(allTravels);
+    }
+
+    private void loadTravelData(List<Travel> data) {
+        travelList.getChildren().clear();
+
+        for (Travel t : data) {
+            HBox card = buildTravelCard(t);
+            travelList.getChildren().add(card);
+        }
+    }
+
+    private HBox buildTravelCard(Travel t) {
+        HBox card = new HBox(25);
+        card.getStyleClass().add("travel-card");
+        card.setAlignment(Pos.CENTER_LEFT);
+
+        VBox left = new VBox(6);
+        left.setAlignment(Pos.CENTER_LEFT);
+
+        Label originLbl  = new Label(t.getOrigin());
+        originLbl.getStyleClass().add("route-label");
+        Label departLbl  = new Label(t.getDepartTime().toString());
+
+        Label dateLbl    = new Label(t.getDate().toString());
+        dateLbl.getStyleClass().add("datetime-label");
+
+        Label destLbl    = new Label(t.getDestination());
+        destLbl.getStyleClass().add("route-label");
+        Label arriveLbl  = new Label(t.getArriveTime().toString());
+
+        HBox routeBox = new HBox(40, new VBox(originLbl, departLbl),
+                                        new VBox(destLbl, arriveLbl));
+        left.getChildren().addAll(routeBox, dateLbl);
+
+        Region dotted = new Region();
+        dotted.getStyleClass().add("dotted-divider");
+        dotted.setPrefHeight(60);
+
+        VBox right = new VBox(10);
+        right.setAlignment(Pos.CENTER);
+
+        Label provider = new Label("Travel: " + t.getProvider());
+        Label price    = new Label("Harga: Rp " + String.format("%,d", t.getPrice()));
+        price.getStyleClass().add("price-label");
+        Label seatInfo = new Label(t.getRemainingSeat() + " kursi");
+
+        Button bookBtn = new Button("Book");
+        bookBtn.getStyleClass().add("booking-button");
+        bookBtn.setOnAction(e -> handleSeatSelectionPage());
+
+        right.getChildren().addAll(provider, price, seatInfo, bookBtn);
+
+        card.getChildren().addAll(left, dotted, right);
+        return card;
+    }
+
+    @FXML
+    private void handleSearchTravel() {
+        String ori  = originField.getText().toLowerCase().trim();
+        String dest = destField.getText().toLowerCase().trim();
+
+        List<Travel> filtered = allTravels.stream()
+            .filter(t -> (ori.isBlank()  || t.getOrigin().toLowerCase().contains(ori)) &&
+                        (dest.isBlank() || t.getDestination().toLowerCase().contains(dest)))
+            .toList();
+        loadTravelData(filtered);
+    }
+
 }

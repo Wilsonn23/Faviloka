@@ -175,11 +175,11 @@
   
     <!-- Travel Page -->
     <VBox fx:id="travelPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+        <!-- Header -->
         <HBox spacing="10" alignment="CENTER_LEFT">
             <padding>
                 <Insets top="40" right="40" bottom="0" left="40"/>
             </padding>
-            
             <Button styleClass="back-button" onAction="#handleMainPage">
                 <graphic>
                     <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
@@ -189,38 +189,35 @@
                     </ImageView>
                 </graphic>
             </Button>
-
             <Label text="Searching Travel" styleClass="hoteltravel-title" />
         </HBox>
 
-        <!-- Divider garis tepat di bawah tulisan -->
-        <HBox alignment="CENTER_LEFT">
-            <padding>
-                <Insets left="90" top="0" bottom="10"/>
-            </padding>
-            <Rectangle width="330" height="3" styleClass="booking-divider" />
-        </HBox>
+        <VBox alignment="TOP_CENTER" spacing="12">
+            <HBox spacing="35" alignment="CENTER">
+                <VBox alignment="CENTER">
+                    <Label text="Titik Keberangkatan"/>
+                    <TextField fx:id="originField" promptText="Cari Kota Keberangkatan…" styleClass="expand-textfield"/>
+                </VBox>
+                <VBox alignment="CENTER">
+                    <Label text="Titik Destinasi"/>
+                    <TextField fx:id="destField" promptText="Cari Kota Destinasi…" styleClass="expand-textfield"/>
+                </VBox>
+            </HBox>
 
-        <!-- Search bar -->
-        <HBox spacing="12" alignment="CENTER">
-            <padding>
-                <Insets right="64" bottom="20"/>
-            </padding>
+            <HBox spacing="12" alignment="CENTER">
+                <Button fx:id="searchTravelBtn" text="Search" styleClass="search-control-button"/>
+            </HBox>
+        </VBox>
 
-            <!-- Tombol Search -->
-            <Button text="Search" styleClass="search-control-button" />
-
-            <!-- Tombol Filter -->
-            <Button styleClass="slim-button">
-                <graphic>
-                    <ImageView fitWidth="24" fitHeight="24" preserveRatio="true">
-                        <image>
-                            <Image url="@/images/filter_icon.png" />
-                        </image>
-                    </ImageView>
-                </graphic>
-            </Button>
-        </HBox>
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+            <content>
+                <VBox fx:id="travelList" spacing="20">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
     </VBox>
   
     <!-- Customer Service Page -->
