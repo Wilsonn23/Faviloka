@@ -95,7 +95,7 @@ public class KamarHotelDAO {
     }
 
     public List<KamarHotel> searchHotelbyName(String search){
-        String sql = "SELECT nama_hotel, rating, lokasi, image_path FROM kamar_hotel LIKE %" + search + "%";
+        String sql = "SELECT nama_hotel, rating, lokasi, image_path FROM kamar_hotel WHERE nama_hotel LIKE '%" + search + "%'";
         List<KamarHotel> daftarHotel = new ArrayList<>();
 
         try (Connection conn = DBFunctions.connect();
