@@ -2,6 +2,8 @@ package org.example.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Travel {
     private String id;               // kode perjalanan (opsional)
@@ -13,10 +15,11 @@ public class Travel {
     private String provider;         // nama shuttle / PO
     private int price;               // harga dalam Rupiah
     private int remainingSeat;       // sisa kursi
+    private Set<Integer> selectedSeats = new HashSet<>();
 
     public Travel(String id, String origin, String destination,
                   LocalDate date, LocalTime departTime, LocalTime arriveTime,
-                  String provider, int price, int remainingSeat) {
+                  String provider, int price) {
         this.id = id;
         this.origin = origin;
         this.destination = destination;
@@ -25,7 +28,7 @@ public class Travel {
         this.arriveTime = arriveTime;
         this.provider = provider;
         this.price = price;
-        this.remainingSeat = remainingSeat;
+        this.remainingSeat = 14;
     }
 
     /* —— GETTER saja dulu; tambahkan setter bila perlu —— */
@@ -38,4 +41,13 @@ public class Travel {
     public String getProvider()      { return provider; }
     public int getPrice()            { return price; }
     public int getRemainingSeat()    { return remainingSeat; }
+    public Set<Integer> getSelectedSeats() { return selectedSeats; }
+
+    public void toggleSeat(int seatNumber) {
+        if (selectedSeats.contains(seatNumber)) {
+            selectedSeats.remove(seatNumber);
+        } else {
+            selectedSeats.add(seatNumber);
+        }
+    }
 }

@@ -232,11 +232,11 @@
     -fx-wrap-text: true;
 }
 
-.page-title {
+/* .page-title {
     -fx-font-size: 26px;
     -fx-text-fill: #007777;
     -fx-font-weight: bold;
-}
+} */
 
 .route-label, .datetime-label {
     -fx-font-size: 16px;

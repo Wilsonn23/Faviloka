@@ -2,9 +2,11 @@ package org.example.controller;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import org.example.dao.KamarHotelDAO;
@@ -29,8 +31,18 @@ import javafx.scene.shape.Rectangle;
 
 public class CustomerController {
 
-    @FXML private TextField originField, destField;          // *** NEW ***
-    @FXML private VBox travelList;                           // *** NEW ***
+    @FXML private TextField originField, destField;
+    @FXML private VBox travelList;
+    @FXML private Label travelInfoLabel;
+
+    @FXML private Label labelTravelName;
+    @FXML private Label labelOrigin;
+    @FXML private Label labelDepartTime;
+    @FXML private Label labelDestination;
+    @FXML private Label labelArriveTime;
+    @FXML private Label labelPrice;
+    @FXML private Label labelRouteTitle;
+    @FXML private Label labelDatetimeTitle;
 
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage, historyPage;
@@ -61,6 +73,9 @@ public class CustomerController {
     private Set<Integer> selectedSeats = new HashSet<>();
 
     private List<Travel> allTravels = new ArrayList<>();
+
+    private Travel selectedTravel; // <--- ini untuk menyimpan travel yang sedang dipilih
+
 
     @FXML
     private Label hotelNameLabel;
@@ -233,7 +248,7 @@ public class CustomerController {
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
         seatSelectionPage.setManaged(false);
-        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -268,6 +283,9 @@ public class CustomerController {
 
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
+
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
 
         historyPage.setManaged(true);
         historyPage.setVisible(true);
@@ -309,22 +327,40 @@ public class CustomerController {
 
         customerServicePage.setManaged(true);
         customerServicePage.setVisible(true);
+
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
     }
 
     public void handleSeatSelectionPage() {
         mainPage.setManaged(false);
         mainPage.setVisible(false);
-
         hotelPage.setManaged(false);
         hotelPage.setVisible(false);
-
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
         seatSelectionPage.setVisible(true);
         seatSelectionPage.setManaged(true);
+
+        // Update informasi berdasarkan travel yang dipilih
+        if (selectedTravel != null) {
+            labelTravelName.setText(selectedTravel.getProvider());
+            labelOrigin.setText("⬆ " + selectedTravel.getOrigin());
+            labelDepartTime.setText(selectedTravel.getDepartTime().toString());
+            labelDestination.setText("⬇ " + selectedTravel.getDestination());
+            labelArriveTime.setText(selectedTravel.getArriveTime().toString());
+
+            // Total harga = harga per kursi x jumlah kursi yang dipilih (0 di awal)
+            labelPrice.setText(String.format("Total Harga: Rp. %,d", selectedTravel.getPrice()));
+
+            // Judul bagian atas
+            labelRouteTitle.setText(selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
+            labelDatetimeTitle.setText(
+                selectedTravel.getDate().format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id")))
+            );
+        }
         loadSeats();
     }
 
@@ -359,12 +395,14 @@ public class CustomerController {
     }
 
     private void toggleSeat(Button seatButton, int seatNumber) {
-        if (selectedSeats.contains(seatNumber)) {
-            selectedSeats.remove(seatNumber);
-            seatButton.getStyleClass().remove("seat-selected");
-        } else {
-            selectedSeats.add(seatNumber);
+        if (selectedTravel == null) return;
+
+        selectedTravel.toggleSeat(seatNumber); // dari Travel.java
+
+        if (selectedTravel.getSelectedSeats().contains(seatNumber)) {
             seatButton.getStyleClass().add("seat-selected");
+        } else {
+            seatButton.getStyleClass().remove("seat-selected");
         }
     }
 
@@ -389,27 +427,27 @@ public class CustomerController {
         allTravels.add(new Travel("TR001", "Bandung", "Jakarta",
                 LocalDate.of(2025, 6, 20),
                 LocalTime.of(7, 30), LocalTime.of(10, 0),
-                "Lintas Shuttle", 120000, 5));
+                "Lintas Shuttle", 120000));
 
         allTravels.add(new Travel("TR002", "Bandung", "Depok",
                 LocalDate.of(2025, 6, 20),
                 LocalTime.of(9, 0), LocalTime.of(11, 30),
-                "DayTrans", 130000, 8));
+                "DayTrans", 130000));
 
         allTravels.add(new Travel("TR003", "Jakarta", "Bandung",
                 LocalDate.of(2025, 6, 21),
                 LocalTime.of(14, 0), LocalTime.of(17, 0),
-                "Jackal Holidays", 150000, 3));
+                "Jackal Holidays", 150000));
 
         allTravels.add(new Travel("TR004", "Bandung", "Bogor",
                 LocalDate.of(2025, 6, 22),
                 LocalTime.of(10, 30), LocalTime.of(13, 30),
-                "XTrans", 110000, 10));
+                "XTrans", 110000));
 
         allTravels.add(new Travel("TR005", "Zimbabwa", "Japan",
                 LocalDate.of(2200, 6, 18),
                 LocalTime.of(00, 00), LocalTime.of(23, 59),
-                "XTrans", 110000, 10));
+                "XTrans", 110000));
 
         loadTravelData(allTravels);
     }
@@ -460,7 +498,11 @@ public class CustomerController {
 
         Button bookBtn = new Button("Book");
         bookBtn.getStyleClass().add("booking-button");
-        bookBtn.setOnAction(e -> handleSeatSelectionPage());
+        bookBtn.setOnAction(e -> {
+            selectedTravel = t;
+            handleSeatSelectionPage();
+        });
+
 
         right.getChildren().addAll(provider, price, seatInfo, bookBtn);
 
