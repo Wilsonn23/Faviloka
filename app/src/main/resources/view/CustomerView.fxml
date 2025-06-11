@@ -130,7 +130,7 @@
             <Button text="Search" onAction="#handleHotelSearch" styleClass="search-control-button" />
 
             <!-- Tombol Filter -->
-            <Button styleClass="slim-button">
+            <Button fx:id="showFilterBtn" onAction="#handleShowFilterPopup" styleClass="slim-button">
                 <graphic>
                     <ImageView fitWidth="24" fitHeight="24" preserveRatio="true">
                         <image>
@@ -777,6 +777,34 @@
                 <Button text="Tidak" fx:id="btnCancelNo" styleClass="popup-btn" />
                 <Button text="Ya!" fx:id="btnCancelYes" styleClass="popup-btn" />
             </HBox>
+        </VBox>
+    </StackPane>
+
+    <StackPane fx:id="filterPopup" visible="false" styleClass="popup-overlay">
+        <VBox styleClass="filter-popup-box" spacing="15">
+            <Label text="Filter" styleClass="filter-title"/>
+
+            <GridPane hgap="15" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0" />
+                    <ColumnConstraints percentWidth="50.0" />
+                </columnConstraints>
+
+                <Label text="Nama Kota" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="kotaComboBox" promptText="Pilih Kota..." maxWidth="Infinity" styleClass="filter-combo-box" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                <Label text="Rating" styleClass="filter-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="ratingComboBox" promptText="Pilih Rating..." maxWidth="Infinity" styleClass="filter-combo-box" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Range Harga" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+                <HBox spacing="10" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                    <ComboBox fx:id="minHargaComboBox" promptText="Pilih Batas Bawah" maxWidth="Infinity" styleClass="filter-combo-box" HBox.hgrow="ALWAYS"/>
+                    <Label text="–"/>
+                    <ComboBox fx:id="maxHargaComboBox" promptText="Pilih Batas Atas" maxWidth="Infinity" styleClass="filter-combo-box" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </GridPane>
+
+            <Button text="Simpan Filter" fx:id="simpanFilterBtn" onAction="#handleApplyFilter" styleClass="filter-button" maxWidth="Infinity"/>
         </VBox>
     </StackPane>
 </StackPane>
