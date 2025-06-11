@@ -696,6 +696,7 @@
     -fx-font-family: "Raleway SemiBold";
     -fx-text-fill: #005555;
     -fx-font-weight: bold;
+}
 
 /* Style untuk VBox utama dari pop-up filter */
 .filter-popup-box {
