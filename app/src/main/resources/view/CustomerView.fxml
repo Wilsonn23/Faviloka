@@ -174,12 +174,17 @@
     </VBox>
   
     <!-- Travel Page -->
-    <VBox fx:id="travelPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+    <VBox fx:id="travelPage" visible="false" managed="false"
+        alignment="TOP_CENTER" spacing="12"
+        style="-fx-background-color: #F7FFFE"
+        VBox.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity">
+
         <!-- Header -->
         <HBox spacing="10" alignment="CENTER_LEFT">
             <padding>
                 <Insets top="40" right="40" bottom="0" left="40"/>
             </padding>
+            
             <Button styleClass="back-button" onAction="#handleMainPage">
                 <graphic>
                     <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
@@ -189,6 +194,7 @@
                     </ImageView>
                 </graphic>
             </Button>
+
             <Label text="Searching Travel" styleClass="hoteltravel-title" />
         </HBox>
 
@@ -200,7 +206,8 @@
             <Rectangle width="330" height="3" styleClass="booking-divider" />
         </HBox>
 
-        <VBox alignment="TOP_CENTER" spacing="12">
+        <!-- Form Pencarian -->
+        <VBox alignment="TOP_CENTER" spacing="16">
             <HBox spacing="35" alignment="CENTER">
                 <VBox alignment="CENTER">
                     <Label text="Titik Keberangkatan"/>
@@ -214,9 +221,11 @@
 
             <HBox spacing="12" alignment="CENTER">
                 <Button fx:id="searchTravelBtn" text="Search" styleClass="search-control-button"/>
+                <Button text="🧰" styleClass="slim-button"/>
             </HBox>
         </VBox>
 
+        <!-- Daftar Travel -->
         <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="hotel-scrollpane">
             <content>
                 <VBox fx:id="travelList" spacing="20">
@@ -227,6 +236,7 @@
             </content>
         </ScrollPane>
     </VBox>
+
   
     <!-- Customer Service Page -->
     <VBox fx:id="customerServicePage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
