@@ -72,7 +72,7 @@
                 <Rectangle fx:id="travelLine" width="200" height="3" styleClass="booking-divider" />
                 <Region prefHeight="10" />
 
-                <Button fx:id="travelButton" text="Travel" onAction="#handleSeatSelectionPage" styleClass="booking-button" />
+                <Button fx:id="travelButton" text="Travel" onAction="#handleTravelPage" styleClass="booking-button" />
             </VBox>
 
             <!-- KOTAK HOTEL -->
@@ -130,7 +130,7 @@
             <Button text="Search" onAction="#handleHotelSearch" styleClass="search-control-button" />
 
             <!-- Tombol Filter -->
-            <Button styleClass="slim-button">
+            <Button fx:id="showFilterBtn" onAction="#handleShowFilterPopup" styleClass="slim-button">
                 <graphic>
                     <ImageView fitWidth="24" fitHeight="24" preserveRatio="true">
                         <image>
@@ -233,12 +233,16 @@
         </VBox>
     </ScrollPane>
     <!-- Travel Page -->
-    <VBox fx:id="travelPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+    <VBox fx:id="travelPage" visible="false" managed="false"
+        alignment="TOP_CENTER" spacing="12"
+        style="-fx-background-color: #F7FFFE"
+        VBox.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity">
+
+        <!-- Header -->
         <HBox spacing="10" alignment="CENTER_LEFT">
             <padding>
                 <Insets top="40" right="40" bottom="0" left="40"/>
             </padding>
-            
             <Button styleClass="back-button" onAction="#handleMainPage">
                 <graphic>
                     <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
@@ -248,38 +252,46 @@
                     </ImageView>
                 </graphic>
             </Button>
-
-            <Label text="Searching Travel" styleClass="hoteltravel-title" />
+            <Label text="Searching Travel" styleClass="hoteltravel-title"/>
         </HBox>
 
-        <!-- Divider garis tepat di bawah tulisan -->
+        <!-- Divider -->
         <HBox alignment="CENTER_LEFT">
             <padding>
                 <Insets left="90" top="0" bottom="10"/>
             </padding>
-            <Rectangle width="330" height="3" styleClass="booking-divider" />
+            <Rectangle width="330" height="3" styleClass="booking-divider"/>
         </HBox>
 
-        <!-- Search bar -->
-        <HBox spacing="12" alignment="CENTER">
-            <padding>
-                <Insets right="64" bottom="20"/>
-            </padding>
+        <!-- Form Pencarian -->
+        <VBox alignment="TOP_CENTER" spacing="16">
+            <HBox spacing="35" alignment="CENTER">
+                <VBox alignment="CENTER">
+                    <Label text="Titik Keberangkatan"/>
+                    <TextField fx:id="originField" promptText="Cari Kota Keberangkatan…" styleClass="expand-textfield"/>
+                </VBox>
+                <VBox alignment="CENTER">
+                    <Label text="Titik Destinasi"/>
+                    <TextField fx:id="destField" promptText="Cari Kota Destinasi…" styleClass="expand-textfield"/>
+                </VBox>
+            </HBox>
 
-            <!-- Tombol Search -->
-            <Button text="Search" styleClass="search-control-button" />
+            <HBox spacing="12" alignment="CENTER">
+                <Button fx:id="searchTravelBtn" text="Search" styleClass="search-control-button"/>
+                <Button text="🧰" styleClass="slim-button"/>
+            </HBox>
+        </VBox>
 
-            <!-- Tombol Filter -->
-            <Button styleClass="slim-button">
-                <graphic>
-                    <ImageView fitWidth="24" fitHeight="24" preserveRatio="true">
-                        <image>
-                            <Image url="@/images/filter_icon.png" />
-                        </image>
-                    </ImageView>
-                </graphic>
-            </Button>
-        </HBox>
+        <!-- Daftar Travel Card -->
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="hotel-scrollpane">
+            <content>
+                <VBox fx:id="travelList" spacing="16" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets top="10" right="20" bottom="20" left="20"/>
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
     </VBox>
   
     <!-- Customer Service Page -->
@@ -670,14 +682,20 @@
             </VBox>
         </ScrollPane>
     </VBox>
-  
-    <!-- Seat Selection Page -->
-    <VBox fx:id="seatSelectionPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="16" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+    
+    <VBox fx:id="seatSelectionPage" visible="false" managed="false"
+        alignment="TOP_CENTER" spacing="16"
+        style="-fx-background-color: #F7FFFE;"
+        maxWidth="Infinity" maxHeight="Infinity"
+        VBox.vgrow="ALWAYS">
+
+        <!-- Header -->
+
         <HBox alignment="CENTER_LEFT" spacing="10">
             <padding>
                 <Insets top="40" right="40" bottom="0" left="40"/>
             </padding>
-            <Button styleClass="back-button" onAction="#handleMainPage">
+            <Button styleClass="back-button" onAction="#handleTravelPage">
                 <graphic>
                     <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
                         <image>
@@ -686,14 +704,20 @@
                     </ImageView>
                 </graphic>
             </Button>
-            <Label text="Pilih tempat duduk" styleClass="page-title"/>
+            <Label text="Pilih tempat duduk" styleClass="hoteltravel-title"/>
         </HBox>
 
+        <!-- Konten Utama -->
         <HBox spacing="20" alignment="CENTER">
-            <!-- Seat Grid Section -->
+
+            <!-- Kiri: Info Travel + Kursi -->
             <VBox spacing="12" styleClass="seat-box">
-                <Label text="Cibubur → Dipati Ukur" styleClass="route-label"/>
-                <Label text="Jumat, 23 Mei 2025, 07.30" styleClass="datetime-label"/>
+
+                <!-- Dinamis -->
+                <Label fx:id="labelRouteTitle" styleClass="route-label"/>
+                <Label fx:id="labelDatetimeTitle" styleClass="datetime-label"/>
+
+                <!-- Keterangan warna -->
                 <HBox spacing="10" alignment="CENTER">
                     <Label text="Hijau: Sudah dibooking"/>
                     <Label text="Kuning: Pilihan Anda"/>
@@ -704,22 +728,28 @@
                 <GridPane fx:id="seatGrid" hgap="10" vgap="10" alignment="CENTER"/>
             </VBox>
 
-            <!-- Booking Info -->
+            <!-- Kanan: Ringkasan & Form -->
             <VBox spacing="14" styleClass="summary-box">
-                <Label text="Travel Faviloka" styleClass="subheading"/>
+
+                <!-- Nama Travel -->
+                <Label fx:id="labelTravelName" styleClass="subheading"/>
+
+                <!-- Rute & Jam -->
                 <HBox spacing="40" alignment="CENTER">
                     <VBox spacing="4" alignment="CENTER">
-                        <Label text="⬆ Cibubur" />
-                        <Label text="7.30"/>
+                        <Label fx:id="labelOrigin"/>
+                        <Label fx:id="labelDepartTime"/>
                     </VBox>
                     <VBox spacing="4" alignment="CENTER">
-                        <Label text="⬇ Dipati Ukur"/>
-                        <Label text="10.30"/>
+                        <Label fx:id="labelDestination"/>
+                        <Label fx:id="labelArriveTime"/>
                     </VBox>
                 </HBox>
-                <Label text="Total Harga: Rp. 135,000" styleClass="price-label"/>
 
-                <!-- Data Pemesan -->
+                <!-- Harga -->
+                <Label fx:id="labelPrice" styleClass="price-label"/>
+
+                <!-- Form Pemesan -->
                 <Label text="Data Pemesan" styleClass="subheading"/>
                 <TextField fx:id="inputNama" promptText="Masukkan nama..."/>
                 <TextField fx:id="inputTelepon" promptText="Masukkan nomor telepon..."/>
@@ -798,6 +828,7 @@
             </HBox>
         </VBox>
     </StackPane>
+
     <StackPane fx:id="hotelBookingDate" visible="false" styleClass="popup-overlay">
         <VBox styleClass="popup-box" alignment="CENTER" spacing="15">
             
@@ -819,6 +850,34 @@
                 <Button text="Cancel" fx:id="btnBookNo" styleClass="popup-btn" />
                 <Button text="Book" fx:id="btnBookYes" styleClass="popup-btn" />
             </HBox>
+        </VBox>
+    </StackPane>
+
+    <StackPane fx:id="filterPopup" visible="false" styleClass="popup-overlay">
+        <VBox styleClass="filter-popup-box" spacing="15">
+            <Label text="Filter" styleClass="filter-title"/>
+
+            <GridPane hgap="15" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0" />
+                    <ColumnConstraints percentWidth="50.0" />
+                </columnConstraints>
+
+                <Label text="Nama Kota" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="kotaComboBox" promptText="Pilih Kota..." maxWidth="Infinity" styleClass="filter-combo-box" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                <Label text="Rating" styleClass="filter-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="ratingComboBox" promptText="Pilih Rating..." maxWidth="Infinity" styleClass="filter-combo-box" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Range Harga" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+                <HBox spacing="10" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                    <ComboBox fx:id="minHargaComboBox" promptText="Pilih Batas Bawah" maxWidth="Infinity" styleClass="filter-combo-box" HBox.hgrow="ALWAYS"/>
+                    <Label text="–"/>
+                    <ComboBox fx:id="maxHargaComboBox" promptText="Pilih Batas Atas" maxWidth="Infinity" styleClass="filter-combo-box" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </GridPane>
+
+            <Button text="Simpan Filter" fx:id="simpanFilterBtn" onAction="#handleApplyFilter" styleClass="filter-button" maxWidth="Infinity"/>
         </VBox>
     </StackPane>
 </StackPane>

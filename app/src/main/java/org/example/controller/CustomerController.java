@@ -1,15 +1,20 @@
 package org.example.controller;
 
-import java.util.List;
 import java.util.Random;
-import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 // import org.example.dao.KamarHotelDAO;
 import org.example.model.KamarHotel;
+import org.example.model.Travel;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -24,6 +29,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
@@ -31,16 +38,39 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class CustomerController {
-  
+    @FXML
+    private TextField originField, destField;
+    @FXML
+    private VBox travelList;
+    @FXML
+    private Label travelInfoLabel;
+
+    @FXML
+    private Label labelTravelName;
+    @FXML
+    private Label labelOrigin;
+    @FXML
+    private Label labelDepartTime;
+    @FXML
+    private Label labelDestination;
+    @FXML
+    private Label labelArriveTime;
+    @FXML
+    private Label labelPrice;
+    @FXML
+    private Label labelRouteTitle;
+    @FXML
+    private Label labelDatetimeTitle;
+
     @FXML
     private HBox menuBox, cardBox, thumbnailContainer, answerBox1;
-    
+
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
             historyPage, paymentPage, paymentHotelPage, paymentSuccessPage;
 
     @FXML
-    private StackPane rootStackPane, cancelPopup, hotelBookingDate;
+    private StackPane rootStackPane, cancelPopup, hotelBookingDate, filterPopup;
 
     @FXML
     private ImageView hotelImg, travelImg, hotelImageView, mainImageView;
@@ -54,7 +84,7 @@ public class CustomerController {
     @FXML
     private TextField hotelSearch, inputNama, inputTelepon;
 
-    @FXML 
+    @FXML
     private GridPane hotelList, facilityBox, seatGrid;
 
     @FXML 
@@ -68,6 +98,13 @@ public class CustomerController {
 
     @FXML
     private DatePicker checkInDatePicker, checkOutDatePicker;
+  
+    @FXML
+    private ComboBox<String> kotaComboBox, minHargaComboBox, maxHargaComboBox;
+    @FXML
+    private ComboBox<Integer> ratingComboBox;
+    @FXML
+    private Button showFilterBtn, simpanFilterBtn;
 
     private List<String> imageUrls;
     private int currentImageIndex = 0;
@@ -75,7 +112,11 @@ public class CustomerController {
     private KamarHotel.Room selectedRoom;
     // private KamarHotelDAO kamarHotelDb;
 
-    private Set<Integer> selectedSeats = new HashSet<>();
+    // private Set<Integer> selectedSeats = new HashSet<>();
+
+    private List<Travel> allTravels = new ArrayList<>();
+
+    private Travel selectedTravel; // <--- ini untuk menyimpan travel yang sedang dipilih
 
     @FXML
     private ComboBox<String> metodePembayaranComboBox;
@@ -88,8 +129,12 @@ public class CustomerController {
     }
 
     public void initialize() {
-       // kamarHotelDb = new KamarHotelDAO();
+
+        // kamarHotelDb = new KamarHotelDAO();
+        // loadHotelData(kamarHotelDb.getAllKamarHotels());
+
         loadHotelData();
+        seedTravelData();
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -134,6 +179,15 @@ public class CustomerController {
         btnCancelNo.setOnAction(e -> {
             cancelPopup.setVisible(false); // tutup pop-up
         });
+        // Isi opsi untuk filter
+        kotaComboBox.getItems().addAll("Jakarta", "Bandung", "Yogyakarta");
+        ratingComboBox.getItems().addAll(1, 2, 3, 4, 5);
+
+        String[] hargaOptions = { "0", "1.000.000", "2.000.000", "3.000.000", "4.000.000", "5.000.000", "6.000.000",
+                "7.000.000",
+                "8.000.000", "9.000.000", "10.000.000" };
+        minHargaComboBox.getItems().addAll(hargaOptions);
+        maxHargaComboBox.getItems().addAll(hargaOptions);
 
 
         System.out.println("Mencoba memuat gambar tes...");
@@ -242,7 +296,7 @@ public class CustomerController {
         hotelList.setVgap(30);
         hotelList.setPadding(new Insets(20));
     }
-    
+
     private void loadHotelDescription(KamarHotel hotel) {
         this.selectedHotel = hotel;
         hotelNameLabel.setText(hotel.getName());
@@ -280,7 +334,8 @@ public class CustomerController {
 
         for (KamarHotel.Room room : hotel.getRooms()) {
             VBox card = new VBox(5);
-            card.setStyle("-fx-background-color: white; -fx-padding: 10; -fx-border-radius: 12; -fx-background-radius: 12; -fx-border-color: teal;");
+            card.setStyle(
+                    "-fx-background-color: white; -fx-padding: 10; -fx-border-radius: 12; -fx-background-radius: 12; -fx-border-color: teal;");
             card.setAlignment(Pos.CENTER);
 
             ImageView img = new ImageView(new Image(room.getImageUrl()));
@@ -307,20 +362,22 @@ public class CustomerController {
         startingPriceLabel.setText("Price starts from Rp" + String.format("%,d", minPrice));
     }
 
-@FXML
-private void handlePrevImage() {
-    if (imageUrls == null || imageUrls.isEmpty()) return;
+    @FXML
+    private void handlePrevImage() {
+        if (imageUrls == null || imageUrls.isEmpty())
+            return;
 
-    currentImageIndex--;
-    if (currentImageIndex < 0) {
-        currentImageIndex = imageUrls.size() - 1;
+        currentImageIndex--;
+        if (currentImageIndex < 0) {
+            currentImageIndex = imageUrls.size() - 1;
+        }
+        updateMainImage();
     }
-    updateMainImage();
-}
 
     @FXML
     private void handleNextImage() {
-        if (imageUrls == null || imageUrls.isEmpty()) return;
+        if (imageUrls == null || imageUrls.isEmpty())
+            return;
 
         currentImageIndex++;
         if (currentImageIndex >= imageUrls.size()) {
@@ -364,74 +421,69 @@ private void handlePrevImage() {
         ((GridPane) facilityBox).add(box, col, row);
     }
 
-
     private List<KamarHotel> getDummyKamarHotels() {
         return List.of(
-            new KamarHotel(
-                "Arion Hotel Suites", 5.0, "Jakarta",
-                getClass().getResource("/images/logres.png").toExternalForm(),
-                List.of(
-                    getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
-                    getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
-                    getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
-                    getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
-                ),
-                List.of(
-                    new KamarHotel.Room("Suites Room", 2500000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
-                    new KamarHotel.Room("Standard Room", 1000000, getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm()),
-                    new KamarHotel.Room("Deluxe Room", 2000000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm())
-                )
-            ),
-            new KamarHotel(
-                "Hotel Santika", 4.5, "Yogyakarta",
-                getClass().getResource("/images/logres.png").toExternalForm(),
-                List.of(
-                    getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
-                    getClass().getResource("/images/hotel_images/arion2.png").toExternalForm()
-                ),
-                List.of(
-                    new KamarHotel.Room("Superior Room", 800000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
-                    new KamarHotel.Room("Executive Room", 1200000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm())
-                )
-            ),
-            new KamarHotel(
-                "Hotel Bumi Asri", 4.7, "Bandung",
-                getClass().getResource("/images/logres.png").toExternalForm(),
-                List.of(
-                    getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
-                    getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
-                ),
-                List.of(
-                    new KamarHotel.Room("Standard Room", 950000, getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm()),
-                    new KamarHotel.Room("Family Room", 1800000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm())
-                )
-            ),
-            new KamarHotel(
-                "Hotel Nirwana Indah", 4.6, "Surabaya",
-                getClass().getResource("/images/logres.png").toExternalForm(),
-                List.of(
-                    getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
-                    getClass().getResource("/images/hotel_images/arion3.png").toExternalForm()
-                ),
-                List.of(
-                    new KamarHotel.Room("Deluxe Twin", 1100000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()),
-                    new KamarHotel.Room("Junior Suite", 1900000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm())
-                )
-            ),
-            new KamarHotel(
-                "Hotel Grand Merdeka", 4.9, "Semarang",
-                getClass().getResource("/images/logres.png").toExternalForm(),
-                List.of(
-                    getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
-                    getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
-                ),
-                List.of(
-                    new KamarHotel.Room("Royal Suite", 3000000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
-                    new KamarHotel.Room("Deluxe Room", 1700000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()),
-                    new KamarHotel.Room("Standard Room", 950000, getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm())
-                )
-            )
-        );
+                new KamarHotel(
+                        "Arion Hotel Suites", 5.0, "Jakarta",
+                        getClass().getResource("/images/logres.png").toExternalForm(),
+                        List.of(
+                                getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
+                                getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
+                                getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
+                                getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()),
+                        List.of(
+                                new KamarHotel.Room("Suites Room", 2500000,
+                                        getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
+                                new KamarHotel.Room("Standard Room", 1000000,
+                                        getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm()),
+                                new KamarHotel.Room("Deluxe Room", 2000000,
+                                        getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()))),
+                new KamarHotel(
+                        "Hotel Santika", 4.5, "Yogyakarta",
+                        getClass().getResource("/images/logres.png").toExternalForm(),
+                        List.of(
+                                getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
+                                getClass().getResource("/images/hotel_images/arion2.png").toExternalForm()),
+                        List.of(
+                                new KamarHotel.Room("Superior Room", 800000,
+                                        getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
+                                new KamarHotel.Room("Executive Room", 1200000,
+                                        getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()))),
+                new KamarHotel(
+                        "Hotel Bumi Asri", 4.7, "Bandung",
+                        getClass().getResource("/images/logres.png").toExternalForm(),
+                        List.of(
+                                getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
+                                getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()),
+                        List.of(
+                                new KamarHotel.Room("Standard Room", 950000,
+                                        getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm()),
+                                new KamarHotel.Room("Family Room", 1800000,
+                                        getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()))),
+                new KamarHotel(
+                        "Hotel Nirwana Indah", 4.6, "Surabaya",
+                        getClass().getResource("/images/logres.png").toExternalForm(),
+                        List.of(
+                                getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
+                                getClass().getResource("/images/hotel_images/arion3.png").toExternalForm()),
+                        List.of(
+                                new KamarHotel.Room("Deluxe Twin", 1100000,
+                                        getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()),
+                                new KamarHotel.Room("Junior Suite", 1900000,
+                                        getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()))),
+                new KamarHotel(
+                        "Hotel Grand Merdeka", 4.9, "Semarang",
+                        getClass().getResource("/images/logres.png").toExternalForm(),
+                        List.of(
+                                getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
+                                getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()),
+                        List.of(
+                                new KamarHotel.Room("Royal Suite", 3000000,
+                                        getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
+                                new KamarHotel.Room("Deluxe Room", 1700000,
+                                        getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()),
+                                new KamarHotel.Room("Standard Room", 950000,
+                                        getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm()))));
     }
 
     public void handleMainPage() {
@@ -443,14 +495,15 @@ private void handlePrevImage() {
         travelPage.setVisible(false);
         hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
-        hotelDetailScroll.setVisible(false); 
-        hotelDetailScroll.setManaged(false); 
+        hotelDetailScroll.setVisible(false);
+        hotelDetailScroll.setManaged(false);
         historyPage.setManaged(false);
         historyPage.setVisible(false);
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
         seatSelectionPage.setManaged(false);
         seatSelectionPage.setVisible(false);
+
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
         paymentHotelPage.setVisible(false);
@@ -466,8 +519,8 @@ private void handlePrevImage() {
         hotelPage.setVisible(true);
         hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
-        hotelDetailScroll.setVisible(false); 
-        hotelDetailScroll.setManaged(false); 
+        hotelDetailScroll.setVisible(false);
+        hotelDetailScroll.setManaged(false);
         loadHotelData();
     }
 
@@ -476,8 +529,9 @@ private void handlePrevImage() {
         mainPage.setVisible(false);
         travelPage.setManaged(true);
         travelPage.setVisible(true);
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
     }
-
 
     public void handleHistoryPage() {
         hotelPage.setManaged(false);
@@ -492,6 +546,9 @@ private void handlePrevImage() {
 
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
+
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
 
         historyPage.setManaged(true);
         historyPage.setVisible(true);
@@ -575,7 +632,7 @@ private void handlePrevImage() {
 
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-      
+
         historyPage.setManaged(false);
         historyPage.setVisible(false);
 
@@ -584,6 +641,7 @@ private void handlePrevImage() {
 
         seatSelectionPage.setManaged(false);
         seatSelectionPage.setVisible(false);
+
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
         paymentHotelPage.setVisible(false);
@@ -595,17 +653,32 @@ private void handlePrevImage() {
     public void handleSeatSelectionPage() {
         mainPage.setManaged(false);
         mainPage.setVisible(false);
-
         hotelPage.setManaged(false);
         hotelPage.setVisible(false);
-
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
         seatSelectionPage.setVisible(true);
         seatSelectionPage.setManaged(true);
+
+        // Update informasi berdasarkan travel yang dipilih
+        if (selectedTravel != null) {
+            labelTravelName.setText(selectedTravel.getProvider());
+            labelOrigin.setText("⬆ " + selectedTravel.getOrigin());
+            labelDepartTime.setText(selectedTravel.getDepartTime().toString());
+            labelDestination.setText("⬇ " + selectedTravel.getDestination());
+            labelArriveTime.setText(selectedTravel.getArriveTime().toString());
+
+            // Total harga = harga per kursi x jumlah kursi yang dipilih (0 di awal)
+            labelPrice.setText(String.format("Total Harga: Rp. %,d", selectedTravel.getPrice()));
+
+            // Judul bagian atas
+            labelRouteTitle.setText(selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
+            labelDatetimeTitle.setText(
+                    selectedTravel.getDate()
+                            .format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id"))));
+        }
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
         loadSeats();
@@ -642,21 +715,29 @@ private void handlePrevImage() {
     }
 
     private void toggleSeat(Button seatButton, int seatNumber) {
-        if (selectedSeats.contains(seatNumber)) {
-            selectedSeats.remove(seatNumber);
-            seatButton.getStyleClass().remove("seat-selected");
-        } else {
-            selectedSeats.add(seatNumber);
+        if (selectedTravel == null)
+            return;
+
+        selectedTravel.toggleSeat(seatNumber); // dari Travel.java
+
+        if (selectedTravel.getSelectedSeats().contains(seatNumber)) {
             seatButton.getStyleClass().add("seat-selected");
+        } else {
+            seatButton.getStyleClass().remove("seat-selected");
         }
+        updateTotalPrice();
     }
 
     @FXML
     private void handleSubmitBooking() {
         String nama = inputNama.getText();
         String telepon = inputTelepon.getText();
-
-        if (nama.isEmpty() || telepon.isEmpty() || selectedSeats.isEmpty()) {
+        // Pastikan selectedTravel tidak null
+        if (selectedTravel == null) {
+            System.out.println("Error: Tidak ada travel yang dipilih.");
+            return;
+        }
+        if (nama.isEmpty() || telepon.isEmpty() || selectedTravel.getSelectedSeats().isEmpty()) {
             System.out.println("Lengkapi data dan pilih kursi!");
             return;
         }
@@ -664,7 +745,7 @@ private void handlePrevImage() {
         // Print ke konsol (opsional)
         System.out.println("Nama: " + nama);
         System.out.println("Telepon: " + telepon);
-        System.out.println("Kursi dipilih: " + selectedSeats);
+        System.out.println("Kursi dipilih: " + selectedTravel.getSelectedSeats());
 
         // Sembunyikan halaman seat selection, tampilkan halaman pembayaran
         seatSelectionPage.setVisible(false);
@@ -677,7 +758,7 @@ private void handlePrevImage() {
         orderDetailLabel.setText("Rute: Cibubur → Dipati Ukur");
         orderDateLabel.setText("Tanggal keberangkatan: 23 Mei 2025");
         orderHourLabel.setText("Jam Keberangkatan: 07.30");
-        orderSeatLabel.setText("Kursi Dipilih: " + selectedSeats.toString());
+        orderSeatLabel.setText("Kursi Dipilih: " + selectedTravel.getSelectedSeats().toString());
         orderNameLabel.setText("Nama: " + nama);
         orderPhoneLabel.setText("Telepon: " + telepon);
 
@@ -687,7 +768,7 @@ private void handlePrevImage() {
         }
         inputNama.clear();
         inputTelepon.clear();
-        selectedSeats.clear();
+        selectedTravel.getSelectedSeats().clear();
         // Simpan ke database atau file bisa ditambahkan di sini
 
     }
@@ -713,6 +794,153 @@ private void handlePrevImage() {
     @FXML
     private void handleCancelBooking() {
         cancelPopup.setVisible(true);
+    }
+
+    private void seedTravelData() {
+        allTravels.add(new Travel("TR001", "Bandung", "Jakarta",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(7, 30), LocalTime.of(10, 0),
+                "Lintas Shuttle", 120000));
+
+        allTravels.add(new Travel("TR002", "Bandung", "Depok",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(9, 0), LocalTime.of(11, 30),
+                "DayTrans", 130000));
+
+        allTravels.add(new Travel("TR003", "Jakarta", "Bandung",
+                LocalDate.of(2025, 6, 21),
+                LocalTime.of(14, 0), LocalTime.of(17, 0),
+                "Jackal Holidays", 150000));
+
+        allTravels.add(new Travel("TR004", "Bandung", "Bogor",
+                LocalDate.of(2025, 6, 22),
+                LocalTime.of(10, 30), LocalTime.of(13, 30),
+                "XTrans", 110000));
+
+        allTravels.add(new Travel("TR005", "Zimbabwa", "Japan",
+                LocalDate.of(2200, 6, 18),
+                LocalTime.of(00, 00), LocalTime.of(23, 59),
+                "XTrans", 110000));
+
+        loadTravelData(allTravels);
+    }
+
+    private void loadTravelData(List<Travel> data) {
+        travelList.getChildren().clear();
+
+        for (Travel t : data) {
+            HBox card = buildTravelCard(t);
+            travelList.getChildren().add(card);
+        }
+    }
+
+    private HBox buildTravelCard(Travel t) {
+        /* === ROOT KARTU === */
+        HBox card = new HBox(25);
+        card.getStyleClass().add("travel-card");
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.setPadding(new Insets(16));
+        card.setMaxWidth(880);
+
+        /* ———————————————————— KIRI ———————————————————— */
+        VBox routeBox = new VBox(8);
+        routeBox.setAlignment(Pos.TOP_LEFT);
+
+        /* baris kota + garis horizontal */
+        HBox cityRow = new HBox(10);
+        cityRow.setAlignment(Pos.CENTER_LEFT);
+
+        // titik asal
+        Label dotStart = new Label();
+        dotStart.getStyleClass().add("route-dot-start");
+        VBox origin = new VBox(
+                createLabel(t.getOrigin(), "route-label"),
+                createLabel(t.getDepartTime().toString(), "datetime-label"));
+
+        // garis horizontal fleksibel
+        Region fullLine = new Region();
+        fullLine.getStyleClass().add("route-line-full");
+        HBox.setHgrow(fullLine, Priority.ALWAYS);
+
+        // titik tujuan
+        Label dotEnd = new Label();
+        dotEnd.getStyleClass().add("route-dot-end");
+        VBox dest = new VBox(
+                createLabel(t.getDestination(), "route-label"),
+                createLabel(t.getArriveTime().toString(), "datetime-label"));
+
+        cityRow.getChildren().addAll(dotStart, origin, fullLine, dotEnd, dest);
+
+        /* tanggal – ditempatkan CENTER di bawah garis */
+        HBox dateRow = new HBox();
+        Region dateSpacer = new Region();
+        HBox.setHgrow(dateSpacer, Priority.ALWAYS);
+        Label dateLbl = createLabel(
+                t.getDate().format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)),
+                "date-label");
+        dateRow.getChildren().addAll(dateSpacer, dateLbl); // spacer kiri, tanggal kanan → kira-kira tengah
+
+        routeBox.getChildren().addAll(cityRow, dateRow);
+
+        /* —————————— PEMISAH VERTIKAL —————————— */
+        Region divider = new Region();
+        divider.getStyleClass().add("dotted2-divider");
+        divider.setPrefWidth(2);
+        divider.setPrefHeight(70);
+
+        /* ———————————————————— KANAN ———————————————————— */
+        HBox rightArea = new HBox(20);
+        HBox.setHgrow(rightArea, Priority.ALWAYS); // → memanjang hingga ujung kartu
+        rightArea.setAlignment(Pos.CENTER_LEFT);
+
+        /* kotak info travel + harga */
+        VBox priceBox = new VBox(
+                createLabel("Travel: " + t.getProvider(), "route-label"),
+                createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value"));
+        priceBox.getStyleClass().add("price-box");
+
+        /* spacer fleksibel supaya kursi & Book nempel kanan */
+        Region flex = new Region();
+        HBox.setHgrow(flex, Priority.ALWAYS);
+
+        /* kursi + tombol */
+        VBox bookingBox = new VBox(6);
+        bookingBox.setAlignment(Pos.CENTER_RIGHT);
+        Label seatInfo = createLabel(t.getRemainingSeat() + " kursi", "seat-left");
+
+        Button bookBtn = new Button("Book");
+        bookBtn.getStyleClass().add("booking2-button");
+        bookBtn.setOnAction(e -> {
+            selectedTravel = t;
+            handleSeatSelectionPage();
+        });
+
+        bookingBox.getChildren().addAll(seatInfo, bookBtn);
+
+        rightArea.getChildren().addAll(priceBox, flex, bookingBox);
+
+        /* ———————————— GABUNGKAN ———————————— */
+        card.getChildren().addAll(routeBox, divider, rightArea);
+        return card;
+    }
+
+    /* helper */
+    private Label createLabel(String txt, String style) {
+        Label l = new Label(txt);
+        l.getStyleClass().add(style);
+        return l;
+    }
+
+    @FXML
+    private void handleSearchTravel() {
+        String ori = originField.getText().toLowerCase().trim();
+        String dest = destField.getText().toLowerCase().trim();
+
+        List<Travel> filtered = allTravels.stream()
+                .filter(t -> (ori.isBlank() || t.getOrigin().toLowerCase().contains(ori)) &&
+                        (dest.isBlank() || t.getDestination().toLowerCase().contains(dest)))
+                .toList();
+        loadTravelData(filtered);
     }
 
     @FXML
@@ -751,6 +979,56 @@ private void handlePrevImage() {
         // Tampilkan halaman sukses
         paymentSuccessPage.setVisible(true);
         paymentSuccessPage.setManaged(true);
+    }
+
+    @FXML
+    private void handleShowFilterPopup() {
+        filterPopup.setVisible(true);
+    }
+
+    @FXML
+    private void handleApplyFilter() {
+        // Mengambil nilai dari ComboBox
+        String kota = kotaComboBox.getValue();
+        Integer rating = ratingComboBox.getValue();
+
+        // Mengubah format harga dari String "1.000.000" menjadi integer 1000000
+        int minHarga = 0;
+        if (minHargaComboBox.getValue() != null) {
+            minHarga = Integer.parseInt(minHargaComboBox.getValue().replace(".", ""));
+        }
+
+        int maxHarga = Integer.MAX_VALUE; // Default jika tidak dipilih
+        if (maxHargaComboBox.getValue() != null) {
+            maxHarga = Integer.parseInt(maxHargaComboBox.getValue().replace(".", ""));
+        }
+
+        System.out.println("Filter Kota: " + kota);
+        System.out.println("Filter Rating: " + rating);
+        System.out.println("Filter Minimum Harga: " + minHarga);
+        System.out.println("Filter Maximum Harga: " + maxHarga);
+
+        // Memanggil DAO untuk mengambil data yang sudah difilter
+        // List<KamarHotel> filteredHotels = kamarHotelDb.filterHotels(kota, rating,
+        // minHarga, maxHarga);
+
+        // Memuat ulang data hotel di UI
+        // loadHotelData(filteredHotels);
+
+        // Sembunyikan pop-up setelah filter diterapkan
+        filterPopup.setVisible(false);
+    }
+
+    private void updateTotalPrice() {
+        if (selectedTravel == null)
+            return;
+
+        int numSeats = selectedTravel.getSelectedSeats().size();
+        int pricePerSeat = selectedTravel.getPrice();
+        int totalPrice = numSeats * pricePerSeat;
+
+        // Asumsi fx:id untuk label harga adalah 'labelPrice'
+        labelPrice.setText(String.format("Total Harga: Rp. %,d", totalPrice));
     }
 
 }
