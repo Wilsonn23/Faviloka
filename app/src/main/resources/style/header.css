@@ -186,3 +186,47 @@
     -fx-border-width: 2;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5,0,0,2);
 }
+
+/* =========== FAQ STYLE ========== */
+
+/* TitledPane umum */
+.titled-pane {
+    -fx-background-color: white;
+    -fx-border-color: #08918d;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);
+}
+
+/* Header dari TitledPane (pertanyaan) */
+.titled-pane > .title {
+    -fx-background-color: transparent;
+    -fx-text-fill: #044a47;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-padding: 12;
+}
+
+/* Ikon panah buka/tutup */
+.titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: #044a47;
+    -fx-shape: "M 0 0 L 8 8 L 16 0 Z"; /* segitiga bawah */
+}
+
+/* Saat expanded (ubah ikon panah ke atas) */
+.titled-pane:expanded > .title > .arrow-button > .arrow {
+    -fx-rotate: 180;
+}
+
+/* Isi jawaban */
+.titled-pane > .content {
+    -fx-padding: 12;
+}
+
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #044a47;
+    -fx-wrap-text: true;
+}

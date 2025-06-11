@@ -23,10 +23,9 @@ public class CustomerController {
 
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage;
-    
+
     @FXML
     private HBox menuBox, cardBox;
-    
 
     @FXML
     private ImageView hotelImg, travelImg;
@@ -37,22 +36,30 @@ public class CustomerController {
     @FXML
     private Button hotelButton, travelButton;
 
-    @FXML 
+    @FXML
     private TextField hotelSearch;
 
-    @FXML 
+    @FXML
     private GridPane hotelList;
+
+    @FXML
+    private HBox answerBox1;
 
     private KamarHotelDAO kamarHotelDb;
 
-    @FXML 
+    @FXML
     private Label hotelNameLabel;
 
-
+    @FXML
+    private void toggleAnswer1() {
+        boolean currentlyVisible = answerBox1.isVisible();
+        answerBox1.setVisible(!currentlyVisible);
+        answerBox1.setManaged(!currentlyVisible); // supaya layout otomatis ikut berubah
+    }
 
     public void initialize() {
-        kamarHotelDb = new KamarHotelDAO(); 
-        loadHotelData(); 
+        kamarHotelDb = new KamarHotelDAO();
+        loadHotelData();
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -121,7 +128,7 @@ public class CustomerController {
             ImageView image = new ImageView();
             image.setFitWidth(250);
             image.setFitHeight(250);
-            String imagePath = kamar.getImageUrl(); 
+            String imagePath = kamar.getImageUrl();
             if (imagePath != null && !imagePath.trim().isEmpty()) {
                 try {
                     image.setImage(new Image(getClass().getResource(imagePath).toExternalForm()));
@@ -149,15 +156,15 @@ public class CustomerController {
 
             // Nama hotel
             Label name = new Label(kamar.getName());
-            name.setStyle("-fx-font-size: 24px; -fx-font-family: Raleway Medium ; -fx-text-fill: #005555;");  
-
+            name.setStyle("-fx-font-size: 24px; -fx-font-family: Raleway Medium ; -fx-text-fill: #005555;");
 
             // Baris lokasi dan rating
             HBox infoRow = new HBox(10);
             infoRow.setAlignment(Pos.CENTER);
 
             // Ikon lokasi
-            ImageView locationIcon = new ImageView(new Image(getClass().getResource("/images/location.png").toExternalForm()));
+            ImageView locationIcon = new ImageView(
+                    new Image(getClass().getResource("/images/location.png").toExternalForm()));
             locationIcon.setFitHeight(32);
             locationIcon.setFitWidth(28);
 
@@ -165,7 +172,8 @@ public class CustomerController {
             locationLabel.setStyle("-fx-font-size: 20px; -fx-font-family: Raleway Medium; -fx-text-fill: #005555;");
 
             // Ikon bintang
-            ImageView starIcon = new ImageView(new Image(getClass().getResource("/images/rating.png").toExternalForm()));
+            ImageView starIcon = new ImageView(
+                    new Image(getClass().getResource("/images/rating.png").toExternalForm()));
             starIcon.setFitHeight(36);
             starIcon.setFitWidth(36);
 
@@ -195,7 +203,6 @@ public class CustomerController {
         hotelList.setPadding(new Insets(20));
     }
 
-
     public void handleMainPage() {
         mainPage.setManaged(true);
         mainPage.setVisible(true);
@@ -203,8 +210,10 @@ public class CustomerController {
         hotelPage.setVisible(false);
         travelPage.setManaged(false);
         travelPage.setVisible(false);
-        hotelDetailPage.setVisible(false); 
+        hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
+        customerServicePage.setManaged(false);
+        customerServicePage.setVisible(false);
     }
 
     public void handleHotelPage() {
@@ -212,7 +221,7 @@ public class CustomerController {
         mainPage.setVisible(false);
         hotelPage.setManaged(true);
         hotelPage.setVisible(true);
-        hotelDetailPage.setVisible(false); 
+        hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
         loadHotelData();
     }
@@ -231,14 +240,18 @@ public class CustomerController {
             System.out.println("Searched hotel with criteria: " + searched);
         }
     }
+
     private void showHotelDetail(KamarHotel hotel) {
         hotelNameLabel.setText(hotel.getName());
 
         // Tampilkan halaman detail
-        hotelPage.setVisible(false); hotelPage.setManaged(false);
-        hotelDetailPage.setVisible(true); hotelDetailPage.setManaged(true);
+        hotelPage.setVisible(false);
+        hotelPage.setManaged(false);
+        hotelDetailPage.setVisible(true);
+        hotelDetailPage.setManaged(true);
     }
-public void handleCustomerServicePage() {
+
+    public void handleCustomerServicePage() {
         mainPage.setManaged(false);
         mainPage.setVisible(false);
 

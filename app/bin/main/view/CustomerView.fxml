@@ -253,21 +253,21 @@
         <!-- FAQ List -->
         <VBox spacing="10" alignment="TOP_CENTER" prefWidth="700" style="-fx-padding: 20;">
             <!-- Pertanyaan 1 -->
-            <TitledPane text="Bagaimana cara melakukan refund?">
+            <TitledPane text="Bagaimana cara melakukan refund?" styleClass = "faq-pane">
                 <content>
                     <Label wrapText="true" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." />
                 </content>
             </TitledPane>
 
             <!-- Pertanyaan 2 -->
-            <TitledPane text="Apakah bisa reschedule?">
+            <TitledPane text="Apakah bisa reschedule?" styleClass = "faq-pane">
                 <content>
                     <Label wrapText="true" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." />
                 </content>
             </TitledPane>
 
             <!-- Pertanyaan 3 -->
-            <TitledPane text="Bagaimana cara melakukan cancel booking?">
+            <TitledPane text="Bagaimana cara melakukan cancel booking?" styleClass = "faq-pane">
                 <content>
                     <Label wrapText="true" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." />
                 </content>
