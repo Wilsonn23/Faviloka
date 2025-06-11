@@ -1,6 +1,10 @@
 package org.example.controller;
 
 import java.util.List;
+import java.util.Random;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,6 +17,7 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -32,10 +37,10 @@ public class CustomerController {
     
     @FXML
     private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
-            historyPage, paymentPage, paymentSuccessPage;
+            historyPage, paymentPage, paymentHotelPage, paymentSuccessPage;
 
     @FXML
-    private StackPane rootStackPane, cancelPopup;
+    private StackPane rootStackPane, cancelPopup, hotelBookingDate;
 
     @FXML
     private ImageView hotelImg, travelImg, hotelImageView, mainImageView;
@@ -44,7 +49,7 @@ public class CustomerController {
     private Rectangle hotelLine, travelLine;
 
     @FXML
-    private Button hotelButton, travelButton, prevImageBtn, nextImageBtn, cekStatusBtn, btnCancelYes, btnCancelNo;
+    private Button hotelButton, travelButton, prevImageBtn, nextImageBtn, cekStatusBtn, btnCancelYes, btnCancelNo, btnBookYes, btnBookNo;
 
     @FXML
     private TextField hotelSearch, inputNama, inputTelepon;
@@ -54,17 +59,20 @@ public class CustomerController {
 
     @FXML 
     private Label hotelNameLabel, hotelLocationLabel, hotelRatingLabel, startingPriceLabel, orderSummaryLabel, orderDetailLabel, orderDateLabel, orderHourLabel, orderSeatLabel, orderNameLabel,
-            orderPhoneLabel;
-    
+            orderPhoneLabel, hotelSummaryLabel, hotelPriceLabel, hotelBillingNameLabel, hotelAddressLabel, hotelRoomtypeLabel, hotelRoomnumberLabel;
     @FXML 
     private FlowPane roomListContainer, kamarContainer;
 
     @FXML
     private ScrollPane hotelDetailScroll;
 
+    @FXML
+    private DatePicker checkInDatePicker, checkOutDatePicker;
+
     private List<String> imageUrls;
     private int currentImageIndex = 0;
-
+    private KamarHotel selectedHotel;
+    private KamarHotel.Room selectedRoom;
     // private KamarHotelDAO kamarHotelDb;
 
     private Set<Integer> selectedSeats = new HashSet<>();
@@ -126,6 +134,7 @@ public class CustomerController {
         btnCancelNo.setOnAction(e -> {
             cancelPopup.setVisible(false); // tutup pop-up
         });
+
 
         System.out.println("Mencoba memuat gambar tes...");
         try {
@@ -235,6 +244,7 @@ public class CustomerController {
     }
     
     private void loadHotelDescription(KamarHotel hotel) {
+        this.selectedHotel = hotel;
         hotelNameLabel.setText(hotel.getName());
         hotelLocationLabel.setText(hotel.getLocation());
         hotelRatingLabel.setText(String.format("%.1f / 5", hotel.getRating()));
@@ -283,6 +293,7 @@ public class CustomerController {
 
             Button bookBtn = new Button("Book");
             bookBtn.getStyleClass().add("search-button");
+            bookBtn.setOnAction(e -> {handleHotelDate(); this.selectedRoom = room;}); 
 
             card.getChildren().addAll(img, roomName, price, bookBtn);
             kamarContainer.getChildren().add(card);
@@ -442,6 +453,8 @@ private void handlePrevImage() {
         seatSelectionPage.setVisible(false);
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
     }
@@ -486,6 +499,8 @@ private void handlePrevImage() {
         seatSelectionPage.setVisible(false);
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
     }
@@ -505,16 +520,60 @@ private void handlePrevImage() {
         hotelPage.setVisible(false); hotelPage.setManaged(false);
         hotelDetailPage.setVisible(true); hotelDetailPage.setManaged(true);
         hotelDetailScroll.setVisible(true); hotelDetailScroll.setManaged(true); 
+        btnBookYes.setOnAction(e -> {
+            LocalDate checkin = checkInDatePicker.getValue();
+            LocalDate checkout = checkOutDatePicker.getValue();
+
+            if (checkin == null || checkout == null) {
+                System.out.println("Tanggal check-in dan check-out harus diisi.");
+                return;
+            }
+
+            if (!checkout.isAfter(checkin)) {
+                System.out.println("Tanggal check-out harus lebih besar dari tanggal check-in.");
+                return;
+            }
+
+            hotelBookingDate.setVisible(false);
+
+            long totalDays = ChronoUnit.DAYS.between(checkin, checkout);
+            if (totalDays == 0) totalDays = 1;
+
+            if (selectedRoom == null || selectedHotel == null) {
+                System.out.println("Hotel atau kamar belum dipilih.");
+                return;
+            }
+
+            int totalPrice = (int) (selectedRoom.getPrice() * totalDays);
+
+            hotelSummaryLabel.setText("Order Billing Hotel");
+            hotelPriceLabel.setText("Total Price: Rp. " + String.format("%,d", totalPrice));
+            hotelBillingNameLabel.setText("Nama Hotel: " + selectedHotel.getName());
+            hotelAddressLabel.setText("Alamat Hotel: " + selectedHotel.getLocation());
+            hotelRoomtypeLabel.setText("Tipe Kamar: "+ selectedRoom.getName());
+            hotelRoomnumberLabel.setText("No. Kamar: " + (new Random().nextInt(100) + 1));
+
+            checkInDatePicker.setValue(null);
+            checkOutDatePicker.setValue(null);
+
+            handleHotelBooking(); 
+        });
+
+        btnBookNo.setOnAction(e -> {
+            hotelBookingDate.setVisible(false); 
+            checkInDatePicker.setValue(null);
+            checkOutDatePicker.setValue(null);
+        });
     }
 
     public void handleCustomerServicePage() {
-            mainPage.setManaged(false);
-            mainPage.setVisible(false);
+        mainPage.setManaged(false);
+        mainPage.setVisible(false);
 
-            hotelPage.setManaged(false);
-            hotelPage.setVisible(false);
+        hotelPage.setManaged(false);
+        hotelPage.setVisible(false);
 
-            travelPage.setManaged(false);
+        travelPage.setManaged(false);
         travelPage.setVisible(false);
       
         historyPage.setManaged(false);
@@ -527,6 +586,8 @@ private void handlePrevImage() {
         seatSelectionPage.setVisible(false);
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
     }
@@ -632,8 +693,31 @@ private void handlePrevImage() {
     }
 
     @FXML
+    private void handleHotelBooking() {
+
+        // Sembunyikan halaman seat selection, tampilkan halaman pembayaran
+        hotelDetailPage.setVisible(false);
+        hotelDetailPage.setManaged(false);
+        hotelDetailScroll.setVisible(false);
+        hotelDetailScroll.setManaged(false);
+        paymentHotelPage.setVisible(true);
+        paymentHotelPage.setManaged(true);
+
+        // Inisialisasi metode pembayaran (jika belum)
+        if (metodePembayaranComboBox.getItems().isEmpty()) {
+            metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
+        }
+        // Simpan ke database atau file bisa ditambahkan di sini
+    }
+
+    @FXML
     private void handleCancelBooking() {
         cancelPopup.setVisible(true);
+    }
+
+    @FXML
+    private void handleHotelDate() {
+        hotelBookingDate.setVisible(true);
     }
 
     @FXML
@@ -661,6 +745,8 @@ private void handlePrevImage() {
         // Sembunyikan halaman pembayaran
         paymentPage.setVisible(false);
         paymentPage.setManaged(false);
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
 
         // Tampilkan halaman sukses
         paymentSuccessPage.setVisible(true);

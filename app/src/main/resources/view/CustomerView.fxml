@@ -749,6 +749,25 @@
         <Button fx:id="cekStatusBtn" text="Cek Status Pembayaran" onAction="#handleCekStatusPembayaran" styleClass="payment-button"/>
         <Button text="Batalkan Booking" styleClass="payment-button" onAction="#handleCancelBooking"/>
     </VBox>
+    <VBox fx:id="paymentHotelPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="20" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+
+        <Label fx:id="hotelSummaryLabel" styleClass="payment-title"/>
+        <VBox spacing="12" styleClass="payment-summary-box">
+            <Label fx:id="hotelPriceLabel" styleClass="payment-label"/>
+            <Label fx:id="hotelBillingNameLabel" styleClass="payment-label"/>
+            <Label fx:id="hotelAddressLabel" styleClass="payment-label"/>
+            <Label fx:id="hotelRoomtypeLabel" styleClass="payment-label"/>
+            <Label fx:id="hotelRoomnumberLabel" styleClass="payment-label"/>
+            <Label fx:id="paymentDeadlineLabel" text="Tenggat Pembayaran:1 jam" alignment="CENTER" textAlignment="CENTER" styleClass="payment-deadline"/>
+        </VBox>
+
+        <ComboBox fx:id="metodePembayaranComboBox" styleClass="payment-combobox"/>
+        <Button fx:id="cekStatusBtn" text="Cek Status Pembayaran" onAction="#handleCekStatusPembayaran" styleClass="payment-button"/>
+        <Button text="Batalkan Booking" styleClass="payment-button" onAction="#handleCancelBooking"/>
+    </VBox>
     <VBox fx:id="paymentSuccessPage" visible="false" managed="false" alignment="CENTER" spacing="25" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
         <padding>
             <Insets top="40" right="40" bottom="40" left="40"/>
@@ -776,6 +795,29 @@
             <HBox spacing="20" alignment="CENTER">
                 <Button text="Tidak" fx:id="btnCancelNo" styleClass="popup-btn" />
                 <Button text="Ya!" fx:id="btnCancelYes" styleClass="popup-btn" />
+            </HBox>
+        </VBox>
+    </StackPane>
+    <StackPane fx:id="hotelBookingDate" visible="false" styleClass="popup-overlay">
+        <VBox styleClass="popup-box" alignment="CENTER" spacing="15">
+            
+            <Label text="Pilih Tanggal" styleClass="popup-title" />
+
+            <VBox spacing="10" alignment="CENTER">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Check-in:" minWidth="100"/>
+                    <DatePicker fx:id="checkInDatePicker" />
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Check-out:" minWidth="100"/>
+                    <DatePicker fx:id="checkOutDatePicker" />
+                </HBox>
+            </VBox>
+
+            <HBox spacing="20" alignment="CENTER">
+                <Button text="Cancel" fx:id="btnBookNo" styleClass="popup-btn" />
+                <Button text="Book" fx:id="btnBookYes" styleClass="popup-btn" />
             </HBox>
         </VBox>
     </StackPane>
