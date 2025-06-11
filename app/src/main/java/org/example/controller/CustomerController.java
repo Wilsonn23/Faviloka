@@ -23,6 +23,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -462,39 +463,82 @@ public class CustomerController {
     }
 
     private HBox buildTravelCard(Travel t) {
+        // ★ ROOT KARTU ★
         HBox card = new HBox(25);
         card.getStyleClass().add("travel-card");
         card.setAlignment(Pos.CENTER_LEFT);
+        card.setPadding(new Insets(16));
+        card.setMaxWidth(880);
 
-        VBox left = new VBox(6);
-        left.setAlignment(Pos.CENTER_LEFT);
+        /* =============== KIRI : RUTE =============== */
+        VBox routeBox = new VBox(8);
+        routeBox.setAlignment(Pos.TOP_LEFT);
 
-        Label originLbl  = new Label(t.getOrigin());
-        originLbl.getStyleClass().add("route-label");
-        Label departLbl  = new Label(t.getDepartTime().toString());
+        /* BARIS KOTA & GARIS HORIZONTAL */
+        HBox cityRow = new HBox(10);
+        cityRow.setAlignment(Pos.CENTER_LEFT);
 
-        Label dateLbl    = new Label(t.getDate().toString());
-        dateLbl.getStyleClass().add("datetime-label");
+        // Titik asal
+        Label dotStart = new Label();
+        dotStart.getStyleClass().add("route-dot-start");
 
-        Label destLbl    = new Label(t.getDestination());
-        destLbl.getStyleClass().add("route-label");
-        Label arriveLbl  = new Label(t.getArriveTime().toString());
+        VBox origin = new VBox(
+            createLabel(t.getOrigin(), "route-label"),
+            createLabel(t.getDepartTime().toString(), "datetime-label")
+        );
+        origin.setAlignment(Pos.CENTER_LEFT);
 
-        HBox routeBox = new HBox(40, new VBox(originLbl, departLbl),
-                                        new VBox(destLbl, arriveLbl));
-        left.getChildren().addAll(routeBox, dateLbl);
+        // Garis horizontal titik-titik (panjang dinamis)
+        Region fullLine = new Region();
+        fullLine.getStyleClass().add("route-line-full");
+        HBox.setHgrow(fullLine, Priority.ALWAYS);
 
-        Region dotted = new Region();
-        dotted.getStyleClass().add("dotted-divider");
-        dotted.setPrefHeight(60);
+        // Titik tujuan
+        Label dotEnd = new Label();
+        dotEnd.getStyleClass().add("route-dot-end");
 
-        VBox right = new VBox(10);
-        right.setAlignment(Pos.CENTER);
+        VBox destination = new VBox(
+            createLabel(t.getDestination(), "route-label"),
+            createLabel(t.getArriveTime().toString(), "datetime-label")
+        );
+        destination.setAlignment(Pos.CENTER_LEFT);
 
-        Label provider = new Label("Travel: " + t.getProvider());
-        Label price    = new Label("Harga: Rp " + String.format("%,d", t.getPrice()));
-        price.getStyleClass().add("price-label");
-        Label seatInfo = new Label(t.getRemainingSeat() + " kursi");
+        cityRow.getChildren().addAll(dotStart, origin, fullLine, dotEnd, destination);
+
+        /* TANGGAL – diletakkan di tengah bawah */
+        Label dateLbl = createLabel(
+            t.getDate().format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)),
+            "datetime-label"
+        );
+        dateLbl.setPadding(new Insets(4, 0, 0, 0));   // beri jarak kecil di bawah
+        routeBox.getChildren().addAll(cityRow, dateLbl);
+
+        /* ========== TENGAH : GARIS VERTIKAL ========== */
+        Region divider = new Region();
+        divider.getStyleClass().add("dotted2-divider");
+        divider.setPrefWidth(2);
+        divider.setPrefHeight(70);
+
+        /* ============= KANAN : INFO & BOOK ============== */
+        HBox rightArea = new HBox(20);
+        rightArea.setAlignment(Pos.CENTER_LEFT);
+
+        // Info provider & harga
+        VBox priceBox = new VBox(
+            createLabel("Travel: " + t.getProvider(), "route-label"),
+            createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value")
+        );
+        priceBox.getStyleClass().add("price-box");
+
+        // Spacer fleksibel – mendorong elemen berikut ke ujung kanan
+        Region flex = new Region();
+        flex.getStyleClass().add("flex-space");
+        HBox.setHgrow(flex, Priority.ALWAYS);
+
+        // Kursi + tombol
+        VBox bookingBox = new VBox(6);
+        bookingBox.setAlignment(Pos.CENTER_RIGHT);
+        Label seatInfo = createLabel(t.getRemainingSeat() + " kursi", "seat-left");
 
         Button bookBtn = new Button("Book");
         bookBtn.getStyleClass().add("booking-button");
@@ -503,11 +547,20 @@ public class CustomerController {
             handleSeatSelectionPage();
         });
 
+        bookingBox.getChildren().addAll(seatInfo, bookBtn);
 
-        right.getChildren().addAll(provider, price, seatInfo, bookBtn);
+        rightArea.getChildren().addAll(priceBox, flex, bookingBox);
 
-        card.getChildren().addAll(left, dotted, right);
+        /* ============= ADD KE ROOT ============= */
+        card.getChildren().addAll(routeBox, divider, rightArea);
         return card;
+    }
+
+    /* util */
+    private Label createLabel(String text, String styleClass) {
+        Label l = new Label(text);
+        l.getStyleClass().add(styleClass);
+        return l;
     }
 
     @FXML

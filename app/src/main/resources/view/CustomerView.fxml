@@ -184,7 +184,6 @@
             <padding>
                 <Insets top="40" right="40" bottom="0" left="40"/>
             </padding>
-            
             <Button styleClass="back-button" onAction="#handleMainPage">
                 <graphic>
                     <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
@@ -194,16 +193,15 @@
                     </ImageView>
                 </graphic>
             </Button>
-
-            <Label text="Searching Travel" styleClass="hoteltravel-title" />
+            <Label text="Searching Travel" styleClass="hoteltravel-title"/>
         </HBox>
 
-        <!-- Divider garis tepat di bawah tulisan -->
+        <!-- Divider -->
         <HBox alignment="CENTER_LEFT">
             <padding>
                 <Insets left="90" top="0" bottom="10"/>
             </padding>
-            <Rectangle width="330" height="3" styleClass="booking-divider" />
+            <Rectangle width="330" height="3" styleClass="booking-divider"/>
         </HBox>
 
         <!-- Form Pencarian -->
@@ -225,18 +223,17 @@
             </HBox>
         </VBox>
 
-        <!-- Daftar Travel -->
+        <!-- Daftar Travel Card -->
         <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="hotel-scrollpane">
             <content>
-                <VBox fx:id="travelList" spacing="20">
+                <VBox fx:id="travelList" spacing="16" alignment="TOP_CENTER">
                     <padding>
-                        <Insets top="20" right="20" bottom="20" left="20"/>
+                        <Insets top="10" right="20" bottom="20" left="20"/>
                     </padding>
                 </VBox>
             </content>
         </ScrollPane>
     </VBox>
-
   
     <!-- Customer Service Page -->
     <VBox fx:id="customerServicePage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
