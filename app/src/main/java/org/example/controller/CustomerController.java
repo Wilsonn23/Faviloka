@@ -875,7 +875,7 @@ public class CustomerController {
             HBox card = buildTravelCard(t);
             travelList.getChildren().add(card);
         }
-    }
+    }   
 
     private HBox buildTravelCard(Travel t) {
         /* === ROOT KARTU === */
@@ -884,48 +884,42 @@ public class CustomerController {
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(16));
         card.setMaxWidth(880);
-        card.setPrefSize(880, 120); // (width, height) - Anda bisa sesuaikan nilainya
 
         /* --- KIRI: Rute, Waktu, dan Tanggal --- */
-        VBox leftSection = new VBox(8);
+        VBox leftSection = new VBox(5);
         leftSection.setAlignment(Pos.CENTER_LEFT);
         
-        HBox routeLine = new HBox(10); // HBox untuk kota asal -> kota tujuan
+        HBox routeLine = new HBox(10);
         routeLine.setAlignment(Pos.CENTER_LEFT);
-
         Label dotStart = new Label();
         dotStart.getStyleClass().add("route-dot-start");
         Label originLabel = createLabel(t.getOrigin(), "route-label");
-
-        // Garis putus-putus di tengah
         Region dottedLine = new Region();
         dottedLine.getStyleClass().add("route-dotted-line");
         HBox.setHgrow(dottedLine, Priority.ALWAYS);
-
         Label dotEnd = new Label();
         dotEnd.getStyleClass().add("route-dot-end");
         Label destinationLabel = createLabel(t.getDestination(), "route-label");
-
         routeLine.getChildren().addAll(dotStart, originLabel, dottedLine, dotEnd, destinationLabel);
 
-        // HBox untuk Waktu dan Tanggal di bawah rute
-        HBox timeAndDateLine = new HBox(10);
-        timeAndDateLine.setAlignment(Pos.CENTER_LEFT);
-
-        Label departTimeLabel = createLabel(t.getDepartTime().toString(), "datetime-label");
+        HBox dateRow = new HBox();
+        dateRow.setAlignment(Pos.CENTER);
         Label dateLabel = createLabel(
-            t.getDate().format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)), 
-            "datetime-label"); // Format tanggal
-        Label arriveTimeLabel = createLabel(t.getArriveTime().toString(), "datetime-label");
-        
-        // Spacer untuk mendorong tanggal & waktu tiba ke kanan
+            t.getDate().format(DateTimeFormatter.ofPattern("dd MMMM yyyy", new Locale("id"))),
+            "date-label-prominent" // Menggunakan style baru dari CSS
+        );
+        dateRow.getChildren().add(dateLabel);
+
+        HBox timeLine = new HBox(10);
+        timeLine.setAlignment(Pos.CENTER_LEFT);
+        Label departTimeLabel = createLabel(t.getDepartTime().toString(), "datetime-label");
         Region timeSpacer = new Region();
         HBox.setHgrow(timeSpacer, Priority.ALWAYS);
-
-        timeAndDateLine.getChildren().addAll(departTimeLabel, timeSpacer, dateLabel, arriveTimeLabel);
+        Label arriveTimeLabel = createLabel(t.getArriveTime().toString(), "datetime-label");
+        timeLine.getChildren().addAll(departTimeLabel, timeSpacer, arriveTimeLabel);
         
-        leftSection.getChildren().addAll(routeLine, timeAndDateLine);
-        leftSection.setPrefWidth(350); // Beri lebar tetap agar rapi
+        leftSection.getChildren().addAll(routeLine, dateRow, timeLine);
+        leftSection.setPrefWidth(350);
 
         /* --- PEMISAH VERTIKAL --- */
         Region divider = new Region();
@@ -936,7 +930,6 @@ public class CustomerController {
         rightSection.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(rightSection, Priority.ALWAYS);
 
-        // Kotak untuk Info Travel dan Harga
         VBox priceBox = new VBox(4);
         priceBox.getStyleClass().add("price-box");
         priceBox.getChildren().addAll(
@@ -944,14 +937,15 @@ public class CustomerController {
             createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value")
         );
         
-        // Spacer antara kotak harga dan sisa kursi
         Region flexSpacer = new Region();
         HBox.setHgrow(flexSpacer, Priority.ALWAYS);
 
-        // Kotak untuk Sisa Kursi dan Tombol Book
-        VBox bookingBox = new VBox(6);
-        bookingBox.setAlignment(Pos.CENTER_RIGHT);
+        VBox bookingBox = new VBox(4);
+        bookingBox.setAlignment(Pos.BOTTOM_RIGHT); 
+        
         Label seatInfo = createLabel(t.getRemainingSeat() + " kursi", "seat-left");
+        seatInfo.setMaxWidth(Double.MAX_VALUE); // Memaksa label melebar
+        seatInfo.setAlignment(Pos.CENTER_RIGHT); // Meratakan teks di dalam label ke kanan
         
         Button bookBtn = new Button("Book");
         bookBtn.getStyleClass().add("booking2-button");
@@ -961,7 +955,6 @@ public class CustomerController {
         });
 
         bookingBox.getChildren().addAll(seatInfo, bookBtn);
-
         rightSection.getChildren().addAll(priceBox, flexSpacer, bookingBox);
 
         /* --- GABUNGKAN SEMUA --- */

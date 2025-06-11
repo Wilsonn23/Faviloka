@@ -823,3 +823,10 @@
     -fx-font-family: "Raleway"; /* Ganti dari Semibold ke normal */
     -fx-text-fill: #7F8C8D;
 }
+
+.date-label-prominent {
+    -fx-font-family: "Raleway"; /* Font yang sama dengan waktu */
+    -fx-font-size: 18px;         /* Ukuran font lebih besar */
+    -fx-text-fill: #7F8C8D;       /* Warna yang sama */
+    -fx-font-weight: bold;       /* Dibuat tebal agar lebih terlihat */
+}
