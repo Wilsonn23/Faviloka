@@ -230,3 +230,64 @@
     -fx-text-fill: #044a47;
     -fx-wrap-text: true;
 }
+
+.page-title {
+    -fx-font-size: 26px;
+    -fx-text-fill: #007777;
+    -fx-font-weight: bold;
+}
+
+.route-label, .datetime-label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #333;
+}
+
+.seat-box, .summary-box {
+    -fx-padding: 20;
+    -fx-background-color: #FFFFF9;
+    -fx-border-color: #009999;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.seat-button {
+    -fx-background-color: white;
+    -fx-border-color: #007777;
+    -fx-border-radius: 6;
+    -fx-font-weight: bold;
+}
+
+.seat-button:hover {
+    -fx-background-color: #ccf;
+}
+
+.seat-selected {
+    -fx-background-color: #ffee66;
+    -fx-border-color: #997700;
+}
+
+.driver-seat {
+    -fx-background-color: #004444;
+    -fx-text-fill: white;
+    -fx-padding: 8;
+    -fx-alignment: center;
+    -fx-background-radius: 6;
+}
+
+.price-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cc9900;
+}
+
+.confirm-button {
+    -fx-background-color: #009999;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 24;
+    -fx-background-radius: 12;
+}
+
+.confirm-button:hover {
+    -fx-background-color:#cc9900;
+}

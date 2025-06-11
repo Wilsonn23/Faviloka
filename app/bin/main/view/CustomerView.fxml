@@ -274,4 +274,61 @@
             </TitledPane>
         </VBox>
     </VBox>
+
+    <!-- Seat Selection Page -->
+    <VBox fx:id="seatSelectionPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="16" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="40" right="40" bottom="0" left="40"/>
+            </padding>
+            <Button styleClass="back-button" onAction="#handleMainPage">
+                <graphic>
+                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/back_icon.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+            <Label text="Pilih tempat duduk" styleClass="page-title"/>
+        </HBox>
+
+        <HBox spacing="20" alignment="CENTER">
+            <!-- Seat Grid Section -->
+            <VBox spacing="12" styleClass="seat-box">
+                <Label text="Cibubur → Dipati Ukur" styleClass="route-label"/>
+                <Label text="Jumat, 23 Mei 2025, 07.30" styleClass="datetime-label"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="Hijau: Sudah dibooking"/>
+                    <Label text="Kuning: Pilihan Anda"/>
+                    <Label text="Putih: Kosong"/>
+                </HBox>
+
+                <!-- Grid Kursi -->
+                <GridPane fx:id="seatGrid" hgap="10" vgap="10" alignment="CENTER"/>
+            </VBox>
+
+            <!-- Booking Info -->
+            <VBox spacing="14" styleClass="summary-box">
+                <Label text="Travel Faviloka" styleClass="subheading"/>
+                <HBox spacing="40" alignment="CENTER">
+                    <VBox spacing="4" alignment="CENTER">
+                        <Label text="⬆ Cibubur" />
+                        <Label text="7.30"/>
+                    </VBox>
+                    <VBox spacing="4" alignment="CENTER">
+                        <Label text="⬇ Dipati Ukur"/>
+                        <Label text="10.30"/>
+                    </VBox>
+                </HBox>
+                <Label text="Total Harga: Rp. 135,000" styleClass="price-label"/>
+
+                <!-- Data Pemesan -->
+                <Label text="Data Pemesan" styleClass="subheading"/>
+                <TextField fx:id="inputNama" promptText="Masukkan nama..."/>
+                <TextField fx:id="inputTelepon" promptText="Masukkan nomor telepon..."/>
+                <Button text="Pesan" styleClass="confirm-button" onAction="#handleSubmitBooking"/>
+            </VBox>
+        </HBox>
+    </VBox>
 </VBox>

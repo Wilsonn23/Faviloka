@@ -1,6 +1,8 @@
 package org.example.controller;
 
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.example.database.DBFunctions;
 import org.example.model.KamarHotel;
@@ -22,7 +24,7 @@ import javafx.scene.control.*;
 public class CustomerController {
 
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage;
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage;
 
     @FXML
     private HBox menuBox, cardBox;
@@ -37,15 +39,17 @@ public class CustomerController {
     private Button hotelButton, travelButton;
 
     @FXML
-    private TextField hotelSearch;
+    private TextField hotelSearch, inputNama, inputTelepon;
 
     @FXML
-    private GridPane hotelList;
+    private GridPane hotelList, seatGrid;
 
     @FXML
     private HBox answerBox1;
 
     private KamarHotelDAO kamarHotelDb;
+
+    private Set<Integer> selectedSeats = new HashSet<>();
 
     @FXML
     private Label hotelNameLabel;
@@ -263,5 +267,79 @@ public class CustomerController {
 
         customerServicePage.setManaged(true);
         customerServicePage.setVisible(true);
+    }
+
+    public void handleSeatSelectionPage() {
+        mainPage.setManaged(false);
+        mainPage.setVisible(false);
+
+        hotelPage.setManaged(false);
+        hotelPage.setVisible(false);
+
+        travelPage.setManaged(false);
+        travelPage.setVisible(false);
+
+        customerServicePage.setManaged(false);
+        customerServicePage.setVisible(false);
+        seatSelectionPage.setVisible(true);
+        seatSelectionPage.setManaged(true);
+        loadSeats();
+    }
+
+    private void loadSeats() {
+        seatGrid.getChildren().clear();
+
+        int seatNumber = 1;
+        for (int row = 0; row < 5; row++) {
+            for (int col = 0; col < 4; col++) {
+                if (row == 0 && col == 3) {
+                    Label driver = new Label("Sopir");
+                    driver.getStyleClass().add("driver-seat");
+                    seatGrid.add(driver, col, row);
+                    continue;
+                }
+                if ((row == 0 && (col == 1 || col == 2)) || (row == 1 && col == 0)
+                        || (col == 1 && (row == 2 || row == 3))) {
+                    continue;
+                }
+
+                Button seatButton = new Button(String.format("%02d", seatNumber));
+                seatButton.setMinSize(40, 40);
+                seatButton.getStyleClass().add("seat-button");
+
+                final int currentSeat = seatNumber;
+                seatButton.setOnAction(e -> toggleSeat(seatButton, currentSeat));
+
+                seatGrid.add(seatButton, col, row);
+                seatNumber++;
+            }
+        }
+    }
+
+    private void toggleSeat(Button seatButton, int seatNumber) {
+        if (selectedSeats.contains(seatNumber)) {
+            selectedSeats.remove(seatNumber);
+            seatButton.getStyleClass().remove("seat-selected");
+        } else {
+            selectedSeats.add(seatNumber);
+            seatButton.getStyleClass().add("seat-selected");
+        }
+    }
+
+    @FXML
+    private void handleSubmitBooking() {
+        String nama = inputNama.getText();
+        String telepon = inputTelepon.getText();
+
+        if (nama.isEmpty() || telepon.isEmpty() || selectedSeats.isEmpty()) {
+            System.out.println("Lengkapi data dan pilih kursi!");
+            return;
+        }
+
+        System.out.println("Nama: " + nama);
+        System.out.println("Telepon: " + telepon);
+        System.out.println("Kursi dipilih: " + selectedSeats);
+
+        // Simpan data booking di database atau file
     }
 }
