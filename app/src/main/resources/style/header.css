@@ -809,3 +809,9 @@
     -fx-text-fill: #005555;
 
 }
+
+.seat-booked {
+    -fx-background-color: #BDBDBD; /* Warna abu-abu */
+    -fx-text-fill: #757575;
+    -fx-opacity: 0.8; /* Sedikit transparan untuk menunjukkan status non-aktif */
+}

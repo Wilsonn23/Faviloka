@@ -698,12 +698,8 @@ public class CustomerController {
         int seatNumber = 1;
         for (int row = 0; row < 5; row++) {
             for (int col = 0; col < 4; col++) {
-                if (row == 0 && col == 3) {
-                    Label driver = new Label("Sopir");
-                    driver.getStyleClass().add("driver-seat");
-                    seatGrid.add(driver, col, row);
-                    continue;
-                }
+                // ... (logika untuk sopir dan spasi kosong) ...
+                if (row == 0 && col == 3) { /* ... */ continue; }
                 if ((row == 0 && (col == 1 || col == 2)) || (row == 1 && col == 0)
                         || (col == 1 && (row == 2 || row == 3))) {
                     continue;
@@ -714,7 +710,22 @@ public class CustomerController {
                 seatButton.getStyleClass().add("seat-button");
 
                 final int currentSeat = seatNumber;
-                seatButton.setOnAction(e -> toggleSeat(seatButton, currentSeat));
+
+                // --- MULAI PERUBAHAN ---
+                // Periksa apakah kursi sudah di-booking
+                if (selectedTravel != null && selectedTravel.getBookedSeats().contains(currentSeat)) {
+                    seatButton.getStyleClass().add("seat-booked"); // Tambah style untuk warna abu-abu
+                    seatButton.setDisable(true); // Nonaktifkan tombol
+                } else {
+                    // Jika tidak di-booking, tambahkan fungsi untuk memilih
+                    seatButton.setOnAction(e -> toggleSeat(seatButton, currentSeat));
+
+                    // Jika kursi ini sedang dalam proses seleksi oleh user saat ini
+                    if (selectedTravel != null && selectedTravel.getSelectedSeats().contains(currentSeat)) {
+                        seatButton.getStyleClass().add("seat-selected");
+                    }
+                }
+                // --- AKHIR PERUBAHAN ---
 
                 seatGrid.add(seatButton, col, row);
                 seatNumber++;
@@ -723,10 +734,15 @@ public class CustomerController {
     }
 
     private void toggleSeat(Button seatButton, int seatNumber) {
-        if (selectedTravel == null)
-            return;
+        if (selectedTravel == null) return;
 
-        selectedTravel.toggleSeat(seatNumber); // dari Travel.java
+        // Cek sekali lagi jika kursi sudah di-booking
+        if (selectedTravel.getBookedSeats().contains(seatNumber)) {
+            System.out.println("Kursi " + seatNumber + " sudah ditempati.");
+            return;
+        }
+        
+        selectedTravel.toggleSeat(seatNumber); //
 
         if (selectedTravel.getSelectedSeats().contains(seatNumber)) {
             seatButton.getStyleClass().add("seat-selected");
@@ -981,6 +997,20 @@ public class CustomerController {
             System.out.println("Peringatan: Harap pilih metode pembayaran terlebih dahulu!");
             return; 
         }
+        
+        // --- MULAI PERUBAHAN ---
+        // Pastikan ada travel yang dipilih dan ada kursi yang akan dibooking
+        if (selectedTravel != null && !selectedTravel.getSelectedSeats().isEmpty()) {
+            // Pindahkan kursi dari 'selected' ke 'booked'
+            selectedTravel.bookSelectedSeats(); //
+            System.out.println("Booking berhasil untuk kursi: " + selectedTravel.getBookedSeats());
+
+            // Kosongkan inputan setelah berhasil
+            inputNama.clear();
+            inputTelepon.clear();
+        }
+        // --- AKHIR PERUBAHAN ---
+
         System.out.println(
                 "Metode pembayaran '" + metodePembayaranComboBox.getValue() + "' dipilih. Menampilkan halaman sukses.");
         paymentPage.setVisible(false);
