@@ -438,12 +438,16 @@ public class CustomerController {
     }
 
     private void addFacility(String name, String iconFile, int index) {
-        VBox box = new VBox(5);
-        box.setAlignment(Pos.CENTER_LEFT);
+        HBox box = new HBox(10); // spacing antar icon dan label
+        box.setAlignment(Pos.CENTER);
+
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream("/images/" + iconFile)));
         icon.setFitWidth(40);
         icon.setFitHeight(40);
+
         Label label = new Label(name);
+        label.setStyle("-fx-font-size: 16px; -fx-text-fill: #005555; -fx-font-family: 'Raleway';");
+
 
         box.getChildren().addAll(icon, label);
 
@@ -452,74 +456,6 @@ public class CustomerController {
         ((GridPane) facilityBox).add(box, col, row);
     }
 
-    // private List<KamarHotel> getDummyKamarHotels() {
-    //     return List.of(
-    //         new KamarHotel(
-    //             "Arion Hotel Suites", 5.0, "Jakarta",
-    //             getClass().getResource("/images/logres.png").toExternalForm(),
-    //             List.of(
-    //                 getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
-    //                 getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
-    //                 getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
-    //                 getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
-    //             ),
-    //             List.of(
-    //                 new KamarHotel.Room("Suites Room", 2500000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
-    //                 new KamarHotel.Room("Standard Room", 1000000, getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm()),
-    //                 new KamarHotel.Room("Deluxe Room", 2000000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm())
-    //             )
-    //         ),
-    //         new KamarHotel(
-    //             "Hotel Santika", 4.5, "Yogyakarta",
-    //             getClass().getResource("/images/logres.png").toExternalForm(),
-    //             List.of(
-    //                 getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
-    //                 getClass().getResource("/images/hotel_images/arion2.png").toExternalForm()
-    //             ),
-    //             List.of(
-    //                 new KamarHotel.Room("Superior Room", 800000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
-    //                 new KamarHotel.Room("Executive Room", 1200000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm())
-    //             )
-    //         ),
-    //         new KamarHotel(
-    //             "Hotel Bumi Asri", 4.7, "Bandung",
-    //             getClass().getResource("/images/logres.png").toExternalForm(),
-    //             List.of(
-    //                 getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
-    //                 getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
-    //             ),
-    //             List.of(
-    //                 new KamarHotel.Room("Standard Room", 950000, getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm()),
-    //                 new KamarHotel.Room("Family Room", 1800000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm())
-    //             )
-    //         ),
-    //         new KamarHotel(
-    //             "Hotel Nirwana Indah", 4.6, "Surabaya",
-    //             getClass().getResource("/images/logres.png").toExternalForm(),
-    //             List.of(
-    //                 getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
-    //                 getClass().getResource("/images/hotel_images/arion3.png").toExternalForm()
-    //             ),
-    //             List.of(
-    //                 new KamarHotel.Room("Deluxe Twin", 1100000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()),
-    //                 new KamarHotel.Room("Junior Suite", 1900000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm())
-    //             )
-    //         ),
-    //         new KamarHotel(
-    //             "Hotel Grand Merdeka", 4.9, "Semarang",
-    //             getClass().getResource("/images/logres.png").toExternalForm(),
-    //             List.of(
-    //                 getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
-    //                 getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
-    //             ),
-    //             List.of(
-    //                 new KamarHotel.Room("Royal Suite", 3000000, getClass().getResource("/images/hotel_images/arionR1.png").toExternalForm()),
-    //                 new KamarHotel.Room("Deluxe Room", 1700000, getClass().getResource("/images/hotel_images/arionR2.png").toExternalForm()),
-    //                 new KamarHotel.Room("Standard Room", 950000, getClass().getResource("/images/hotel_images/arionR3.png").toExternalForm())
-    //             )
-    //         )
-    //     );
-    // }
 
     public void handleMainPage() {
         mainPage.setManaged(true);
