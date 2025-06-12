@@ -9,9 +9,14 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 - Main Menu
 ![Screenshot 2025-06-12 160215](https://github.com/user-attachments/assets/7a907490-6329-4574-b2d4-978f512768cd)
 - Login
-- Register 
-- Searching Hotel 
-- Searching Travel 
+![Screenshot 2025-06-12 161333](https://github.com/user-attachments/assets/d0fea1b0-d57b-40cb-bfeb-bcdbef3d2282)
+- Register
+![Screenshot 2025-06-12 160805](https://github.com/user-attachments/assets/ec4e4230-7c9a-4b7a-8cf7-e7a995d2fec1)
+![Screenshot 2025-06-12 160922](https://github.com/user-attachments/assets/9708eb72-0efe-4e32-9364-cd386cc35579
+- Searching Hotel
+![Screenshot 2025-06-12 194143](https://github.com/user-attachments/assets/59e9bd11-594e-4e25-bd7f-36741f19a501)
+- Searching Travel
+![Screenshot 2025-06-12 194029](https://github.com/user-attachments/assets/065868d4-8d6c-468b-9c4f-199284f3d46d)
 - Mengakses FAQ
 ![Screenshot 2025-06-12 162120](https://github.com/user-attachments/assets/828fd4b6-ed5e-4284-a5db-affc3106dd39)
 - Mengakses History (Hanya Front-End)
@@ -20,16 +25,17 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 ![Screenshot 2025-06-12 183634](https://github.com/user-attachments/assets/463d2a92-3e5a-4cb0-b099-bf8acae9469e)
 ![Screenshot 2025-06-12 183719](https://github.com/user-attachments/assets/99534df3-d28f-476a-89fb-8980a7f2e43e)
 ![Screenshot 2025-06-12 183812](https://github.com/user-attachments/assets/675cffb4-c37b-495b-83bd-89415f5a4b99)
-- Booking Tiket Travel 
+- Booking Tiket Travel
+![Screenshot 2025-06-12 162057](https://github.com/user-attachments/assets/9d50149a-ff58-4f09-9cc0-49c1807c717d)
 - Membatalkan Pesanan
 ![Screenshot 2025-06-12 172030](https://github.com/user-attachments/assets/5bbbf4cd-7b95-4eea-b181-424c6d4160bc)
 - Melakukan Pembayaran (Hanya Front-End)
 ![Screenshot 2025-06-12 183957](https://github.com/user-attachments/assets/81f67d8b-802a-4c25-b975-8e53d4d804a7)
 ![Screenshot 2025-06-12 161000](https://github.com/user-attachments/assets/3487972e-5c56-43ba-a9bc-446ec900b554)
-
 - Melakukan Filter Searching Kamar Hotel
 ![Screenshot 2025-06-12 184523](https://github.com/user-attachments/assets/ca93b8e0-0d06-4463-8a74-d0bcf1dd9af7)
-- Melakukan Filter Searching Tiket Travel 
+- Melakukan Filter Searching Tiket Travel
+![Screenshot 2025-06-12 162517](https://github.com/user-attachments/assets/7168c110-d89f-404d-8394-cb1b6e59b678)
 - Melakukan Refund (Tidak diimplementasikan) 
 - Melakukan Pengaturan Layanan Hotel (Tidak diimplementasikan) 
 - Melakukan Pengaturan Layanan Travel (Tidak diimplementasikan)
