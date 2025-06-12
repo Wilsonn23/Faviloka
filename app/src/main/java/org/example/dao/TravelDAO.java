@@ -37,7 +37,7 @@ private boolean isTravelSeeded() {
             return;
         }
         System.out.println("Memasukkan data awal travel...");
-        String sql = "INSERT INTO travel(nama_travel, rating, origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga, image_path) VALUES (?,?,?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO travel(nama_travel , origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga) VALUES (?,?,?,?,?,?,?)";
   
         try (Connection conn = DBFunctions.connect();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -76,7 +76,8 @@ private boolean isTravelSeeded() {
                     pstmt.setString(3, travel.getDestination());
                     pstmt.setDate(4, Date.valueOf(travel.getDate()));
                     pstmt.setTime(5, Time.valueOf(travel.getDepartTime()));
-                    pstmt.setInt(6, travel.getPrice());
+                    pstmt.setTime(6, Time.valueOf(travel.getArriveTime()));
+                    pstmt.setInt(7, travel.getPrice());
                     pstmt.executeUpdate();
                 }
             } catch(SQLException e){
@@ -85,7 +86,7 @@ private boolean isTravelSeeded() {
     }
 
     public List<Travel> getAllTravel(){
-        String sql = "SELECT id, nama_travel, origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga, sisa_kursi FROM travel";
+        String sql = "SELECT id, nama_travel, origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga FROM travel";
         List<Travel> daftarTravel = new ArrayList<>();
 
         try(Connection conn = DBFunctions.connect();
@@ -101,9 +102,8 @@ private boolean isTravelSeeded() {
                 LocalTime berangkat = rs.getTime("waktu_berangkat").toLocalTime();
                 LocalTime datang = rs.getTime("waktu_tiba").toLocalTime();
                 int harga = rs.getInt("harga");
-                int sisa = rs.getInt("sisa_kursi");
 
-                Travel travel = new Travel(nama, origin, destination, date, berangkat, datang, destination, sisa);
+                Travel travel = new Travel(id, origin, destination, date, berangkat, datang, nama, harga);
                 daftarTravel.add(travel);
             }
             }catch (SQLException e){

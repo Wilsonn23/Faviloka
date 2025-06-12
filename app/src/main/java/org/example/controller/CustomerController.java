@@ -11,6 +11,7 @@ import java.util.Random;
 
 
 import org.example.dao.KamarHotelDAO;
+import org.example.dao.TravelDAO;
 import org.example.model.KamarHotel;
 import org.example.model.Travel;
 
@@ -117,6 +118,7 @@ public class CustomerController {
     private List<String> imageUrls;
     private int currentImageIndex = 0;
     private KamarHotelDAO kamarHotelDb;
+    private TravelDAO travelDB = new TravelDAO();
 
     private KamarHotel selectedHotel;
     private KamarHotel.Room selectedRoom;
@@ -147,7 +149,8 @@ public class CustomerController {
         kamarHotelDb = new KamarHotelDAO();
         kamarHotelDb.seedData(); // Memastikan data hotel sudah ada
         loadHotelData(kamarHotelDb.getAllKamarHotels()); // Memuat data hotel ke tampilan
-        seedTravelData();
+        travelDB.seedTravelData();
+        loadTravelData(travelDB.getAllTravel());
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -563,7 +566,7 @@ public class CustomerController {
     }
 
     public void handleTravelPage() {
-        loadTravelData(allTravels);
+        loadTravelData(travelDB.getAllTravel());
         originField.clear();
         destField.clear();
 
@@ -894,35 +897,6 @@ public class CustomerController {
         cancelPopup.setVisible(true);
     }
 
-    private void seedTravelData() {
-        allTravels.add(new Travel("TR001", "Bandung", "Jakarta",
-                LocalDate.of(2025, 6, 20),
-                LocalTime.of(7, 30), LocalTime.of(10, 0),
-                "Lintas Shuttle", 120000));
-
-        allTravels.add(new Travel("TR002", "Bandung", "Depok",
-                LocalDate.of(2025, 6, 20),
-                LocalTime.of(9, 0), LocalTime.of(11, 30),
-                "DayTrans", 130000));
-
-        allTravels.add(new Travel("TR003", "Jakarta", "Bandung",
-                LocalDate.of(2025, 6, 21),
-                LocalTime.of(14, 0), LocalTime.of(17, 0),
-                "Jackal Holidays", 150000));
-
-        allTravels.add(new Travel("TR004", "Bandung", "Bogor",
-                LocalDate.of(2025, 6, 22),
-                LocalTime.of(10, 30), LocalTime.of(13, 30),
-                "XTrans", 110000));
-
-        allTravels.add(new Travel("TR005", "Zimbabwa", "Japan",
-                LocalDate.of(2200, 6, 18),
-                LocalTime.of(00, 00), LocalTime.of(23, 59),
-                "XTrans", 110000));
-
-        loadTravelData(allTravels);
-    }
-
     private void loadTravelData(List<Travel> data) {
         travelList.getChildren().clear();
 
@@ -1037,16 +1011,7 @@ public class CustomerController {
         String dest = destField.getText().toLowerCase().trim();
 
         // Lakukan streaming dan filter dari 'allTravels'
-        List<Travel> filtered = allTravels.stream()
-                .filter(t ->
-                // Jika kolom 'ori' kosong ATAU origin travel mengandung teks 'ori'
-                (ori.isBlank() || t.getOrigin().toLowerCase().contains(ori)) &&
-                // DAN
-                // Jika kolom 'dest' kosong ATAU destination travel mengandung teks 'dest'
-                        (dest.isBlank() || t.getDestination().toLowerCase().contains(dest)))
-                .toList(); // Kumpulkan hasil filter ke dalam list baru
-
-        // Muat ulang tampilan katalog hanya dengan data yang sudah difilter
+        List<Travel> filtered = travelDB.getAllTravelbyHarga(ori, dest);
         loadTravelData(filtered);
     }
 
@@ -1068,7 +1033,7 @@ public class CustomerController {
             // Pindahkan kursi dari 'selected' ke 'booked'
             selectedTravel.bookSelectedSeats(); //
             System.out.println("Booking berhasil untuk kursi: " + selectedTravel.getBookedSeats());
-            loadTravelData(allTravels);
+            loadTravelData(travelDB.getAllTravel());
             // Kosongkan inputan setelah berhasil
             inputNama.clear();
             inputTelepon.clear();
