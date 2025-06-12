@@ -196,7 +196,7 @@ public class CustomerController {
             cancelPopup.setVisible(false); // tutup pop-up
         });
         // Isi opsi untuk filter
-        kotaComboBox.getItems().addAll("Jakarta", "Bandung", "Yogyakarta");
+        kotaComboBox.getItems().addAll("Semua", "Jakarta", "Bandung", "Yogyakarta");
         ratingComboBox.getItems().addAll(1, 2, 3, 4, 5);
 
         String[] hargaOptions = { "0", "1.000.000", "2.000.000", "3.000.000", "4.000.000", "5.000.000", "6.000.000",
@@ -1071,7 +1071,11 @@ public class CustomerController {
     @FXML
     private void handleApplyFilter() {
         // Mengambil nilai dari ComboBox
-        this.filterKota = kotaComboBox.getValue();
+        if(kotaComboBox.getValue() == "Semua"){
+            this.filterKota = ""; // Jika "Semua" dipilih, set filterKota ke string kosong
+        } else {
+            this.filterKota = kotaComboBox.getValue();
+        }
         this.filterRating = ratingComboBox.getValue();
 
         // Mengubah format harga dan menyimpannya ke variabel global
