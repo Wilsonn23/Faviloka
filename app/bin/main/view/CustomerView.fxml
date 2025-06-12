@@ -149,31 +149,89 @@
             </content>
         </ScrollPane>
     </VBox>
-    <VBox fx:id="hotelDetailPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;">
-        <HBox spacing="10" alignment="CENTER_LEFT">
-            <padding>
-                <Insets top="40" right="40" bottom="0" left="40"/>
-            </padding>
-            
-            <Button styleClass="back-button" onAction="#handleHotelPage">
-                <graphic>
-                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
-                        <image>
-                            <Image url="@/images/back_icon.png" />
-                        </image>
-                    </ImageView>
-                </graphic>
-            </Button>
-
-            <Label text="Detail Hotel" styleClass="hoteltravel-title"/>
-        </HBox>
-
-        <!-- Konten detail hotel -->
-        <Label fx:id="hotelNameLabel" text="Nama Hotel" style="-fx-font-size: 20px;"/>
-        <!-- Tombol booking -->
-        <Button text="Pesan Sekarang" styleClass="booking-button"/>
-    </VBox>
   
+    <ScrollPane fx:id="hotelDetailScroll" visible="false" managed="false" fitToWidth="true" fitToHeight="true" pannable="true">
+        <VBox fx:id="hotelDetailPage" visible="false" managed="false" spacing="24" alignment="TOP_CENTER" style="-fx-background-color: #F7FFFE;" xmlns:fx="http://javafx.com/fxml">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="40" right="40" bottom="0" left="40"/>
+                </padding>
+                
+                <Button styleClass="back-button" onAction="#handleHotelPage">
+                    <graphic>
+                        <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                            <image>
+                                <Image url="@/images/back_icon.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <HBox spacing="30" alignment="TOP_CENTER" style="-fx-padding: 20;">
+                <!-- Gambar hotel dan tombol navigasi -->
+                <VBox spacing="12" alignment="CENTER">
+                    <HBox spacing="8" alignment="CENTER">
+                        <Button fx:id="prevImageBtn" onAction="#handlePrevImage" styleClass="back-button">
+                            <graphic>
+                                <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                    <image>
+                                        <Image url="@/images/back_icon.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+
+                        <ImageView fx:id="mainImageView" fitWidth="400" fitHeight="250" preserveRatio="true"/>
+
+                        <Button fx:id="nextImageBtn" onAction="#handleNextImage" styleClass="back-button">
+                            <graphic>
+                                <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                    <image>
+                                        <Image url="@/images/next_icon.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <!-- Thumbnail gambar -->
+                    <HBox fx:id="thumbnailContainer" spacing="8" alignment="CENTER"/>
+                </VBox>
+                <!-- Wrapper VBox: untuk memisahkan isi card dan tombol -->
+                <VBox spacing="8" alignment="TOP_CENTER">
+
+                    <!-- ⬇️ Card Hotel -->
+                    <VBox spacing="12" alignment="TOP_CENTER" styleClass="booking-card">
+                        <Label fx:id="hotelNameLabel" styleClass="hotel-name-label"/>
+                        <Rectangle width="200" height="3" styleClass="booking-divider" />
+                        <HBox spacing="10">
+                            <Label fx:id="hotelLocationLabel" styleClass="hotel-location-label"/>
+                            <Label fx:id="hotelRatingLabel" styleClass="hotel-rating-label"/>
+                        </HBox>
+                        <Label text="Fasilitas yang tersedia:" styleClass="section-title-label"/>
+                        <VBox spacing="8" styleClass="booking-card">
+                            <GridPane fx:id="facilityBox" hgap="20" vgap="15" alignment="CENTER_LEFT"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- ⬇️ Harga & Tombol di luar card -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label fx:id="startingPriceLabel" styleClass="starting-price-label"/>
+                        <Button text="Cari Kamar!" styleClass="search-button"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- ✅ Daftar Kamar -->
+            <VBox spacing="12" alignment="TOP_CENTER" style="-fx-padding: 10;">
+                <Label text="Pilih Kamar Hotel!" styleClass="section-title-label"/>
+                <FlowPane fx:id="kamarContainer" prefWrapLength="640" hgap="12" vgap="12">
+                    <!-- Kartu kamar diisi lewat controller -->
+                </FlowPane>
+             </VBox>
+        </VBox>
+    </ScrollPane>
     <!-- Travel Page -->
     <VBox fx:id="travelPage" visible="false" managed="false" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" spacing="12" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">
         <HBox spacing="10" alignment="CENTER_LEFT">
@@ -283,6 +341,7 @@
             <padding>
                 <Insets top="40" right="40" bottom="0" left="40"/>
             </padding>
+
             <Button styleClass="back-button" onAction="#handleMainPage">
                 <graphic>
                     <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
@@ -292,6 +351,7 @@
                     </ImageView>
                 </graphic>
             </Button>
+          
             <Label text="History Transaksi" styleClass="hoteltravel-title" />
         </HBox>
 
@@ -610,7 +670,6 @@
             </VBox>
         </ScrollPane>
     </VBox>
-  
   
     <!-- Seat Selection Page -->
     <VBox fx:id="seatSelectionPage" visible="false" managed="false" alignment="TOP_CENTER" spacing="16" style="-fx-background-color: #F7FFFE;" maxWidth="Infinity" maxHeight="Infinity">

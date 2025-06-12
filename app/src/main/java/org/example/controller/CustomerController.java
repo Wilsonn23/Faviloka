@@ -1,42 +1,80 @@
 package org.example.controller;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Locale;
+import java.util.Random;
+
 
 import org.example.dao.KamarHotelDAO;
-// import org.example.dao.KamarHotelDAO;
 import org.example.model.KamarHotel;
+import org.example.model.Travel;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class CustomerController {
-  
     @FXML
-    private HBox menuBox, cardBox, thumbnailContainer, answerBox1;
-    
+    private TextField originField, destField;
     @FXML
-    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
-            historyPage, paymentPage, paymentSuccessPage;
+    private VBox travelList;
+    @FXML
+    private Label travelInfoLabel;
+
+    @FXML 
+    private Label orderPriceLabel; // <-- Tambahkan orderPriceLabel
 
     @FXML
-    private StackPane rootStackPane, cancelPopup;
+    private Label labelPricePerSeat;
+
+    @FXML
+    private Label labelTravelName;
+    @FXML
+    private Label labelOrigin;
+    @FXML
+    private Label labelDepartTime;
+    @FXML
+    private Label labelDestination;
+    @FXML
+    private Label labelArriveTime;
+    @FXML
+    private Label labelPrice;
+    @FXML
+    private Label labelRouteTitle;
+    @FXML
+    private Label labelDatetimeTitle;
+
+    @FXML
+    private HBox menuBox, cardBox, thumbnailContainer, answerBox1;
+
+    @FXML
+    private VBox rootVBox, mainPage, hotelPage, travelPage, hotelDetailPage, customerServicePage, seatSelectionPage,
+            historyPage, paymentPage, paymentHotelPage, paymentSuccessPage;
+
+    @FXML
+    private StackPane rootStackPane, cancelPopup, hotelBookingDate, filterPopup;
 
     @FXML
     private ImageView hotelImg, travelImg, hotelImageView, mainImageView;
@@ -45,33 +83,46 @@ public class CustomerController {
     private Rectangle hotelLine, travelLine;
 
     @FXML
-    private Button hotelButton, travelButton, prevImageBtn, nextImageBtn, cekStatusBtn, btnCancelYes, btnCancelNo;
+    private Button hotelButton, travelButton, prevImageBtn, nextImageBtn, cekStatusBtn, cekStatusHotelBtn, btnCancelYes, btnCancelNo, btnBookYes, btnBookNo;
 
     @FXML
     private TextField hotelSearch, inputNama, inputTelepon;
 
-    @FXML 
+    @FXML
     private GridPane hotelList, facilityBox, seatGrid;
 
     @FXML 
     private Label hotelNameLabel, hotelLocationLabel, hotelRatingLabel, startingPriceLabel, orderSummaryLabel, orderDetailLabel, orderDateLabel, orderHourLabel, orderSeatLabel, orderNameLabel,
-            orderPhoneLabel;
-    
+            orderPhoneLabel, hotelSummaryLabel, hotelPriceLabel, hotelBillingNameLabel, hotelAddressLabel, hotelRoomtypeLabel, hotelRoomnumberLabel;
     @FXML 
     private FlowPane roomListContainer, kamarContainer;
 
     @FXML
     private ScrollPane hotelDetailScroll;
 
+    @FXML
+    private DatePicker checkInDatePicker, checkOutDatePicker;
+  
+    @FXML
+    private ComboBox<String> kotaComboBox, minHargaComboBox, maxHargaComboBox;
+    @FXML
+    private ComboBox<Integer> ratingComboBox;
+    @FXML
+    private Button showFilterBtn, simpanFilterBtn;
+
     private List<String> imageUrls;
     private int currentImageIndex = 0;
-
     private KamarHotelDAO kamarHotelDb;
 
-    private Set<Integer> selectedSeats = new HashSet<>();
+
+    // private Set<Integer> selectedSeats = new HashSet<>();
+
+    private List<Travel> allTravels = new ArrayList<>();
+
+    private Travel selectedTravel; // <--- ini untuk menyimpan travel yang sedang dipilih
 
     @FXML
-    private ComboBox<String> metodePembayaranComboBox;
+    private ComboBox<String> metodePembayaranComboBox, metodePembayaranHotelComboBox;
 
     @FXML
     private void toggleAnswer1() {
@@ -84,7 +135,7 @@ public class CustomerController {
         kamarHotelDb = new KamarHotelDAO();
         kamarHotelDb.seedData(); // Memastikan data hotel sudah ada
         loadHotelData(kamarHotelDb.getAllKamarHotels()); // Memuat data hotel ke tampilan
-        
+        seedTravelData();
         rootVBox.widthProperty().addListener((obs, oldWidth, newWidth) -> {
             double width = newWidth.doubleValue();
 
@@ -129,6 +180,16 @@ public class CustomerController {
         btnCancelNo.setOnAction(e -> {
             cancelPopup.setVisible(false); // tutup pop-up
         });
+        // Isi opsi untuk filter
+        kotaComboBox.getItems().addAll("Jakarta", "Bandung", "Yogyakarta");
+        ratingComboBox.getItems().addAll(1, 2, 3, 4, 5);
+
+        String[] hargaOptions = { "0", "1.000.000", "2.000.000", "3.000.000", "4.000.000", "5.000.000", "6.000.000",
+                "7.000.000",
+                "8.000.000", "9.000.000", "10.000.000" };
+        minHargaComboBox.getItems().addAll(hargaOptions);
+        maxHargaComboBox.getItems().addAll(hargaOptions);
+
 
         System.out.println("Mencoba memuat gambar tes...");
         try {
@@ -234,8 +295,9 @@ public class CustomerController {
         hotelList.setVgap(30);
         hotelList.setPadding(new Insets(20));
     }
-    
+
     private void loadHotelDescription(KamarHotel hotel) {
+        this.selectedHotel = hotel;
         hotelNameLabel.setText(hotel.getName());
         hotelLocationLabel.setText(hotel.getLocation());
         hotelRatingLabel.setText(String.format("%.1f / 5", hotel.getRating()));
@@ -271,7 +333,8 @@ public class CustomerController {
 
         for (KamarHotel.Room room : hotel.getRooms()) {
             VBox card = new VBox(5);
-            card.setStyle("-fx-background-color: white; -fx-padding: 10; -fx-border-radius: 12; -fx-background-radius: 12; -fx-border-color: teal;");
+            card.setStyle(
+                    "-fx-background-color: white; -fx-padding: 10; -fx-border-radius: 12; -fx-background-radius: 12; -fx-border-color: teal;");
             card.setAlignment(Pos.CENTER);
 
             System.out.println("Mencoba memuat gambar untuk kamar '" + room.getName() + "' dari URL: " + room.getImageUrl());
@@ -286,6 +349,7 @@ public class CustomerController {
 
             Button bookBtn = new Button("Book");
             bookBtn.getStyleClass().add("search-button");
+            bookBtn.setOnAction(e -> {handleHotelDate(); this.selectedRoom = room;}); 
 
             card.getChildren().addAll(img, roomName, price, bookBtn);
             kamarContainer.getChildren().add(card);
@@ -312,7 +376,8 @@ public class CustomerController {
 
     @FXML
     private void handleNextImage() {
-        if (imageUrls == null || imageUrls.isEmpty()) return;
+        if (imageUrls == null || imageUrls.isEmpty())
+            return;
 
         currentImageIndex++;
         if (currentImageIndex >= imageUrls.size()) {
@@ -367,7 +432,6 @@ public class CustomerController {
         int col = index % 2;
         ((GridPane) facilityBox).add(box, col, row);
     }
-
 
     // private List<KamarHotel> getDummyKamarHotels() {
     //     return List.of(
@@ -447,16 +511,19 @@ public class CustomerController {
         travelPage.setVisible(false);
         hotelDetailPage.setVisible(false);
         hotelDetailPage.setManaged(false);
-        hotelDetailScroll.setVisible(false); 
-        hotelDetailScroll.setManaged(false); 
+        hotelDetailScroll.setVisible(false);
+        hotelDetailScroll.setManaged(false);
         historyPage.setManaged(false);
         historyPage.setVisible(false);
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
         seatSelectionPage.setManaged(false);
         seatSelectionPage.setVisible(false);
+
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
     }
@@ -474,12 +541,17 @@ public class CustomerController {
     }
 
     public void handleTravelPage() {
+        loadTravelData(allTravels);
+        originField.clear();
+        destField.clear();
+
         mainPage.setManaged(false);
         mainPage.setVisible(false);
         travelPage.setManaged(true);
         travelPage.setVisible(true);
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
     }
-
 
     public void handleHistoryPage() {
         hotelPage.setManaged(false);
@@ -495,12 +567,17 @@ public class CustomerController {
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
 
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
+
         historyPage.setManaged(true);
         historyPage.setVisible(true);
         seatSelectionPage.setManaged(false);
         seatSelectionPage.setVisible(false);
         paymentPage.setManaged(false);
         paymentPage.setVisible(false);
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
     }
@@ -520,33 +597,53 @@ public class CustomerController {
         hotelPage.setVisible(false); hotelPage.setManaged(false);
         hotelDetailPage.setVisible(true); hotelDetailPage.setManaged(true);
         hotelDetailScroll.setVisible(true); hotelDetailScroll.setManaged(true); 
+        btnBookYes.setOnAction(e -> {
+            LocalDate checkin = checkInDatePicker.getValue();
+            LocalDate checkout = checkOutDatePicker.getValue();
+
+            if (checkin == null || checkout == null) {
+                System.out.println("Tanggal check-in dan check-out harus diisi.");
+                return;
+            }
+
+            if (!checkout.isAfter(checkin)) {
+                System.out.println("Tanggal check-out harus lebih besar dari tanggal check-in.");
+                return;
+            }
+
+            hotelBookingDate.setVisible(false);
+
+            long totalDays = ChronoUnit.DAYS.between(checkin, checkout);
+            if (totalDays == 0) totalDays = 1;
+
+            if (selectedRoom == null || selectedHotel == null) {
+                System.out.println("Hotel atau kamar belum dipilih.");
+                return;
+            }
+
+            int totalPrice = (int) (selectedRoom.getPrice() * totalDays);
+
+            hotelSummaryLabel.setText("Order Billing Hotel");
+            hotelPriceLabel.setText("Total Price: Rp. " + String.format("%,d", totalPrice));
+            hotelBillingNameLabel.setText("Nama Hotel: " + selectedHotel.getName());
+            hotelAddressLabel.setText("Alamat Hotel: " + selectedHotel.getLocation());
+            hotelRoomtypeLabel.setText("Tipe Kamar: "+ selectedRoom.getName());
+            hotelRoomnumberLabel.setText("No. Kamar: " + (new Random().nextInt(100) + 1));
+
+            checkInDatePicker.setValue(null);
+            checkOutDatePicker.setValue(null);
+
+            handleHotelBooking(); 
+        });
+
+        btnBookNo.setOnAction(e -> {
+            hotelBookingDate.setVisible(false); 
+            checkInDatePicker.setValue(null);
+            checkOutDatePicker.setValue(null);
+        });
     }
 
     public void handleCustomerServicePage() {
-            mainPage.setManaged(false);
-            mainPage.setVisible(false);
-
-            hotelPage.setManaged(false);
-            hotelPage.setVisible(false);
-
-            travelPage.setManaged(false);
-        travelPage.setVisible(false);
-      
-        historyPage.setManaged(false);
-        historyPage.setVisible(false);
-
-        customerServicePage.setManaged(true);
-        customerServicePage.setVisible(true);
-
-        seatSelectionPage.setManaged(false);
-        seatSelectionPage.setVisible(false);
-        paymentPage.setManaged(false);
-        paymentPage.setVisible(false);
-        paymentSuccessPage.setManaged(false);
-        paymentSuccessPage.setVisible(false);
-    }
-
-    public void handleSeatSelectionPage() {
         mainPage.setManaged(false);
         mainPage.setVisible(false);
 
@@ -556,10 +653,58 @@ public class CustomerController {
         travelPage.setManaged(false);
         travelPage.setVisible(false);
 
+        historyPage.setManaged(false);
+        historyPage.setVisible(false);
+
+        customerServicePage.setManaged(true);
+        customerServicePage.setVisible(true);
+
+        seatSelectionPage.setManaged(false);
+        seatSelectionPage.setVisible(false);
+
+        paymentPage.setManaged(false);
+        paymentPage.setVisible(false);
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
+        paymentSuccessPage.setManaged(false);
+        paymentSuccessPage.setVisible(false);
+    }
+
+    public void handleSeatSelectionPage() {
+        if (selectedTravel != null) {
+            selectedTravel.getSelectedSeats().clear();
+        }
+
+        mainPage.setManaged(false);
+        mainPage.setVisible(false);
+        hotelPage.setManaged(false);
+        hotelPage.setVisible(false);
+        travelPage.setManaged(false);
+        travelPage.setVisible(false);
         customerServicePage.setManaged(false);
         customerServicePage.setVisible(false);
         seatSelectionPage.setVisible(true);
         seatSelectionPage.setManaged(true);
+
+        // Update informasi berdasarkan travel yang dipilih
+        if (selectedTravel != null) {
+            labelTravelName.setText(selectedTravel.getProvider());
+            labelOrigin.setText("⬆ " + selectedTravel.getOrigin());
+            labelDepartTime.setText(selectedTravel.getDepartTime().toString());
+            labelDestination.setText("⬇ " + selectedTravel.getDestination());
+            labelArriveTime.setText(selectedTravel.getArriveTime().toString());
+            int hargaSatuan = selectedTravel.getPrice();
+
+            // Total harga = harga per kursi x jumlah kursi yang dipilih (0 di awal)
+            labelPrice.setText(String.format("Total Harga: Rp. %,d", selectedTravel.getPrice()));
+            labelPricePerSeat.setText(String.format("Harga per Kursi: Rp %,d", hargaSatuan));
+            updateTotalPrice();
+            // Judul bagian atas
+            labelRouteTitle.setText(selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
+            labelDatetimeTitle.setText(
+                    selectedTravel.getDate()
+                            .format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id"))));
+        }
         paymentSuccessPage.setManaged(false);
         paymentSuccessPage.setVisible(false);
         loadSeats();
@@ -571,12 +716,8 @@ public class CustomerController {
         int seatNumber = 1;
         for (int row = 0; row < 5; row++) {
             for (int col = 0; col < 4; col++) {
-                if (row == 0 && col == 3) {
-                    Label driver = new Label("Sopir");
-                    driver.getStyleClass().add("driver-seat");
-                    seatGrid.add(driver, col, row);
-                    continue;
-                }
+                // ... (logika untuk sopir dan spasi kosong) ...
+                if (row == 0 && col == 3) { /* ... */ continue; }
                 if ((row == 0 && (col == 1 || col == 2)) || (row == 1 && col == 0)
                         || (col == 1 && (row == 2 || row == 3))) {
                     continue;
@@ -587,7 +728,22 @@ public class CustomerController {
                 seatButton.getStyleClass().add("seat-button");
 
                 final int currentSeat = seatNumber;
-                seatButton.setOnAction(e -> toggleSeat(seatButton, currentSeat));
+
+                // --- MULAI PERUBAHAN ---
+                // Periksa apakah kursi sudah di-booking
+                if (selectedTravel != null && selectedTravel.getBookedSeats().contains(currentSeat)) {
+                    seatButton.getStyleClass().add("seat-booked"); // Tambah style untuk warna abu-abu
+                    seatButton.setDisable(true); // Nonaktifkan tombol
+                } else {
+                    // Jika tidak di-booking, tambahkan fungsi untuk memilih
+                    seatButton.setOnAction(e -> toggleSeat(seatButton, currentSeat));
+
+                    // Jika kursi ini sedang dalam proses seleksi oleh user saat ini
+                    if (selectedTravel != null && selectedTravel.getSelectedSeats().contains(currentSeat)) {
+                        seatButton.getStyleClass().add("seat-selected");
+                    }
+                }
+                // --- AKHIR PERUBAHAN ---
 
                 seatGrid.add(seatButton, col, row);
                 seatNumber++;
@@ -596,21 +752,36 @@ public class CustomerController {
     }
 
     private void toggleSeat(Button seatButton, int seatNumber) {
-        if (selectedSeats.contains(seatNumber)) {
-            selectedSeats.remove(seatNumber);
-            seatButton.getStyleClass().remove("seat-selected");
-        } else {
-            selectedSeats.add(seatNumber);
-            seatButton.getStyleClass().add("seat-selected");
+        if (selectedTravel == null) return;
+
+        // Cek sekali lagi jika kursi sudah di-booking
+        if (selectedTravel.getBookedSeats().contains(seatNumber)) {
+            System.out.println("Kursi " + seatNumber + " sudah ditempati.");
+            return;
         }
+        
+        selectedTravel.toggleSeat(seatNumber); //
+
+        if (selectedTravel.getSelectedSeats().contains(seatNumber)) {
+            seatButton.getStyleClass().add("seat-selected");
+        } else {
+            seatButton.getStyleClass().remove("seat-selected");
+        }
+        updateTotalPrice();
     }
+
+// CustomerController.java
 
     @FXML
     private void handleSubmitBooking() {
         String nama = inputNama.getText();
         String telepon = inputTelepon.getText();
-
-        if (nama.isEmpty() || telepon.isEmpty() || selectedSeats.isEmpty()) {
+        // Pastikan selectedTravel tidak null
+        if (selectedTravel == null) {
+            System.out.println("Error: Tidak ada travel yang dipilih.");
+            return;
+        }
+        if (nama.isEmpty() || telepon.isEmpty() || selectedTravel.getSelectedSeats().isEmpty()) {
             System.out.println("Lengkapi data dan pilih kursi!");
             return;
         }
@@ -618,7 +789,7 @@ public class CustomerController {
         // Print ke konsol (opsional)
         System.out.println("Nama: " + nama);
         System.out.println("Telepon: " + telepon);
-        System.out.println("Kursi dipilih: " + selectedSeats);
+        System.out.println("Kursi dipilih: " + selectedTravel.getSelectedSeats());
 
         // Sembunyikan halaman seat selection, tampilkan halaman pembayaran
         seatSelectionPage.setVisible(false);
@@ -626,24 +797,59 @@ public class CustomerController {
         paymentPage.setVisible(true);
         paymentPage.setManaged(true);
 
-        // Isi data ke halaman pembayaran
-        orderSummaryLabel.setText("Order Billing Travel");
-        orderDetailLabel.setText("Rute: Cibubur → Dipati Ukur");
-        orderDateLabel.setText("Tanggal keberangkatan: 23 Mei 2025");
-        orderHourLabel.setText("Jam Keberangkatan: 07.30");
-        orderSeatLabel.setText("Kursi Dipilih: " + selectedSeats.toString());
-        orderNameLabel.setText("Nama: " + nama);
-        orderPhoneLabel.setText("Telepon: " + telepon);
+        // --- MULAI PERUBAHAN DI SINI ---
+        
+        // Siapkan formatter untuk tanggal agar lebih mudah dibaca (misal: "Jumat, 20 Juni 2025")
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id"));
+
+        // Hitung total harga
+        int jumlahKursi = selectedTravel.getSelectedSeats().size();
+        int hargaSatuan = selectedTravel.getPrice();
+        int totalHarga = jumlahKursi * hargaSatuan;
+
+        // Isi data ke halaman pembayaran secara dinamis dari objek 'selectedTravel'
+        orderSummaryLabel.setText("Rincian Pemesanan Travel");
+        orderDetailLabel.setText("Rute: " + selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
+        orderDateLabel.setText("Tanggal: " + selectedTravel.getDate().format(dateFormatter));
+        orderHourLabel.setText("Jam Berangkat: " + selectedTravel.getDepartTime().toString());
+        orderSeatLabel.setText("Kursi Dipilih: " + selectedTravel.getSelectedSeats().toString().replaceAll("[\\[\\]]", ""));
+        orderNameLabel.setText("Nama Pemesan: " + nama);
+        orderPhoneLabel.setText("No. Telepon: " + telepon);
+        orderPriceLabel.setText("Total Harga: " + String.format("Rp%,d", totalHarga));
+
+        // Opsional: Tambahkan label total harga di VBox ringkasan Anda untuk menampilkan ini
+        // Misalnya, jika Anda menambahkan <Label fx:id="orderPriceLabel"/> di FXML Anda:
+        // orderPriceLabel.setText("Total Harga: " + String.format("Rp%,d", totalHarga));
+
+        // --- AKHIR PERUBAHAN ---
 
         // Inisialisasi metode pembayaran (jika belum)
         if (metodePembayaranComboBox.getItems().isEmpty()) {
             metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
         }
-        inputNama.clear();
-        inputTelepon.clear();
-        selectedSeats.clear();
-        // Simpan ke database atau file bisa ditambahkan di sini
 
+        // Sebaiknya jangan clear data sampai pembayaran berhasil atau dibatalkan
+        // inputNama.clear();
+        // inputTelepon.clear();
+        // selectedTravel.getSelectedSeats().clear();
+    }
+
+    @FXML
+    private void handleHotelBooking() {
+
+        // Sembunyikan halaman seat selection, tampilkan halaman pembayaran
+        hotelDetailPage.setVisible(false);
+        hotelDetailPage.setManaged(false);
+        hotelDetailScroll.setVisible(false);
+        hotelDetailScroll.setManaged(false);
+        paymentHotelPage.setVisible(true);
+        paymentHotelPage.setManaged(true);
+
+        // Inisialisasi metode pembayaran (jika belum)
+        if (metodePembayaranHotelComboBox.getItems().isEmpty()) {
+            metodePembayaranHotelComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
+        }
+        // Simpan ke database atau file bisa ditambahkan di sini
     }
 
     @FXML
@@ -651,35 +857,258 @@ public class CustomerController {
         cancelPopup.setVisible(true);
     }
 
+    private void seedTravelData() {
+        allTravels.add(new Travel("TR001", "Bandung", "Jakarta",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(7, 30), LocalTime.of(10, 0),
+                "Lintas Shuttle", 120000));
+
+        allTravels.add(new Travel("TR002", "Bandung", "Depok",
+                LocalDate.of(2025, 6, 20),
+                LocalTime.of(9, 0), LocalTime.of(11, 30),
+                "DayTrans", 130000));
+
+        allTravels.add(new Travel("TR003", "Jakarta", "Bandung",
+                LocalDate.of(2025, 6, 21),
+                LocalTime.of(14, 0), LocalTime.of(17, 0),
+                "Jackal Holidays", 150000));
+
+        allTravels.add(new Travel("TR004", "Bandung", "Bogor",
+                LocalDate.of(2025, 6, 22),
+                LocalTime.of(10, 30), LocalTime.of(13, 30),
+                "XTrans", 110000));
+
+        allTravels.add(new Travel("TR005", "Zimbabwa", "Japan",
+                LocalDate.of(2200, 6, 18),
+                LocalTime.of(00, 00), LocalTime.of(23, 59),
+                "XTrans", 110000));
+
+        loadTravelData(allTravels);
+    }
+
+    private void loadTravelData(List<Travel> data) {
+        travelList.getChildren().clear();
+
+        for (Travel t : data) {
+            HBox card = buildTravelCard(t);
+            travelList.getChildren().add(card);
+        }
+    }   
+
+    private HBox buildTravelCard(Travel t) {
+        /* === ROOT KARTU === */
+        HBox card = new HBox(25);
+        card.getStyleClass().add("travel-card");
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.setPadding(new Insets(16));
+        card.setMaxWidth(880);
+
+        /* --- KIRI: Rute, Waktu, dan Tanggal --- */
+        VBox leftSection = new VBox(5);
+        leftSection.setAlignment(Pos.CENTER_LEFT);
+
+        HBox routeLine = new HBox(10);
+        routeLine.setAlignment(Pos.CENTER_LEFT);
+        Label dotStart = new Label();
+        dotStart.getStyleClass().add("route-dot-start");
+        Label originLabel = createLabel(t.getOrigin(), "route-label");
+        Region dottedLine = new Region();
+        dottedLine.getStyleClass().add("route-dotted-line");
+        HBox.setHgrow(dottedLine, Priority.ALWAYS);
+        Label dotEnd = new Label();
+        dotEnd.getStyleClass().add("route-dot-end");
+        Label destinationLabel = createLabel(t.getDestination(), "route-label");
+        routeLine.getChildren().addAll(dotStart, originLabel, dottedLine, dotEnd, destinationLabel);
+
+        HBox dateRow = new HBox();
+        dateRow.setAlignment(Pos.CENTER);
+        Label dateLabel = createLabel(
+                t.getDate().format(DateTimeFormatter.ofPattern("dd MMMM uuuu", new Locale("id"))),
+                "date-label-prominent" // Menggunakan style baru dari CSS
+        );
+        dateRow.getChildren().add(dateLabel);
+
+        HBox timeLine = new HBox(10);
+        timeLine.setAlignment(Pos.CENTER_LEFT);
+        Label departTimeLabel = createLabel(t.getDepartTime().toString(), "datetime-label");
+        Region timeSpacer = new Region();
+        HBox.setHgrow(timeSpacer, Priority.ALWAYS);
+        Label arriveTimeLabel = createLabel(t.getArriveTime().toString(), "datetime-label");
+        timeLine.getChildren().addAll(departTimeLabel, timeSpacer, arriveTimeLabel);
+
+        leftSection.getChildren().addAll(routeLine, dateRow, timeLine);
+        leftSection.setPrefWidth(350);
+
+        /* --- PEMISAH VERTIKAL --- */
+        Region divider = new Region();
+        divider.getStyleClass().add("dotted2-divider");
+
+        /* --- KANAN: Info Travel, Harga, dan Tombol Booking --- */
+        HBox rightSection = new HBox(20);
+        rightSection.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(rightSection, Priority.ALWAYS);
+
+        VBox priceBox = new VBox(4);
+        priceBox.getStyleClass().add("price-box");
+        priceBox.getChildren().addAll(
+                createLabel("Travel: " + t.getProvider(), "route-label"),
+                createLabel("Harga: Rp " + String.format("%,d", t.getPrice()), "price-value")
+        );
+
+        Region flexSpacer = new Region();
+        HBox.setHgrow(flexSpacer, Priority.ALWAYS);
+
+        // --- KUNCI PERBAIKAN ALIGNMENT ADA DI SINI ---
+        VBox bookingBox = new VBox(4);
+        bookingBox.setAlignment(Pos.CENTER_RIGHT); 
+
+        // Tentukan lebar yang sama untuk tombol dan label
+        final double bookingWidth = 110.0;
+
+        Label seatInfo = createLabel(t.getRemainingSeat() + " kursi", "seat-left");
+        seatInfo.setAlignment(Pos.CENTER_RIGHT); // Ratakan teks di dalam label ke kanan
+        seatInfo.setPrefWidth(bookingWidth); // Atur lebar tetap untuk label
+
+        Button bookBtn = new Button("Book");
+        bookBtn.getStyleClass().add("booking2-button");
+        bookBtn.setPrefWidth(bookingWidth); // Atur lebar tetap untuk tombol
+        bookBtn.setOnAction(e -> {
+            selectedTravel = t;
+            handleSeatSelectionPage();
+        });
+
+        bookingBox.getChildren().addAll(seatInfo, bookBtn);
+        // --- AKHIR DARI PERBAIKAN ---
+
+        rightSection.getChildren().addAll(priceBox, flexSpacer, bookingBox);
+
+        /* --- GABUNGKAN SEMUA --- */
+        card.getChildren().addAll(leftSection, divider, rightSection);
+        return card;
+    }
+
+    /* helper */
+    private Label createLabel(String txt, String style) {
+        Label l = new Label(txt);
+        l.getStyleClass().add(style);
+        return l;
+    }
+
+    @FXML
+    private void handleSearchTravel() {
+        // Mengambil input dari TextField, ubah ke huruf kecil, dan hapus spasi
+        String ori = originField.getText().toLowerCase().trim();
+        String dest = destField.getText().toLowerCase().trim();
+
+        // Lakukan streaming dan filter dari 'allTravels'
+        List<Travel> filtered = allTravels.stream()
+                .filter(t -> 
+                    // Jika kolom 'ori' kosong ATAU origin travel mengandung teks 'ori'
+                    (ori.isBlank() || t.getOrigin().toLowerCase().contains(ori)) &&
+                    // DAN
+                    // Jika kolom 'dest' kosong ATAU destination travel mengandung teks 'dest'
+                    (dest.isBlank() || t.getDestination().toLowerCase().contains(dest))
+                )
+                .toList(); // Kumpulkan hasil filter ke dalam list baru
+        
+        // Muat ulang tampilan katalog hanya dengan data yang sudah difilter
+        loadTravelData(filtered);
+    }
+
+    @FXML
+    private void handleHotelDate() {
+        hotelBookingDate.setVisible(true);
+    }
+
     @FXML
     private void handleCekStatusPembayaran() {
-        // 1. Validasi: Pastikan pengguna sudah memilih metode pembayaran
         if (metodePembayaranComboBox.getValue() == null || metodePembayaranComboBox.getValue().isEmpty()) {
-            // Tampilkan peringatan jika belum memilih
-            // Untuk sekarang kita print ke konsol, nanti bisa diganti alert
             System.out.println("Peringatan: Harap pilih metode pembayaran terlebih dahulu!");
-
-            // Opsional: Tampilkan Alert
-            // Alert alert = new Alert(Alert.AlertType.WARNING);
-            // alert.setTitle("Peringatan");
-            // alert.setHeaderText(null);
-            // alert.setContentText("Harap pilih metode pembayaran terlebih dahulu!");
-            // alert.showAndWait();
-
-            return; // Hentikan eksekusi jika validasi gagal
+            return; 
         }
+        
+        // --- MULAI PERUBAHAN ---
+        // Pastikan ada travel yang dipilih dan ada kursi yang akan dibooking
+        if (selectedTravel != null && !selectedTravel.getSelectedSeats().isEmpty()) {
+            // Pindahkan kursi dari 'selected' ke 'booked'
+            selectedTravel.bookSelectedSeats(); //
+            System.out.println("Booking berhasil untuk kursi: " + selectedTravel.getBookedSeats());
+            loadTravelData(allTravels);
+            // Kosongkan inputan setelah berhasil
+            inputNama.clear();
+            inputTelepon.clear();
+        }
+        // --- AKHIR PERUBAHAN ---
 
-        // 2. Jika validasi berhasil, lakukan transisi halaman
         System.out.println(
                 "Metode pembayaran '" + metodePembayaranComboBox.getValue() + "' dipilih. Menampilkan halaman sukses.");
-
-        // Sembunyikan halaman pembayaran
         paymentPage.setVisible(false);
         paymentPage.setManaged(false);
-
-        // Tampilkan halaman sukses
         paymentSuccessPage.setVisible(true);
         paymentSuccessPage.setManaged(true);
+    }
+
+    @FXML
+    private void handleCekStatusPembayaranHotel() {
+        if (metodePembayaranHotelComboBox.getValue() == null || metodePembayaranHotelComboBox.getValue().isEmpty()) {
+            System.out.println("Peringatan: Harap pilih metode pembayaran terlebih dahulu!");
+            return; 
+        }
+        System.out.println(
+                "Metode pembayaran '" + metodePembayaranHotelComboBox.getValue() + "' dipilih. Menampilkan halaman sukses.");
+        paymentHotelPage.setVisible(false);
+        paymentHotelPage.setManaged(false);
+        paymentSuccessPage.setVisible(true);
+        paymentSuccessPage.setManaged(true);
+    }
+    @FXML
+    private void handleShowFilterPopup() {
+        filterPopup.setVisible(true);
+    }
+
+    @FXML
+    private void handleApplyFilter() {
+        // Mengambil nilai dari ComboBox
+        String kota = kotaComboBox.getValue();
+        Integer rating = ratingComboBox.getValue();
+
+        // Mengubah format harga dari String "1.000.000" menjadi integer 1000000
+        int minHarga = 0;
+        if (minHargaComboBox.getValue() != null) {
+            minHarga = Integer.parseInt(minHargaComboBox.getValue().replace(".", ""));
+        }
+
+        int maxHarga = Integer.MAX_VALUE; // Default jika tidak dipilih
+        if (maxHargaComboBox.getValue() != null) {
+            maxHarga = Integer.parseInt(maxHargaComboBox.getValue().replace(".", ""));
+        }
+
+        System.out.println("Filter Kota: " + kota);
+        System.out.println("Filter Rating: " + rating);
+        System.out.println("Filter Minimum Harga: " + minHarga);
+        System.out.println("Filter Maximum Harga: " + maxHarga);
+
+        // Memanggil DAO untuk mengambil data yang sudah difilter
+        // List<KamarHotel> filteredHotels = kamarHotelDb.filterHotels(kota, rating,
+        // minHarga, maxHarga);
+
+        // Memuat ulang data hotel di UI
+        // loadHotelData(filteredHotels);
+
+        // Sembunyikan pop-up setelah filter diterapkan
+        filterPopup.setVisible(false);
+    }
+
+    private void updateTotalPrice() {
+        if (selectedTravel == null)
+            return;
+
+        int numSeats = selectedTravel.getSelectedSeats().size();
+        int pricePerSeat = selectedTravel.getPrice();
+        int totalPrice = numSeats * pricePerSeat;
+
+        // Asumsi fx:id untuk label harga adalah 'labelPrice'
+        labelPrice.setText(String.format("Total Harga: Rp. %,d", totalPrice));
     }
 
 }
