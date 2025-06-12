@@ -235,12 +235,19 @@
             </HBox>
 
             <!--  Daftar Kamar -->
-            <VBox spacing="12" alignment="TOP_CENTER" style="-fx-padding: 10;">
-                <Label text="Pilih Kamar Hotel!" style="-fx-font-size: 32px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Semibold'; "/>
+            <VBox spacing="12" alignment="TOP_LEFT" style="-fx-padding: 10;">
+                <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 0 0 0 80;"> <!-- Padding kiri 20 -->
+                    <Label text="Pilih Kamar Hotel!"
+                        style="-fx-font-size: 32px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Semibold'; "/>
+                </HBox>
+                <HBox style="-fx-padding: 0 0 0 80;">
+                    <Rectangle width="400" height="3" styleClass="booking-divider" />
+                </HBox>
+
                 <FlowPane fx:id="kamarContainer" prefWrapLength="640" hgap="12" vgap="12">
                     <!-- Kartu kamar diisi lewat controller -->
                 </FlowPane>
-             </VBox>
+            </VBox>
         </VBox>
     </ScrollPane>
     <!-- Travel Page -->
