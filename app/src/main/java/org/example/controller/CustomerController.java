@@ -117,6 +117,11 @@ public class CustomerController {
     private KamarHotel selectedHotel;
     private KamarHotel.Room selectedRoom;
 
+    private String filterKota = null;
+    private Integer filterRating = null;
+    private int filterMinHarga = 0;
+    private int filterMaxHarga = Integer.MAX_VALUE;
+
 
     // private Set<Integer> selectedSeats = new HashSet<>();
 
@@ -586,15 +591,21 @@ public class CustomerController {
     }
 
     public void handleHotelSearch() {
-        String searched = hotelSearch.getText();
-        List<KamarHotel> filteredHotels = kamarHotelDb.searchHotelbyName(searched);
+        // 1. Ambil teks dari kolom pencarian
+        String searchText = hotelSearch.getText();
+        // 2. Panggil DAO dengan SEMUA kriteria: teks pencarian DAN filter yang tersimpan
+        List<KamarHotel> filteredHotels = kamarHotelDb.searchAndFilterHotels(
+            searchText, 
+            this.filterKota, 
+            this.filterRating, 
+            this.filterMinHarga, 
+            this.filterMaxHarga
+        );
+        // 3. Muat ulang data di UI dengan hasil yang sudah terfilter & terseleksi
         loadHotelData(filteredHotels);
-
-        if (!searched.isEmpty() && !searched.isBlank()) {
-            System.out.println("Searched hotel with criteria: " + searched);
-        }
+        System.out.println("Mencari dengan teks '" + searchText + "' dan filter yang tersimpan.");
     }
-
+    
     private void showHotelDetail(KamarHotel hotel) {
         loadHotelDescription(hotel);
         hotelPage.setVisible(false); hotelPage.setManaged(false);
@@ -773,7 +784,6 @@ public class CustomerController {
         updateTotalPrice();
     }
 
-// CustomerController.java
 
     @FXML
     private void handleSubmitBooking() {
@@ -800,17 +810,14 @@ public class CustomerController {
         paymentPage.setVisible(true);
         paymentPage.setManaged(true);
 
-        // --- MULAI PERUBAHAN DI SINI ---
-        
-        // Siapkan formatter untuk tanggal agar lebih mudah dibaca (misal: "Jumat, 20 Juni 2025")
+
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id"));
 
-        // Hitung total harga
         int jumlahKursi = selectedTravel.getSelectedSeats().size();
         int hargaSatuan = selectedTravel.getPrice();
         int totalHarga = jumlahKursi * hargaSatuan;
 
-        // Isi data ke halaman pembayaran secara dinamis dari objek 'selectedTravel'
+
         orderSummaryLabel.setText("Rincian Pemesanan Travel");
         orderDetailLabel.setText("Rute: " + selectedTravel.getOrigin() + " → " + selectedTravel.getDestination());
         orderDateLabel.setText("Tanggal: " + selectedTravel.getDate().format(dateFormatter));
@@ -820,21 +827,9 @@ public class CustomerController {
         orderPhoneLabel.setText("No. Telepon: " + telepon);
         orderPriceLabel.setText("Total Harga: " + String.format("Rp%,d", totalHarga));
 
-        // Opsional: Tambahkan label total harga di VBox ringkasan Anda untuk menampilkan ini
-        // Misalnya, jika Anda menambahkan <Label fx:id="orderPriceLabel"/> di FXML Anda:
-        // orderPriceLabel.setText("Total Harga: " + String.format("Rp%,d", totalHarga));
-
-        // --- AKHIR PERUBAHAN ---
-
-        // Inisialisasi metode pembayaran (jika belum)
         if (metodePembayaranComboBox.getItems().isEmpty()) {
             metodePembayaranComboBox.getItems().addAll("Transfer Bank", "E-Wallet", "Kartu Kredit");
         }
-
-        // Sebaiknya jangan clear data sampai pembayaran berhasil atau dibatalkan
-        // inputNama.clear();
-        // inputTelepon.clear();
-        // selectedTravel.getSelectedSeats().clear();
     }
 
     @FXML
@@ -1072,33 +1067,26 @@ public class CustomerController {
     @FXML
     private void handleApplyFilter() {
         // Mengambil nilai dari ComboBox
-        String kota = kotaComboBox.getValue();
-        Integer rating = ratingComboBox.getValue();
+        this.filterKota = kotaComboBox.getValue();
+        this.filterRating = ratingComboBox.getValue();
 
-        // Mengubah format harga dari String "1.000.000" menjadi integer 1000000
-        int minHarga = 0;
-        if (minHargaComboBox.getValue() != null) {
-            minHarga = Integer.parseInt(minHargaComboBox.getValue().replace(".", ""));
+        // Mengubah format harga dan menyimpannya ke variabel global
+        this.filterMinHarga = 0; // Reset ke default
+        if (minHargaComboBox.getValue() != null && !minHargaComboBox.getValue().isEmpty()) {
+            this.filterMinHarga = Integer.parseInt(minHargaComboBox.getValue().replace(".", ""));
         }
 
-        int maxHarga = Integer.MAX_VALUE; // Default jika tidak dipilih
-        if (maxHargaComboBox.getValue() != null) {
-            maxHarga = Integer.parseInt(maxHargaComboBox.getValue().replace(".", ""));
+        this.filterMaxHarga = Integer.MAX_VALUE; // Reset ke default
+        if (maxHargaComboBox.getValue() != null && !maxHargaComboBox.getValue().isEmpty()) {
+            this.filterMaxHarga = Integer.parseInt(maxHargaComboBox.getValue().replace(".", ""));
         }
 
-        System.out.println("Filter Kota: " + kota);
-        System.out.println("Filter Rating: " + rating);
-        System.out.println("Filter Minimum Harga: " + minHarga);
-        System.out.println("Filter Maximum Harga: " + maxHarga);
+        // Print untuk debugging (opsional)
+        System.out.println("Filter disimpan -> Kota: " + this.filterKota + ", Rating: " + this.filterRating + ", Min: " + this.filterMinHarga + ", Maks: " + this.filterMaxHarga);
 
-        // Memanggil DAO untuk mengambil data yang sudah difilter
-        // List<KamarHotel> filteredHotels = kamarHotelDb.filterHotels(kota, rating,
-        // minHarga, maxHarga);
-
-        // Memuat ulang data hotel di UI
-        // loadHotelData(filteredHotels);
-
-        // Sembunyikan pop-up setelah filter diterapkan
+        // Hapus semua panggilan ke DAO dan loadHotelData dari sini
+        
+        // Sembunyikan pop-up setelah filter disimpan
         filterPopup.setVisible(false);
     }
 

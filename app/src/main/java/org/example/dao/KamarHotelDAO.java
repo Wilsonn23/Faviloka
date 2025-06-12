@@ -208,4 +208,65 @@ public class KamarHotelDAO {
                          .filter(hotel -> foundHotelIds.contains(hotel.getId()))
                          .collect(Collectors.toList());
     }
+
+
+    public List<KamarHotel> searchHotelByFilter(String location, int minRating, int minPrice, int maxPrice) {
+        String sql = "SELECT id FROM hotel WHERE lokasi LIKE ? AND rating >= ?";
+        List<Long> foundHotelIds = new ArrayList<>();
+
+        // Langkah 1: Cari ID hotel yang cocok dengan lokasi dan rating
+        try (Connection conn = DBFunctions.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, "%" + location + "%");
+            pstmt.setDouble(2, minRating);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    foundHotelIds.add(rs.getLong("id"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+
+        if (foundHotelIds.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        // Langkah 2: Ambil semua data hotel yang ID-nya ditemukan
+        List<KamarHotel> semuaHotel = getAllKamarHotels();
+        return semuaHotel.stream()
+                         .filter(hotel -> foundHotelIds.contains(hotel.getId()))
+                         .filter(hotel -> hotel.getRooms().stream().anyMatch(room -> room.getPrice() >= minPrice && room.getPrice() <= maxPrice))
+                         .collect(Collectors.toList());
+    }
+
+    // Tambahkan metode ini di dalam kelas KamarHotelDAO.java
+    public List<KamarHotel> searchAndFilterHotels(String searchText, String kota, Integer rating, int minHarga, int maxHarga) {
+        List<KamarHotel> hasilPencarian = searchHotelbyName(searchText);
+
+        // Filter berdasarkan kota
+        if (kota != null && !kota.isEmpty()) {
+            hasilPencarian = hasilPencarian.stream()
+                .filter(hotel -> hotel.getLocation().toLowerCase().contains(kota.toLowerCase()))
+                .collect(Collectors.toList());
+        }
+
+        // Filter berdasarkan rating
+        if (rating != null && rating > 0) {
+            hasilPencarian = hasilPencarian.stream()
+                .filter(hotel -> hotel.getRating() >= rating)
+                .collect(Collectors.toList());
+        }
+
+        // Filter berdasarkan harga kamar
+        if (minHarga > 0 || maxHarga < Integer.MAX_VALUE) {
+            hasilPencarian = hasilPencarian.stream()
+                .filter(hotel -> hotel.getRooms().stream()
+                    .anyMatch(room -> room.getPrice() >= minHarga && room.getPrice() <= maxHarga))
+                .collect(Collectors.toList());
+        }
+
+        return hasilPencarian;
+    }
 }
