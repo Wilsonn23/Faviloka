@@ -37,7 +37,9 @@ private boolean isTravelSeeded() {
             return;
         }
         System.out.println("Memasukkan data awal travel...");
+
         String sql = "INSERT INTO travel(nama_travel , origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga) VALUES (?,?,?,?,?,?,?)";
+
   
         try (Connection conn = DBFunctions.connect();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -102,7 +104,6 @@ private boolean isTravelSeeded() {
                 LocalTime berangkat = rs.getTime("waktu_berangkat").toLocalTime();
                 LocalTime datang = rs.getTime("waktu_tiba").toLocalTime();
                 int harga = rs.getInt("harga");
-
                 Travel travel = new Travel(id, origin, destination, date, berangkat, datang, nama, harga);
                 daftarTravel.add(travel);
             }
