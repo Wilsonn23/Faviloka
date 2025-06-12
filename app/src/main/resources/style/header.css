@@ -830,3 +830,19 @@
     -fx-text-fill: #7F8C8D;       /* Warna yang sama */
     -fx-font-weight: bold;       /* Dibuat tebal agar lebih terlihat */
 }
+
+.filter-textfield {
+    -fx-background-color: white;
+    -fx-border-color: #096B68;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Raleway";
+    -fx-font-size: 14px;
+    -fx-padding: 3px 7px; 
+    -fx-prompt-text-fill: #A9A9A9;
+}
+
+.filter-textfield:focused {
+    -fx-border-color: #EFBF04;
+}
