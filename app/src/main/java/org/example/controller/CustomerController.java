@@ -114,6 +114,9 @@ public class CustomerController {
     private int currentImageIndex = 0;
     private KamarHotelDAO kamarHotelDb;
 
+    private KamarHotel selectedHotel;
+    private KamarHotel.Room selectedRoom;
+
 
     // private Set<Integer> selectedSeats = new HashSet<>();
 
