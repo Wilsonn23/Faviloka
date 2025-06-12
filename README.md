@@ -112,11 +112,18 @@ IF2050-Faviloka/
 │       │   │           ├── App.java
 │       │   │           └── Main.java       //Kode Utama
 │       │   └── resources/
-│       │       ├── sql/
-│       │       │   └── schema.sql
-│       │       └── style/
-│       │           ├── header.css
-│       │           └── register.css
+│       │       ├── font/
+│       │       ├── images/                 // Kumpulan gambar
+│       │       │   └── hotel_images/
+│       │       ├── sql/                    
+│       │       │   └── schema.sql          // Query untuk inisialisasi SQL
+│       │       ├── style/                  // Asset dalam tampilan FrontEnd
+│       │       |   ├── header.css
+│       │       |   └── register.css
+│       │       └── view/                   // Konten untuk FrontEnd
+│       │           ├── CustomerView.fxml
+│       │           ├── LoginView.fxml
+│       │           └── RegisterView.fxml
 │       └── test/
 │           └── java/
 │               └── org/
