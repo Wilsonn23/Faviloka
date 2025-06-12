@@ -6,12 +6,16 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 
 ## Features
 
-
-- Login Register 
+- Main Menu
+![Screenshot 2025-06-12 160215](https://github.com/user-attachments/assets/7a907490-6329-4574-b2d4-978f512768cd)
+- Login
+- Register 
 - Searching Hotel 
 - Searching Travel 
-- Mengakses FAQ 
-- Mengakses History 
+- Mengakses FAQ
+![Screenshot 2025-06-12 162120](https://github.com/user-attachments/assets/828fd4b6-ed5e-4284-a5db-affc3106dd39)
+- Mengakses History (Hanya Front-End)
+![Screenshot 2025-06-12 161235](https://github.com/user-attachments/assets/b423e8fa-c7d7-44b6-99d7-c4fc8985a7e9)
 - Booking Kamar Hotel
 ![Screenshot 2025-06-12 183634](https://github.com/user-attachments/assets/463d2a92-3e5a-4cb0-b099-bf8acae9469e)
 ![Screenshot 2025-06-12 183719](https://github.com/user-attachments/assets/99534df3-d28f-476a-89fb-8980a7f2e43e)
@@ -21,6 +25,8 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 ![Screenshot 2025-06-12 172030](https://github.com/user-attachments/assets/5bbbf4cd-7b95-4eea-b181-424c6d4160bc)
 - Melakukan Pembayaran (Hanya Front-End)
 ![Screenshot 2025-06-12 183957](https://github.com/user-attachments/assets/81f67d8b-802a-4c25-b975-8e53d4d804a7)
+![Screenshot 2025-06-12 161000](https://github.com/user-attachments/assets/3487972e-5c56-43ba-a9bc-446ec900b554)
+
 - Melakukan Filter Searching Kamar Hotel
 ![Screenshot 2025-06-12 184523](https://github.com/user-attachments/assets/ca93b8e0-0d06-4463-8a74-d0bcf1dd9af7)
 - Melakukan Filter Searching Tiket Travel 
