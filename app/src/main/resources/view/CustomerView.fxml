@@ -223,7 +223,7 @@
                 </VBox>
             </HBox>
 
-            <!-- ✅ Daftar Kamar -->
+            <!--  Daftar Kamar -->
             <VBox spacing="12" alignment="TOP_CENTER" style="-fx-padding: 10;">
                 <Label text="Pilih Kamar Hotel!" styleClass="section-title-label"/>
                 <FlowPane fx:id="kamarContainer" prefWrapLength="640" hgap="12" vgap="12">
@@ -278,7 +278,16 @@
 
             <HBox spacing="12" alignment="CENTER">
                 <Button fx:id="searchTravelBtn" text="Search" styleClass="search-control-button" onAction="#handleSearchTravel"/>
-                <Button text="🧰" styleClass="slim-button"/>
+                <Button fx:id="showTravelFilterBtn" onAction="#handleShowTravelFilterPopup" text="" styleClass="slim-button">
+                    <graphic>
+                        <ImageView fitWidth="24" fitHeight="24" preserveRatio="true">
+                            <image>
+                                <Image url="@/images/filter_icon.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <!-- <Button text="🧰" styleClass="slim-button"/> -->
             </HBox>
         </VBox>
 
@@ -719,9 +728,10 @@
 
                 <!-- Keterangan warna -->
                 <HBox spacing="10" alignment="CENTER">
-                    <Label text="Hijau: Sudah dibooking"/>
+                    <Label text="Abu: Sudah dibooking"/>
                     <Label text="Kuning: Pilihan Anda"/>
                     <Label text="Putih: Kosong"/>
+                    <Label text="S: Sopir"/>
                 </HBox>
 
                 <!-- Grid Kursi -->
@@ -883,6 +893,24 @@
             </GridPane>
 
             <Button text="Simpan Filter" fx:id="simpanFilterBtn" onAction="#handleApplyFilter" styleClass="filter-button" maxWidth="Infinity"/>
+        </VBox>
+    </StackPane>
+
+    <StackPane fx:id="travelFilterPopup" visible="false" styleClass="popup-overlay">
+        <VBox styleClass="filter-popup-box" spacing="15">
+            <Label text="Filter Travel" styleClass="filter-title"/>
+
+            <Label text="Nama Travel" styleClass="filter-label"/>
+            <TextField fx:id="travelNameFilterField" promptText="Cari nama travel..." styleClass="filter-textfield"/>
+
+            <Label text="Range Harga" styleClass="filter-label" />
+            <HBox spacing="10" alignment="CENTER">
+                <ComboBox fx:id="minHargaTravelComboBox" promptText="Batas Bawah" maxWidth="Infinity" styleClass="filter-combo-box" HBox.hgrow="ALWAYS"/>
+                <Label text="-"/>
+                <ComboBox fx:id="maxHargaTravelComboBox" promptText="Batas Atas" maxWidth="Infinity" styleClass="filter-combo-box" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <Button text="Simpan Filter" fx:id="simpanTravelFilterBtn" onAction="#handleApplyTravelFilter" styleClass="filter-button" maxWidth="Infinity"/>
         </VBox>
     </StackPane>
 </StackPane>
