@@ -194,18 +194,6 @@
     -fx-text-fill: #2c7a7b;
 }
 
-.hotel-name-label {
-    -fx-font-size: 20px;
-    -fx-text-fill: #005555;
-    -fx-font-family: "Raleway Semibold"; 
-}
-
-.hotel-location-label, .hotel-rating-label {
-    -fx-font-size: 16px;
-    -fx-text-fill: #005555;
-    -fx-font-family: "Raleway Medium"; 
-}
-
 .section-title-label {
     -fx-font-size: 20px;
     -fx-text-fill: #005555;
@@ -845,4 +833,15 @@
 
 .filter-textfield:focused {
     -fx-border-color: #EFBF04;
+}
+
+.desc-card {
+    -fx-background-color: #FFFFF9;
+    -fx-padding: 40;
+    -fx-border-color: #096B68;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, #00000033, 4, 0, 0, 2);
+    -fx-pref-width: 500;
+    -fx-pref-height: 200;
 }

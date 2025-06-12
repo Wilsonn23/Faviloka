@@ -151,7 +151,7 @@
     </VBox>
   
     <ScrollPane fx:id="hotelDetailScroll" visible="false" managed="false" fitToWidth="true" fitToHeight="true" pannable="true">
-        <VBox fx:id="hotelDetailPage" visible="false" managed="false" spacing="24" alignment="TOP_CENTER" style="-fx-background-color: #F7FFFE;" xmlns:fx="http://javafx.com/fxml">
+        <VBox fx:id="hotelDetailPage" visible="false" managed="false" spacing="24" alignment="TOP_CENTER" style="-fx-background-color: #F7FFFE;">
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <padding>
                     <Insets top="40" right="40" bottom="0" left="40"/>
@@ -202,34 +202,52 @@
                 <VBox spacing="8" alignment="TOP_CENTER">
 
                     <!-- ⬇️ Card Hotel -->
-                    <VBox spacing="12" alignment="TOP_CENTER" styleClass="booking-card">
-                        <Label fx:id="hotelNameLabel" styleClass="hotel-name-label"/>
-                        <Rectangle width="200" height="3" styleClass="booking-divider" />
-                        <HBox spacing="10">
-                            <Label fx:id="hotelLocationLabel" styleClass="hotel-location-label"/>
-                            <Label fx:id="hotelRatingLabel" styleClass="hotel-rating-label"/>
+                    <VBox spacing="12" alignment="TOP_CENTER" styleClass="desc-card">
+                        <Label fx:id="hotelNameLabel" style="-fx-font-size: 32px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Semibold'; "/>
+                        <Rectangle width="400" height="3" styleClass="booking-divider" />
+                        <HBox spacing="10" alignment="TOP_CENTER" >
+                            <ImageView fitWidth="24" fitHeight="24">
+                                <image>
+                                    <Image url="@/images/location.png" />
+                                </image>
+                            </ImageView>
+                            <Label fx:id="hotelLocationLabel" style="-fx-font-size: 20px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Medium';"/>
+                            <Region prefWidth="16"/>
+                            <ImageView fitWidth="28" fitHeight="28">
+                                <image>
+                                    <Image url="@/images/rating.png" />
+                                </image>
+                            </ImageView>
+                            <Label fx:id="hotelRatingLabel" style="-fx-font-size: 20px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Medium';"/>
                         </HBox>
-                        <Label text="Fasilitas yang tersedia:" styleClass="section-title-label"/>
+                        <Label text="Fasilitas yang tersedia:" style="-fx-font-size: 20px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Semibold'; -fx-font-weight: bold;"/>
                         <VBox spacing="8" styleClass="booking-card">
                             <GridPane fx:id="facilityBox" hgap="20" vgap="15" alignment="CENTER_LEFT"/>
                         </VBox>
                     </VBox>
 
                     <!-- ⬇️ Harga & Tombol di luar card -->
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-                        <Label fx:id="startingPriceLabel" styleClass="starting-price-label"/>
+                    <HBox spacing="80" alignment="CENTER_LEFT">
+                        <Label fx:id="startingPriceLabel" style="-fx-font-size: 24px; -fx-text-fill: #00796b; -fx-font-family: 'Raleway Semibold';"/>
                         <Button text="Cari Kamar!" styleClass="search-button"/>
                     </HBox>
                 </VBox>
             </HBox>
 
             <!--  Daftar Kamar -->
-            <VBox spacing="12" alignment="TOP_CENTER" style="-fx-padding: 10;">
-                <Label text="Pilih Kamar Hotel!" styleClass="section-title-label"/>
+            <VBox spacing="12" alignment="TOP_LEFT" style="-fx-padding: 10;">
+                <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 0 0 0 80;"> <!-- Padding kiri 20 -->
+                    <Label text="Pilih Kamar Hotel!"
+                        style="-fx-font-size: 32px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Semibold'; "/>
+                </HBox>
+                <HBox style="-fx-padding: 0 0 0 80;">
+                    <Rectangle width="400" height="3" styleClass="booking-divider" />
+                </HBox>
+
                 <FlowPane fx:id="kamarContainer" prefWrapLength="640" hgap="12" vgap="12">
                     <!-- Kartu kamar diisi lewat controller -->
                 </FlowPane>
-             </VBox>
+            </VBox>
         </VBox>
     </ScrollPane>
     <!-- Travel Page -->
