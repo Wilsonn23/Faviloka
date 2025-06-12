@@ -4,6 +4,7 @@
 Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilitasi transaksi pembelian tiket transportasi travel dan pemesanan ruangan hotel. Aplikasi ini menghubungkan pengguna (user) dengan penyedia layanan (service provider) secara langsung dalam satu platform. Pengguna dapat mencari layanan, melakukan booking, membatalkan pesanan, hingga meminta refund, sedangkan penyedia layanan dapat mengatur layanan yang tersedia seperti nama, lokasi, harga, dan jumlah unit layanan.
 
 ## Pembagian Tugas
+![image](https://github.com/user-attachments/assets/d990b07e-ec32-4a37-9f22-dfd37b076e0f)
 
 ## Features
 
