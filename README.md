@@ -6,8 +6,7 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 
 ## Features
 
-- Login
-- Register 
+- Login Register 
 - Searching Hotel 
 - Searching Travel 
 - Mengakses FAQ 
@@ -33,6 +32,84 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 **Tech Stack:** JavaFX, Gradle Bahasa Pemrograman: Java
 
 
+## Structure
+
+```Bash
+IF2050-Faviloka/
+├── .gitignore
+├── .vscode/
+│   └── settings.json
+├── README.md
+├── app/
+│   ├── bin/                                   // Kumpulan Class
+│   │   ├── main/
+│   │   │   ├── org/
+│   │   │   │   └── example/
+│   │   │   │       ├── controller/
+│   │   │   │       │   ├── CustomerController.class
+│   │   │   │       │   └── UserController.class
+│   │   │   │       ├── dao/
+│   │   │   │       │   ├── KamarHotelDAO.class
+│   │   │   │       │   ├── TravelDAO.class
+│   │   │   │       │   └── UserDAO.class
+│   │   │   │       ├── database/
+│   │   │   │       │   └── DBFunctions.class
+│   │   │   │       ├── model/
+│   │   │   │       │   ├── KamarHotel$Room.class
+│   │   │   │       │   ├── KamarHotel.class
+│   │   │   │       │   ├── Travel.class
+│   │   │   │       │   └── User.class
+│   │   │   │       ├── App.class
+│   │   │   │       └── Main.class
+│   │   │   ├── sql/
+│   │   │   │   └── schema.sql
+│   │   │   └── style/
+│   │   │       ├── header.css
+│   │   │       └── register.css
+│   │   └── test/
+│   │       └── org/
+│   │           └── example/
+│   │               └── AppTest.class
+│   └── src/
+│       ├── main/
+│       │   ├── java/
+│       │   │   └── org/
+│       │   │       └── example/
+│       │   │           ├── controller/     //Tempat menyimpan class Controller (fitur utama)
+│       │   │           │   ├── CustomerController.java
+│       │   │           │   └── UserController.java
+│       │   │           ├── dao/            //Kumpulan method untuk mengakses database
+│       │   │           │   ├── KamarHotelDAO.java
+│       │   │           │   ├── TravelDAO.java
+│       │   │           │   └── UserDAO.java
+│       │   │           ├── database/       //Akses Database
+│       │   │           │   └── DBFunctions.java
+│       │   │           ├── model/          //Kelas Objek
+│       │   │           │   ├── KamarHotel.java
+│       │   │           │   ├── Travel.java
+│       │   │           │   └── User.java
+│       │   │           ├── App.java
+│       │   │           └── Main.java       //Kode Utama
+│       │   └── resources/
+│       │       ├── sql/
+│       │       │   └── schema.sql
+│       │       └── style/
+│       │           ├── header.css
+│       │           └── register.css
+│       └── test/
+│           └── java/
+│               └── org/
+│                   └── example/
+│                       └── AppTest.java
+├── docs/
+│   ├── K2M_HIUPL.docx
+│   └── K2M_HIUPL.pdf
+├── gradle/
+│   ├── wrapper/
+│   │   └── gradle-wrapper.properties
+│   └── libs.versions.toml
+└── gradle.properties
+```
 ## Run Locally
 
 Clone proyek
