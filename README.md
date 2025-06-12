@@ -6,7 +6,8 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 
 ## Features
 
-- Login Register 
+- Login
+- Register 
 - Searching Hotel 
 - Searching Travel 
 - Mengakses FAQ 
