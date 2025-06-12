@@ -1,5 +1,6 @@
 package org.example; // Pastikan package ini sesuai dengan lokasi file Anda
 
+import org.example.dao.KamarHotelDAO;
 //import org.example.dao.KamarHotelDAO;
 import org.example.database.DBFunctions; // Import kelas DBFunctions yang telah dibuat
 
@@ -14,9 +15,9 @@ public class Main extends Application {
 
     public void init() throws Exception {
         System.out.println("Menginisialisasi database...");
-       // DBFunctions.initializeDatabase();
-       // KamarHotelDAO kamarHotelDAO = new KamarHotelDAO();
-       // kamarHotelDAO.seedKamarHotelData();
+        DBFunctions.initializeDatabase();
+        KamarHotelDAO kamarHotelDAO = new KamarHotelDAO();
+        kamarHotelDAO.seedData();
         System.out.println("Inisialisasi database selesai.");
     }
 
