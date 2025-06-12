@@ -40,7 +40,10 @@ CREATE TABLE IF NOT EXISTS kamar (
 CREATE TABLE IF NOT EXISTS travel (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nama_travel TEXT NOT NULL,
-    rating REAL NOT NULL,
-    lokasi TEXT,
-    image_path TEXT
+    origin TEXT,
+    destination TEXT,
+    tanggal_berangkat DATE,
+    waktu_berangkat TIME,
+    waktu_tiba TIME,
+    harga INTEGER
 );
