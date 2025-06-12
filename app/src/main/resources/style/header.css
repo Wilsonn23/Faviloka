@@ -96,14 +96,14 @@
     -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
 }
 
-.booking-button:pressed, .telusuri-button:pressed, .back-button:pressed, .search-control-button:pressed, .slim-button:pressed, .search-button:pressed {
+.booking-button:pressed, .telusuri-button:pressed, .back-button:pressed, .search-control-button:pressed, .slim-button:pressed, .search-button:pressed, .book-button:pressed {
     -fx-background-color: derive(#FFFB8C, -20%);
     -fx-text-fill: derive(#096B68, 10%);
     -fx-border-color: derive(#096B68, -10%);
     -fx-effect: innershadow(gaussian, rgba(0,0,0,0.2), 5, 0.1, 0, 1);
 }
 
-.booking-button:hover, .telusuri-button:hover, .back-button:hover, .search-control-button:hover, .slim-button:hover, .search-button:hover{
+.booking-button:hover, .telusuri-button:hover, .back-button:hover, .search-control-button:hover, .slim-button:hover, .search-button:hover, .book-button:hover {
     -fx-background-color: derive(#FFFB8C, 30%);
 }
 
@@ -194,12 +194,6 @@
     -fx-text-fill: #2c7a7b;
 }
 
-.section-title-label {
-    -fx-font-size: 20px;
-    -fx-text-fill: #005555;
-    -fx-font-family: "Raleway Medium"; 
-}
-
 .starting-price-label {
     -fx-text-fill: #00796b;
     -fx-font-weight: bold;
@@ -220,6 +214,20 @@
     -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
 }
 
+.book-button {
+    -fx-background-color: #FFFB8C;
+    -fx-background-radius: 15;
+    -fx-padding: 4 0;
+    -fx-font-size: 20px;
+    -fx-font-family: "Raleway Medium"; 
+    -fx-text-fill: black;
+    -fx-cursor: hand;
+    -fx-border-radius: 15;
+    -fx-border-color: #096B68;
+    -fx-pref-width: 150;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, #00000033, 2, 0, 0, 1);
+}
 /* =========== FAQ STYLE ========== */
 
 /* TitledPane umum */

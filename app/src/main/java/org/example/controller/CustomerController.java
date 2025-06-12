@@ -16,6 +16,7 @@ import org.example.model.KamarHotel;
 import org.example.model.Travel;
 
 import javafx.fxml.FXML;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -341,48 +342,59 @@ public class CustomerController {
 
         // Fasilitas (konstan untuk dummy)
         facilityBox.getChildren().clear();
-        addFacility("Free Wifi", "wifi.png", 0);
-        addFacility("Swimming Pool", "pool.png", 1);
-        addFacility("Restaurant", "restaurant.png", 2);
-        addFacility("24-Hour Front Desk", "frontdesk.png", 3);
+        addFacility("Free Wifi", "wifi.png", 0, 0);
+        addFacility("Swimming Pool", "pool.png", 0, 1);
+        addFacility("Restaurant", "restaurant.png", 1, 0);
+        addFacility("24-Hour Front Desk", "frontdesk.png", 1, 1);
 
         // Daftar kamar
         kamarContainer.getChildren().clear();
         int minPrice = Integer.MAX_VALUE;
 
         for (KamarHotel.Room room : hotel.getRooms()) {
-            VBox card = new VBox(5);
+            VBox card = new VBox(10);
             card.setStyle(
-                    "-fx-background-color: white; -fx-padding: 10; -fx-border-radius: 12; -fx-background-radius: 12; -fx-border-color: teal;");
+                    "-fx-background-color: #FFFFF9; -fx-padding: 10; -fx-border-radius: 12; -fx-background-radius: 12; -fx-border-color: #096B68;");
             card.setAlignment(Pos.CENTER);
 
             System.out.println("Mencoba memuat gambar untuk kamar '" + room.getName() + "' dari URL: " + room.getImageUrl());
 
             ImageView img = new ImageView(new Image(room.getImageUrl()));
-            img.setFitWidth(240);
-            img.setFitHeight(160);
-
+            img.setFitWidth(300);
+            img.setFitHeight(250);
+            img.setPreserveRatio(false); 
+            img.setSmooth(true);
             Label roomName = new Label(room.getName());
-            Label price = new Label(String.format("Rp%,d", room.getPrice()));
-            price.getStyleClass().add("-fx-text-fill: teal;");
+            roomName.setStyle("-fx-font-size: 24px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Medium';");
+            Label price = new Label(String.format("Rp.%,d", room.getPrice()));
+            price.setStyle("-fx-font-size: 24px; -fx-text-fill: #005555; -fx-font-family: 'Raleway Medium';");
+            ImageView priceTag = new ImageView(
+                    new Image(getClass().getResource("/images/pricetag.png").toExternalForm()));
+            priceTag.setFitHeight(32);
+            priceTag.setFitWidth(28);
+            HBox priceRow = new HBox(10); 
+            priceRow.setAlignment(Pos.CENTER); 
+            priceRow.getChildren().addAll(priceTag, price);
 
             Button bookBtn = new Button("Book");
-            bookBtn.getStyleClass().add("search-button");
+            bookBtn.getStyleClass().add("book-button");
             bookBtn.setOnAction(e -> {
                 handleHotelDate();
                 this.selectedRoom = room;
             });
 
-            card.getChildren().addAll(img, roomName, price, bookBtn);
+            card.getChildren().addAll(img, roomName, priceRow, bookBtn);
             kamarContainer.getChildren().add(card);
 
             if (room.getPrice() < minPrice) {
                 minPrice = room.getPrice();
             }
         }
+        ((FlowPane) kamarContainer).setHgap(40);
+        ((FlowPane) kamarContainer).setVgap(40);
         kamarContainer.setAlignment(Pos.TOP_CENTER);
         // Harga termurah
-        startingPriceLabel.setText("Price starts from Rp" + String.format("%,d", minPrice));
+        startingPriceLabel.setText("Price starts from Rp." + String.format("%,d", minPrice));
     }
 
     @FXML
@@ -414,8 +426,10 @@ public class CustomerController {
                 String imagePath = imageUrls.get(currentImageIndex);
                 Image image = new Image(imagePath); // LANGSUNG GUNAKAN URL YANG SUDAH JADI
                 mainImageView.setImage(image);
-                mainImageView.setFitHeight(450);
-                mainImageView.setFitWidth(600);
+                mainImageView.setPreserveRatio(false); 
+                mainImageView.setSmooth(true); 
+                mainImageView.setFitHeight(400);
+                mainImageView.setFitWidth(580);
 
             } catch (Exception e) {
                 System.err.println("Gagal memuat gambar utama dari URL: " + imageUrls.get(currentImageIndex));
@@ -440,23 +454,19 @@ public class CustomerController {
         updateMainImage();
     }
 
-    private void addFacility(String name, String iconFile, int index) {
-        HBox box = new HBox(10); // spacing antar icon dan label
-        box.setAlignment(Pos.CENTER);
-
+    private void addFacility(String name, String iconFile, int row, int col) {
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream("/images/" + iconFile)));
-        icon.setFitWidth(40);
-        icon.setFitHeight(40);
-
+        icon.setFitWidth(30);
+        icon.setFitHeight(30);
         Label label = new Label(name);
         label.setStyle("-fx-font-size: 16px; -fx-text-fill: #005555; -fx-font-family: 'Raleway';");
+        label.setWrapText(false);
+        label.setAlignment(Pos.CENTER_LEFT);
 
-
-        box.getChildren().addAll(icon, label);
-
-        int row = index / 2;
-        int col = index % 2;
-        ((GridPane) facilityBox).add(box, col, row);
+        GridPane.setHalignment(icon, HPos.CENTER);
+        GridPane.setHalignment(label, HPos.LEFT);
+        ((GridPane) facilityBox).add(icon, 2 * col, row);
+        ((GridPane) facilityBox).add(label, 2 * col + 1, row);
     }
 
 
@@ -1090,9 +1100,6 @@ public class CustomerController {
         System.out.println("Filter Nama Travel: " + providerName);
         System.out.println("Filter Minimum Harga: " + finalMinHarga);
         System.out.println("Filter Maximum Harga: " + finalMaxHarga);
-
-        List<Travel> filter = travelDB.getFilteredTravel(providerName, finalMinHarga, finalMaxHarga);
-        loadTravelData(filter);
 
         // List<Travel> filteredTravels = allTravels.stream()
         // .filter(travel -> {
