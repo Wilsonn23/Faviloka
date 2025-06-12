@@ -1101,6 +1101,9 @@ public class CustomerController {
         System.out.println("Filter Minimum Harga: " + finalMinHarga);
         System.out.println("Filter Maximum Harga: " + finalMaxHarga);
 
+        List<Travel> filter = travelDB.getFilteredTravel(providerName, finalMinHarga, finalMaxHarga);
+        loadTravelData(filter);
+
         // List<Travel> filteredTravels = allTravels.stream()
         // .filter(travel -> {
         // boolean namaMatch = providerName.isEmpty()
