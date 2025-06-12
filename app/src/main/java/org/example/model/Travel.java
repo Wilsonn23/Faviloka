@@ -65,10 +65,6 @@ public class Travel {
         return price;
     }
 
-    public int getRemainingSeat() {
-        return remainingSeat;
-    }
-
     public Set<Integer> getSelectedSeats() {
         return selectedSeats;
     }
@@ -78,10 +74,27 @@ public class Travel {
     }
 
     public void toggleSeat(int seatNumber) {
+        if (bookedSeats.contains(seatNumber)) {
+            // Seharusnya tidak terjadi jika tombol dinonaktifkan, tapi ini untuk keamanan
+            System.out.println("Kursi " + seatNumber + " sudah ditempati.");
+            return;
+        }
         if (selectedSeats.contains(seatNumber)) {
             selectedSeats.remove(seatNumber);
         } else {
             selectedSeats.add(seatNumber);
         }
+    }
+
+    public void bookSelectedSeats() {
+        // Tambahkan semua kursi yang dipilih ke daftar kursi yang sudah di-booking
+        this.bookedSeats.addAll(this.selectedSeats);
+        // Kosongkan daftar kursi yang dipilih untuk transaksi berikutnya
+        this.selectedSeats.clear();
+    }
+
+    public int getRemainingSeat() {
+        // Sisa kursi adalah 14 (total kursi) dikurangi jumlah kursi yang sudah di-booking.
+        return 14 - this.bookedSeats.size();
     }
 }
