@@ -151,6 +151,57 @@ Run Program
   ./gradlew run
 ```
 
+## Faviloka.db table
+
+
+**Table users**
+| Atribut  | Tipe Data |
+| ------------- | ------------- |
+| id  | INTEGER  |
+| username  | TEXT  |
+| password  | TEXT  |
+| name | TEXT  |
+| nomor_hp  | TEXT  |
+| email  | TEXT  |
+| created_at  | DATETIME  |
+
+**Table hotel**
+| Atribut  | Tipe Data |
+| ------------- | ------------- |
+| id  | INTEGER  |
+| nama_hotel  | TEXT  |
+| rating  | REAL  |
+| lokasi | TEXT  |
+| gambar_utama_url  | TEXT  |
+
+**Table gambar_hotel**
+| Atribut  | Tipe Data |
+| ------------- | ------------- |
+| id  | INTEGER  |
+| hotel_id  | INTEGER  |
+| image_url  | TEXT  |
+
+**Table kamar**
+| Atribut  | Tipe Data |
+| ------------- | ------------- |
+| id  | INTEGER  |
+| hotel_id  | INTEGER  |
+| nama_kamar  | TEXT  |
+| harga  |  INTEGER  |
+| gambar_url  | TEXT  |
+
+**Table travel**
+| Atribut  | Tipe Data |
+| ------------- | ------------- |
+| id  | INTEGER  |
+| nama_travel  | TEXT  |
+| origin  | TEXT  |
+| destination  |  TEXT  |
+| tanggal_berangkat  | DATE  |
+| waktu_berangkat  | TIME  |
+| waktu_tiba  | TIME  |
+| harga  | INTEGER  | 
+
 
 ## Authors
 
