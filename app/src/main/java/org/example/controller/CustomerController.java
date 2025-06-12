@@ -297,16 +297,16 @@ public class CustomerController {
         startingPriceLabel.setText("Price starts from Rp" + String.format("%,d", minPrice));
     }
 
-@FXML
-private void handlePrevImage() {
-    if (imageUrls == null || imageUrls.isEmpty()) return;
+    @FXML
+    private void handlePrevImage() {
+        if (imageUrls == null || imageUrls.isEmpty()) return;
 
-    currentImageIndex--;
-    if (currentImageIndex < 0) {
-        currentImageIndex = imageUrls.size() - 1;
+        currentImageIndex--;
+        if (currentImageIndex < 0) {
+            currentImageIndex = imageUrls.size() - 1;
+        }
+        updateMainImage();
     }
-    updateMainImage();
-}
 
     @FXML
     private void handleNextImage() {
@@ -321,9 +321,25 @@ private void handlePrevImage() {
 
     private void updateMainImage() {
         if (imageUrls != null && !imageUrls.isEmpty()) {
-            mainImageView.setImage(new Image(imageUrls.get(currentImageIndex)));
-            mainImageView.setFitHeight(450);
-            mainImageView.setFitWidth(600);
+            try {
+                // 1. Ambil path gambar dari list
+                String imagePath = imageUrls.get(currentImageIndex);
+                
+                // 2. Ubah path menjadi URL lengkap, lalu buat objek Image
+                Image image = new Image(getClass().getResource(imagePath).toExternalForm());
+                
+                // 3. Set gambar ke ImageView
+                mainImageView.setImage(image);
+                mainImageView.setFitHeight(450);
+                mainImageView.setFitWidth(600);
+
+            } catch (Exception e) {
+                System.err.println("Gagal memuat gambar utama: " + imageUrls.get(currentImageIndex));
+                mainImageView.setImage(null); // Kosongkan gambar jika gagal
+            }
+        } else {
+            mainImageView.setImage(null); // Kosongkan gambar jika tidak ada URL
+            System.out.println("Tidak ada gambar yang tersedia untuk ditampilkan.");
         }
     }
 

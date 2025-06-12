@@ -42,12 +42,25 @@ public class KamarHotelDAO {
             new Room("Executive Suite", 1200000, "/images/rooms/santika_executive.png")
         );
         List<String> gambarSantika = List.of(
+                     getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
+        );
+        daftarHotelContoh.add(new KamarHotel("Hotel Santika Bandung", 4.5, "Jl. Sumatera No.52-54, Bandung", 
+                                            "/images/hotel_santika.png", gambarSantika, kamarSantika));
+
+                List<Room> kamarDerick = List.of(
+            new Room("Deluxe King", 850000, "/images/rooms/santika_deluxe.png"),
+            new Room("Executive Suite", 1200000, "/images/rooms/santika_executive.png")
+        );
+        List<String> gambarDerick = List.of(
             "/images/gallery/santika_1.png", 
             "/images/gallery/santika_2.png", 
             "/images/gallery/santika_3.png"
         );
-        daftarHotelContoh.add(new KamarHotel("Hotel Santika Bandung", 4.5, "Jl. Sumatera No.52-54, Bandung", 
-                                            "/images/hotel_santika.png", gambarSantika, kamarSantika));
+        daftarHotelContoh.add(new KamarHotel("Hotel Santika Bandung", 4.5, "Jakarta", 
+                                            "/images/hotel_santika.png", gambarDerick, kamarDerick));
 
         String hotelSql = "INSERT INTO hotel(nama_hotel, rating, lokasi, gambar_utama_url) VALUES(?,?,?,?)";
         String kamarSql = "INSERT INTO kamar(hotel_id, nama_kamar, harga, gambar_url) VALUES(?,?,?,?)";

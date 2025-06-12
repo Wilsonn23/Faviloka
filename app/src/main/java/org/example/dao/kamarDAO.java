@@ -43,9 +43,9 @@ public class kamarDAO{
             new Room("Executive Suite", 1200000, "/images/rooms/santika_executive.png")
         );
         List<String> gambarSantika = List.of(
-            "/images/gallery/santika_1.png", 
-            "/images/gallery/santika_2.png", 
-            "/images/gallery/santika_3.png"
+            "/images/gallery/aironR1.png", 
+            "/images/gallery/aironR2.png", 
+            "/images/gallery/aironR3.png"
         );
         daftarHotelContoh.add(new KamarHotel("Hotel Santika Bandung", 4.5, "Jl. Sumatera No.52-54, Bandung", 
                                             "/images/hotel_santika.png", gambarSantika, kamarSantika));
