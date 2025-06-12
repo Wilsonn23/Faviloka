@@ -38,8 +38,8 @@ public class KamarHotelDAO {
         // Data contoh (sama seperti sebelumnya, sudah benar)
         List<KamarHotel> daftarHotelContoh = new ArrayList<>();
                 List<Room> kamarSantika = List.of(
-            new Room("Deluxe King", 850000, "/images/rooms/santika_deluxe.png"),
-            new Room("Executive Suite", 1200000, "/images/rooms/santika_executive.png")
+            new Room("Deluxe King", 850000, "/images/hotel_images/arionR1.png"),
+            new Room("Executive Suite", 1200000, "/images/hotel_images/arionR2.png")
         );
         List<String> gambarSantika = List.of(
                      getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
@@ -51,13 +51,14 @@ public class KamarHotelDAO {
                                             "/images/hotel_santika.png", gambarSantika, kamarSantika));
 
                 List<Room> kamarDerick = List.of(
-            new Room("Deluxe King", 850000, "/images/rooms/santika_deluxe.png"),
-            new Room("Executive Suite", 1200000, "/images/rooms/santika_executive.png")
+            new Room("Deluxe King", 850000, "/images/hotel_images/arionR1.png"),
+            new Room("Executive Suite", 1200000, "/images/hotel_images/arionR2.png")
         );
         List<String> gambarDerick = List.of(
-            "/images/gallery/santika_1.png", 
-            "/images/gallery/santika_2.png", 
-            "/images/gallery/santika_3.png"
+                     getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
         );
         daftarHotelContoh.add(new KamarHotel("Hotel Santika Bandung", 4.5, "Jakarta", 
                                             "/images/hotel_santika.png", gambarDerick, kamarDerick));

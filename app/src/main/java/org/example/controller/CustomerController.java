@@ -274,6 +274,8 @@ public class CustomerController {
             card.setStyle("-fx-background-color: white; -fx-padding: 10; -fx-border-radius: 12; -fx-background-radius: 12; -fx-border-color: teal;");
             card.setAlignment(Pos.CENTER);
 
+            System.out.println("Mencoba memuat gambar untuk kamar '" + room.getName() + "' dari URL: " + room.getImageUrl());
+
             ImageView img = new ImageView(new Image(room.getImageUrl()));
             img.setFitWidth(240);
             img.setFitHeight(160);
@@ -322,23 +324,19 @@ public class CustomerController {
     private void updateMainImage() {
         if (imageUrls != null && !imageUrls.isEmpty()) {
             try {
-                // 1. Ambil path gambar dari list
                 String imagePath = imageUrls.get(currentImageIndex);
-                
-                // 2. Ubah path menjadi URL lengkap, lalu buat objek Image
-                Image image = new Image(getClass().getResource(imagePath).toExternalForm());
-                
-                // 3. Set gambar ke ImageView
+                Image image = new Image(imagePath); // LANGSUNG GUNAKAN URL YANG SUDAH JADI
                 mainImageView.setImage(image);
                 mainImageView.setFitHeight(450);
                 mainImageView.setFitWidth(600);
 
             } catch (Exception e) {
-                System.err.println("Gagal memuat gambar utama: " + imageUrls.get(currentImageIndex));
-                mainImageView.setImage(null); // Kosongkan gambar jika gagal
+                System.err.println("Gagal memuat gambar utama dari URL: " + imageUrls.get(currentImageIndex));
+                e.printStackTrace(); // Tambahkan ini untuk melihat detail error saat debugging
+                mainImageView.setImage(null); 
             }
         } else {
-            mainImageView.setImage(null); // Kosongkan gambar jika tidak ada URL
+            mainImageView.setImage(null); 
             System.out.println("Tidak ada gambar yang tersedia untuk ditampilkan.");
         }
     }
