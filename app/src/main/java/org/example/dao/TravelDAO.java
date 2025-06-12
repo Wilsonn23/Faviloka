@@ -114,7 +114,7 @@ private boolean isTravelSeeded() {
     }
     
     public List<Travel> getAllTravelbyHarga(String asal, String destinasi){
-    String sql = "SELECT id, nama_travel, origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga, sisa_kursi FROM travel WHERE origin LIKE '%" + asal + "%' AND destination LIKE '%" + destinasi + "%'";
+    String sql = "SELECT id, nama_travel, origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga FROM travel WHERE origin LIKE '%" + asal + "%' AND destination LIKE '%" + destinasi + "%'";
     List<Travel> daftarTravel = new ArrayList<>();
 
     try(Connection conn = DBFunctions.connect();
@@ -130,7 +130,6 @@ private boolean isTravelSeeded() {
             LocalTime berangkat = rs.getTime("waktu_berangkat").toLocalTime();
             LocalTime datang = rs.getTime("waktu_tiba").toLocalTime();
             int harga = rs.getInt("harga");
-            int sisa = rs.getInt("sisa_kursi");
 
             Travel travel = new Travel(id, origin, destination, date, berangkat, datang, nama, harga);
             daftarTravel.add(travel);
@@ -141,5 +140,31 @@ private boolean isTravelSeeded() {
         return daftarTravel;
     }
 
+    public List<Travel> getFilteredTravel(String name, int min, int max){
+    String sql = "SELECT id, nama_travel, origin, destination, tanggal_berangkat, waktu_berangkat, waktu_tiba, harga FROM travel WHERE nama_travel LIKE '%" + name + "%' AND harga >= " + min + " AND harga <= " + max;
+    List<Travel> daftarTravel = new ArrayList<>();
+
+    try(Connection conn = DBFunctions.connect();
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(sql)){
+
+        while (rs.next()) {
+            String id = "TR-" + rs.getString("id");
+            String nama = rs.getString("nama_travel");
+            String origin = rs.getString("origin");
+            String destination = rs.getString("destination");
+            LocalDate date = rs.getDate("tanggal_berangkat").toLocalDate();
+            LocalTime berangkat = rs.getTime("waktu_berangkat").toLocalTime();
+            LocalTime datang = rs.getTime("waktu_tiba").toLocalTime();
+            int harga = rs.getInt("harga");
+
+            Travel travel = new Travel(id, origin, destination, date, berangkat, datang, nama, harga);
+            daftarTravel.add(travel);
+        }
+        }catch (SQLException e){
+            System.err.println("Error saat mengambil data travel: " + e.getMessage());
+        }
+        return daftarTravel;
+    }
     
 }
