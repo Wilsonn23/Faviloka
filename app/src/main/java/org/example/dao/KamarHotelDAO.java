@@ -37,31 +37,61 @@ public class KamarHotelDAO {
 
         // Data contoh (sama seperti sebelumnya, sudah benar)
         List<KamarHotel> daftarHotelContoh = new ArrayList<>();
-                List<Room> kamarSantika = List.of(
-            new Room("Deluxe King", 850000, "/images/hotel_images/arionR1.png"),
-            new Room("Executive Suite", 1200000, "/images/hotel_images/arionR2.png")
+                List<Room> kamarEl = List.of(
+            new Room("Twin Suite", 1200000, "/images/hotel_images/elHotelR2.png"),
+            new Room("Deluxe King", 850000, "/images/hotel_images/elHotelR1.png")
         );
-        List<String> gambarSantika = List.of(
-                     getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
-                     getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
-                     getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
-                     getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
+        List<String> gambarEl = List.of(
+                     getClass().getResource("/images/hotel_images/elHotel1.png").toExternalForm(),
+                    getClass().getResource("/images/hotel_images/elHotel2.png").toExternalForm(),
+                    getClass().getResource("/images/hotel_images/elHotel3.png").toExternalForm(),
+                    getClass().getResource("/images/hotel_images/elHotel4.png").toExternalForm()
         );
-        daftarHotelContoh.add(new KamarHotel("Hotel Santika Bandung", 4.5, "Jl. Sumatera No.52-54, Bandung", 
-                                            "/images/hotel_santika.png", gambarSantika, kamarSantika));
+        daftarHotelContoh.add(new KamarHotel("eL Hotel Bandung", 4.7, "Bandung", 
+                                            "/images/el_hotel.png", gambarEl, kamarEl));
 
-                List<Room> kamarDerick = List.of(
-            new Room("Deluxe King", 850000, "/images/hotel_images/arionR1.png"),
-            new Room("Executive Suite", 1200000, "/images/hotel_images/arionR2.png")
+                List<Room> kamarArion = List.of(
+            new Room("Deluxe King", 700000, "/images/hotel_images/arionR1.png"),
+            new Room("Executive Suite", 1000000, "/images/hotel_images/arionR2.png")
         );
-        List<String> gambarDerick = List.of(
+        List<String> gambarArion = List.of(
                      getClass().getResource("/images/hotel_images/arion1.png").toExternalForm(),
                      getClass().getResource("/images/hotel_images/arion2.png").toExternalForm(),
                      getClass().getResource("/images/hotel_images/arion3.png").toExternalForm(),
                      getClass().getResource("/images/hotel_images/arion4.png").toExternalForm()
         );
-        daftarHotelContoh.add(new KamarHotel("Hotel Santika Bandung", 4.5, "Jakarta", 
-                                            "/images/hotel_santika.png", gambarDerick, kamarDerick));
+        daftarHotelContoh.add(new KamarHotel("Arion Hotel Suites", 4.5, "Jakarta", 
+                                            "/images/Arion_Hotel.png", gambarArion, kamarArion));
+
+                List<Room> kamarHarris = List.of(
+            new Room("Harris Suite", 700000, "/images/hotel_images/harrisR1.png"),
+            new Room("Harris King", 1000000, "/images/hotel_images/harrisR2.png"),
+            new Room("Deluxe Twin", 850000, "/images/hotel_images/harrisR3.png")
+        );
+        List<String> gambarHarris = List.of(
+                     getClass().getResource("/images/hotel_images/harris1.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/harris2.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/harris3.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/harris4.png").toExternalForm()
+        );
+        daftarHotelContoh.add(new KamarHotel("Harris Hotel Bandung", 4.0, "Bandung", 
+                                            "/images/harris_hotel.png", gambarHarris, kamarHarris));
+
+
+                List<Room> kamarHilton = List.of(
+            new Room("Family Suite", 2340000, "/images/hotel_images/hiltonR1.png"),
+            new Room("King Suite", 1800000, "/images/hotel_images/hiltonR2.png"),
+            new Room("President Suite", 6000000, "/images/hotel_images/hiltonR3.png"),
+            new Room("Deluxe Twin", 1500000, "/images/hotel_images/hiltonR4.png")
+        );
+        List<String> gambarHilton = List.of(
+                     getClass().getResource("/images/hotel_images/hilton1.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/hilton2.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/hilton3.png").toExternalForm(),
+                     getClass().getResource("/images/hotel_images/hilton4.png").toExternalForm()
+        );
+        daftarHotelContoh.add(new KamarHotel("Hilton Hotel Bandung", 4.0, "Bandung", 
+                                            "/images/hilton.png", gambarHilton, kamarHilton));
 
         String hotelSql = "INSERT INTO hotel(nama_hotel, rating, lokasi, gambar_utama_url) VALUES(?,?,?,?)";
         String kamarSql = "INSERT INTO kamar(hotel_id, nama_kamar, harga, gambar_url) VALUES(?,?,?,?)";
