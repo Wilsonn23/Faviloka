@@ -336,21 +336,21 @@
             <!-- Pertanyaan 1 -->
             <TitledPane text="Bagaimana cara melakukan refund?" styleClass = "faq-pane">
                 <content>
-                    <Label wrapText="true" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." />
+                    <Label wrapText="true" text="Anda dapat melakukan refund melalui menu History Pesanan. Adapun Anda hanya dapat melakukan refund terhadap pesanan yang tanggalnya masih lebih dari 1 hari terhadap tanggal pada pesanan." />
                 </content>
             </TitledPane>
 
             <!-- Pertanyaan 2 -->
             <TitledPane text="Apakah bisa reschedule?" styleClass = "faq-pane">
                 <content>
-                    <Label wrapText="true" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." />
+                    <Label wrapText="true" text="Mohon maaf, untuk saat ini Anda tidak bisa melakukan reschedule terhadap pesanan yang telah dibuat." />
                 </content>
             </TitledPane>
 
             <!-- Pertanyaan 3 -->
             <TitledPane text="Bagaimana cara melakukan cancel booking?" styleClass = "faq-pane">
                 <content>
-                    <Label wrapText="true" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." />
+                    <Label wrapText="true" text="Anda dapat melakukan pembatalan booking hanya pada Menu Pembayaran Pesanan. Anda dapat membatalkan booking dengan menekan tombol Batalkan Booking, lalu tekan tombol Ya." />
                 </content>
             </TitledPane>
         </VBox>
