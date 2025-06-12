@@ -6,12 +6,14 @@ Faviloka adalah aplikasi berbasis web dan mobile yang digunakan untuk memfasilit
 
 ## Features
 
+
 - Login Register 
 - Searching Hotel 
 - Searching Travel 
 - Mengakses FAQ 
 - Mengakses History 
-- Booking Kamar Hotel 
+- Booking Kamar Hotel
+![Screenshot 2025-06-12 183719](https://github.com/user-attachments/assets/99534df3-d28f-476a-89fb-8980a7f2e43e)
 - Booking Tiket Travel 
 - Membatalkan Pesanan 
 - Melakukan Filter Searching Kamar Hotel 
