@@ -1,8 +1,10 @@
 package org.example.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class KamarHotel {
+    private long id;
     private String name;
     private double rating;
     private String location;
@@ -20,6 +22,17 @@ public class KamarHotel {
         this.rooms = rooms;
     }
 
+    public KamarHotel(long id, String name, double rating, String location, String imageUrl) {
+        this.id = id;
+        this.name = name;
+        this.rating = rating;
+        this.location = location;
+        this.imageUrl = imageUrl;
+        this.imageUrls = new ArrayList<>();
+        this.rooms = new ArrayList<>();
+    }
+
+    public long getId() { return id; }
     public String getName() { return name; }
     public double getRating() { return rating; }
     public String getLocation() { return location; }
