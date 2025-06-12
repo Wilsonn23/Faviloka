@@ -24,11 +24,10 @@ public class Main extends Application {
         DBFunctions.connect(); // Memanggil fungsi connect untuk menghubungkan ke database
         Parent root = FXMLLoader.load(getClass().getResource("/view/RegisterView.fxml"));
         Scene scene = new Scene(root, 1000, 600);
-        stage.setTitle("Register Page");
+        stage.setTitle("Faviloka");
         stage.setScene(scene);
         stage.setMinWidth(800);
         stage.setMinHeight(600);
-        stage.setTitle("Register Page");
         stage.setResizable(true);
         stage.show();
     }
