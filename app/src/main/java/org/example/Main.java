@@ -1,7 +1,6 @@
 package org.example; // Pastikan package ini sesuai dengan lokasi file Anda
 
 import org.example.dao.KamarHotelDAO;
-//import org.example.dao.KamarHotelDAO;
 import org.example.database.DBFunctions; // Import kelas DBFunctions yang telah dibuat
 
 import javafx.application.Application;

@@ -57,7 +57,7 @@
                 width="700"
                 height="4" />
 
-        <Label text="Mau booking apa hari ini?" styleClass="section-title" />
+        <Label text="Mau booking apa hari ini?" styleClass="section-title" style="-fx-font-size: 32px; -fx-fill: #005555; -fx-font-family: 'Raleway Medium';"/>
         <Region prefHeight="25" />
         <HBox fx:id="cardBox" spacing="30" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity">
             <Region HBox.hgrow="ALWAYS"/>
@@ -109,7 +109,7 @@
                 </graphic>
             </Button>
 
-            <Label text="Searching Hotel" styleClass="hoteltravel-title" />
+            <Label text="Searching Hotel" styleClass="hoteltravel-title" style="-fx-font-size: 32px; -fx-fill: #005555; -fx-font-family: 'Raleway Semibold';" />
         </HBox>
 
         <!-- Divider garis tepat di bawah tulisan -->
@@ -252,7 +252,7 @@
                     </ImageView>
                 </graphic>
             </Button>
-            <Label text="Searching Travel" styleClass="hoteltravel-title"/>
+            <Label text="Searching Travel" styleClass="hoteltravel-title" style="-fx-font-size: 32px; -fx-fill: #005555; -fx-font-family: 'Raleway Semibold';"/>
         </HBox>
 
         <!-- Divider -->
@@ -319,7 +319,7 @@
                     </ImageView>
                 </graphic>
             </Button>
-            <Label text="Frequently Asked Questions (FAQ)" styleClass="hoteltravel-title" />
+            <Label text="Frequently Asked Questions (FAQ)" styleClass="hoteltravel-title" style="-fx-font-size: 32px; -fx-fill: #005555; -fx-font-family: 'Raleway Semibold';"/>
         </HBox>
 
         <!-- Subtitle -->
@@ -373,7 +373,7 @@
                 </graphic>
             </Button>
           
-            <Label text="History Transaksi" styleClass="hoteltravel-title" />
+            <Label text="History Transaksi" styleClass="hoteltravel-title" style="-fx-font-size: 32px; -fx-fill: #005555; -fx-font-family: 'Raleway Semibold';"/>
         </HBox>
 
         <!-- Divider -->
@@ -713,7 +713,7 @@
                     </ImageView>
                 </graphic>
             </Button>
-            <Label text="Pilih tempat duduk" styleClass="hoteltravel-title"/>
+            <Label text="Pilih tempat duduk" styleClass="hoteltravel-title" style="-fx-font-size: 32px; -fx-fill: #005555; -fx-font-family: 'Raleway Semibold';"/>
         </HBox>
 
         <!-- Konten Utama -->
